@@ -1,0 +1,9 @@
+{
+  "name": "@flywed/tools",
+  "private": true,
+  "type": "module",
+  "description": "Build-time helper scripts (photo curation, OG images, audits). Not shipped.",
+  "dependencies": {
+    "sharp": "^0.35.6"
+  }
+}

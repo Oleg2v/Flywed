@@ -36,3 +36,14 @@ Hebrew is the default locale at `/`. Russian and English pages go to `/ru/` and 
 To publish a locale: add it to `PUBLISHED_LOCALES` in `packages/core/src/config/site.ts`, fill its texts in
 `packages/core/src/content/`, and add `src/pages/ru/index.astro` / `src/pages/en/index.astro` in each app.
 hreflang, sitemap and the language switcher pick it up automatically.
+
+## Photos (temporary)
+
+Current photos are placeholders taken from the client's old site (paradise-wedding.co.il). The client will send
+new ones. To swap them:
+
+1. Put the new originals into `assets/source-photos/` and describe them in `assets/source-photos/manifest.json`
+   (file, alt_he, setting, quality_score), or edit the registry directly.
+2. Run `node tools/curate-photos.mjs` — it writes optimised masters to `packages/core/src/photos/` and regenerates
+   `packages/core/src/content/photos.ts` (typed registry with Hebrew alt texts).
+3. Both variants only reference photos by key from that registry; AVIF/WebP sizes are generated at build time.
