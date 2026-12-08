@@ -1,6 +1,6 @@
 /**
  * Variant A entry. Tiny and dependency-free: header state, mobile menu,
- * names on the boarding pass, reveals, packages tabs. Heavy motion (GSAP,
+ * names on the boarding pass, reveals, packages fares. Heavy motion (GSAP,
  * Lenis, story scenes) loads lazily after first paint.
  */
 import { env, onIdle, whenNear } from '@flywed/core/motion/env';
@@ -92,34 +92,103 @@ if ('IntersectionObserver' in window && !env.reducedMotion()) {
   reveals.forEach((el) => io.observe(el));
 } else reveals.forEach((el) => el.classList.add('is-in'));
 
-/* Packages: route tabs (WAI-ARIA tabs, automatic activation) */
+/* Packages: route tabs (WAI-ARIA tabs, automatic activation) over one boarding pass per fare.
+   All fares share one grid cell, so switching never moves the page. Only what differs between
+   the two fares animates: stamps land on newly included lines, dropped lines are voided,
+   changed details flip, and the price runs to the new fare. Reduced motion: instant switch. */
 $$('[data-tabs]').forEach((root) => {
   const tabs = $$<HTMLButtonElement>('[role="tab"]', root);
   const panels = $$('[role="tabpanel"]', root);
-  const list = $('[data-tablist]', root);
-  /* On phones the tabs are a horizontal chip scroller: keep the active chip in view.
-     Scrolls only the scroller (never the page), so it causes no vertical jump or layout shift. */
-  const reveal = (i: number, smooth: boolean) => {
-    if (!list || list.scrollWidth <= list.clientWidth + 1) return;
-    const s = list.getBoundingClientRect();
-    const r = tabs[i].getBoundingClientRect();
-    const delta = r.left + r.width / 2 - (s.left + s.width / 2);
-    if (Math.abs(delta) < 2) return;
-    list.scrollTo({ left: list.scrollLeft + delta, behavior: smooth && !env.reducedMotion() ? 'smooth' : 'auto' });
+  const deck = $('[data-deck]', root);
+  const calm = env.reducedMotion();
+  const fmt = new Intl.NumberFormat(document.documentElement.lang || 'he', { maximumFractionDigits: 0 });
+  const play = (el: Element | null, name: string, delay = 0) => {
+    if (!(el instanceof HTMLElement)) return;
+    el.removeAttribute('data-anim');
+    void el.offsetWidth; // restart the CSS animation
+    el.style.setProperty('--d', `${delay}ms`);
+    el.dataset.anim = name;
   };
+  let run = 0;
+  const count = (el: HTMLElement | null, from: number, to: number) => {
+    if (!el || from === to) return;
+    const id = String(++run);
+    el.dataset.run = id;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      if (el.dataset.run !== id) return;
+      const k = Math.min(1, (now - t0) / 700);
+      const v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+      el.textContent = fmt.format(k < 1 ? Math.round(v / 10) * 10 : to);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const rows = (p: Element) => $$('[data-row]', p);
+  const compare = (from: Element, to: Element) => {
+    const a = rows(from);
+    let k = 0;
+    rows(to).forEach((li, r) => {
+      const was = a[r];
+      if (!was || was.dataset.sig === li.dataset.sig) { li.removeAttribute('data-anim'); return; }
+      const name = was.dataset.state === li.dataset.state ? 'swap' : li.dataset.state === 'on' ? 'in' : 'out';
+      play(li, name, 70 * k++);
+    });
+    play($('[data-head]', to), 'swap');
+    play($('[data-code]', to), 'swap');
+    const pf = $('[data-price]', from);
+    const pt = $('[data-price]', to);
+    if (pf && pt) count(pt, Number(pf.dataset.price), Number(pt.dataset.price));
+  };
+  /* Phones and tablets: the route is sticky; compact it and give it a backdrop only while it is stuck.
+     A scroll check (one rect read per frame) runs only while the section is on screen. */
+  const list = $('[data-tablist]', root);
+  const hint = list?.previousElementSibling;
+  if (list && hint && 'IntersectionObserver' in window) {
+    let sticky = false, top = 0, raf = 0, live = false;
+    const measure = () => { const cs = getComputedStyle(list); sticky = cs.position === 'sticky'; top = parseFloat(cs.top) || 0; };
+    const check = () => { raf = 0; list.classList.toggle('is-stuck', sticky && hint.getBoundingClientRect().bottom <= top); };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(check); };
+    measure();
+    window.addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === live) return;
+      live = e.isIntersecting;
+      if (live) { window.addEventListener('scroll', onScroll, { passive: true }); check(); }
+      else { window.removeEventListener('scroll', onScroll); list.classList.remove('is-stuck'); }
+    }).observe(root);
+  }
+  const show = (i: number) => panels.forEach((p, k) => { p.hidden = k !== i; p.toggleAttribute('data-current', k === i); });
   const current = () => Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
-  reveal(current(), false);
-  document.fonts?.ready.then(() => reveal(current(), false));
+  show(current());
+
+  /* First view: stamp the included lines of the fare on show, one by one. */
+  if (deck && !calm && 'IntersectionObserver' in window) {
+    deck.dataset.armed = '';
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      if (!deck.hasAttribute('data-armed')) return;
+      rows(panels[current()]).filter((li) => li.dataset.state === 'on').forEach((li, k) => play(li, 'in', 90 * k));
+      deck.removeAttribute('data-armed');
+    }, { rootMargin: '0px 0px -18% 0px' });
+    $$('.pk__feats', deck).forEach((ul) => io.observe(ul));
+  }
+
   const select = (i: number, focus = false) => {
+    const prev = current();
     tabs.forEach((t, k) => {
       const on = k === i;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
-      panels[k].hidden = !on;
     });
+    show(i);
     root.style.setProperty('--pos', tabs[i].dataset.pos ?? '0');
+    root.style.setProperty('--idx', String(i));
     if (focus) tabs[i].focus({ preventScroll: true });
-    reveal(i, true);
+    if (prev === i || calm) return;
+    deck?.removeAttribute('data-armed');
+    compare(panels[prev], panels[i]);
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(i));
@@ -132,22 +201,6 @@ $$('[data-tabs]').forEach((root) => {
       select(n, true);
     });
   });
-});
-
-/* Horizontal scrollers (packages comparison on phones): fade the edge only while more content follows */
-$$('[data-scroll-box]').forEach((box) => {
-  const sc = $('[data-scroll]', box);
-  if (!sc) return;
-  const update = () => {
-    const max = sc.scrollWidth - sc.clientWidth;
-    const x = Math.abs(sc.scrollLeft); // RTL scrollLeft runs negative
-    box.classList.toggle('can-scroll', max > 1);
-    box.classList.toggle('at-end', max > 1 && x >= max - 2);
-  };
-  sc.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  update();
-  box.classList.add('is-ready');
 });
 
 /* Heavy motion, after first paint */
