@@ -1,0 +1,1513 @@
+{
+  "meta": {
+    "extracted_at": "2026-12-08",
+    "source_site": "https://paradise-wedding.co.il/",
+    "platform": "Webflow (data-wf-site 6961472f7d9f96dede91d108), last published Tue May 19 2026 17:22:03 GMT",
+    "pages_found": [
+      "https://paradise-wedding.co.il/",
+      "https://paradise-wedding.co.il/privacy-policy"
+    ],
+    "pages_not_found_404": [
+      "/sitemap.xml",
+      "/sitemap_index.xml",
+      "/wp-sitemap.xml",
+      "/page-sitemap.xml",
+      "/ru",
+      "/en",
+      "/he",
+      "/packages",
+      "/gallery",
+      "/reviews",
+      "/faq",
+      "/contact",
+      "/about",
+      "/blog",
+      "/accessibility",
+      "/terms",
+      "/thank-you",
+      "/search"
+    ],
+    "notes": [
+      "robots.txt is empty (0 bytes); no sitemap; no Wayback Machine snapshots; search engines show only the homepage.",
+      "No /ru or /en versions exist on this domain. RU/EN/(broken) HE content exists on related site svadba-kipr.com (see related_properties).",
+      "Homepage <html> has no lang/dir attributes; page renders LTR (computed direction \"ltr\") despite Hebrew content."
+    ],
+    "home_title": "חתונה בקפריסין לזוגות מישראל | רישום רשמי וטקס ליד הים",
+    "home_meta_description": "חתונה בקפריסין לזוגות מישראל - רישום נישואין רשמי, טקס ליד הים וחבילות הכל כלול. מתאים לזוגות עם אזרחויות שונות. מסמכים עם אפוסטיל לשימוש בישראל",
+    "privacy_title": "מדיניות פרטיות",
+    "privacy_meta_description": "מדיניות הפרטיות של Paradise Wedding - קראו על איך אנחנו מגנים על המידע האישי שלכם ומשתמשים בו באופן אחראי ובטוח.",
+    "navigation_original": [
+      {
+        "text": "למה קפריסין",
+        "href": "#why-cyprus"
+      },
+      {
+        "text": "איך זה עובד",
+        "href": "#process"
+      },
+      {
+        "text": "גלריה",
+        "href": "#gallery"
+      },
+      {
+        "text": "חבילות ומחירים",
+        "href": "#packages"
+      },
+      {
+        "text": "שאלות נפוצות",
+        "href": "#faq"
+      },
+      {
+        "text": "לשאול שאלה",
+        "href": "#contact"
+      }
+    ],
+    "brand_on_site": "Paradise Wedding (footer \"© 2022 Paradise Wedding. All right reserved.\"); Instagram handle paradise_cyprus_wedding",
+    "old_logo": {
+      "file": "assets/source-photos/_misc/old-logo.png",
+      "other_files": [
+        "assets/source-photos/_misc/old-logo-256-apple-touch.png",
+        "assets/source-photos/_misc/old-favicon-32.png"
+      ],
+      "description": "Black thin-line hand-drawn floral wreath with a bow at right; text \"Paradise Wedding\" in a light geometric sans-serif, two lines, centred."
+    },
+    "design_tokens_observed": {
+      "font": "Open Sans (Google Fonts)",
+      "accent_colors": [
+        "#cca573 (gold/tan buttons)",
+        "~#8a5a00-#a0660a (brown-gold headings, visual estimate)",
+        "#faebe3 (peach gradient)"
+      ],
+      "layout": "Webflow template blocks (Relume \"rl_\", Untitled UI \"uui-\", \"wbs-\", \"waves-\" class prefixes)"
+    },
+    "tracking": [
+      "Google Ads gtag AW-11555362700 with WhatsApp-click conversion (send_to AW-11555362700/9wBUCLvfv4MaEIyvg4Yr)",
+      "hikeorders accessibility widget (widgetId l8AnBOvDcEiR)",
+      "third-party script injected from cb.bestfreecdn.com/storage/js/cb-8373.js via Webflow embed (purpose unknown)"
+    ]
+  },
+  "hero": {
+    "h1_original": "חתונה בקפריסין לזוגות מישראל",
+    "subtitle_original": "רישום נישואין רשמי, טקס ליד הים וחבילת “הכל כלול” לזוגות מישראל, כולל זוגות עם אזרחויות שונות. מסמכים עם אפוסטיל לשימוש בישראל",
+    "cta_original": "לשאול שאלה",
+    "source_url": "https://paradise-wedding.co.il/"
+  },
+  "stats": [
+    {
+      "value_original": "יותר מ-5,000",
+      "label_original": "זוגות ואורחים\nמרוצים",
+      "source_url": "https://paradise-wedding.co.il/",
+      "do_not_reuse": true,
+      "note": "Unverifiable aggregate (\"couples AND guests\"); per brief must NOT be reused. Origin: related RU site \"5 000+ довольных пар и их гостей\" / HE \"מרוצים אורחים 5000 מעל\"."
+    },
+    {
+      "value_original": "מעל 7 שנות",
+      "label_original": "ניסיון בארגון חתונות\nבקפריסין",
+      "source_url": "https://paradise-wedding.co.il/",
+      "note": "Likely stale: written c.2022 (footer © 2022). Related RU site about-us: \"Официальная дата основания — 2015 год\" -> 11 years in 2026. Confirm current figure with client."
+    },
+    {
+      "value_original": "יותר מ-250",
+      "label_original": "זוגות נרשמו לנישואין\nרשמיים בעזרתנו",
+      "source_url": "https://paradise-wedding.co.il/",
+      "note": "Hebrew site claims 250+ couples registered OFFICIALLY with us; related RU about-us says \"За это время провели 250 свадеб\" (all weddings, incl. symbolic). The Hebrew claim may overstate — confirm."
+    }
+  ],
+  "why_cyprus": {
+    "heading_original": "למה זוגות מישראל בוחרים להתחתן בקפריסין",
+    "subheading_original": "קפריסין היא פתרון נוח וברור לרישום נישואין רשמי בחו״ל",
+    "points": [
+      {
+        "title_original": "הליך ברור",
+        "text_original": "ללא המתנות ארוכות ובירוקרטיה מיותרת",
+        "source_url": "https://paradise-wedding.co.il/#why-cyprus"
+      },
+      {
+        "title_original": "מתאים לאזרחות שונה",
+        "text_original": "בחירה נפוצה לזוגות עם אזרחויות שונות",
+        "source_url": "https://paradise-wedding.co.il/#why-cyprus"
+      },
+      {
+        "title_original": "רישום רשמי",
+        "text_original": "הנישואין נרשמים בעירייה ובעלי תוקף משפטי",
+        "source_url": "https://paradise-wedding.co.il/#why-cyprus"
+      },
+      {
+        "title_original": "ליווי מלא",
+        "text_original": "ליווי ותיאום מלא מהמסמכים ועד יום הטקס",
+        "source_url": "https://paradise-wedding.co.il/#why-cyprus"
+      },
+      {
+        "title_original": "שילוב עם חופשה",
+        "text_original": "חתונה וחופשה רומנטית באותו פורמט",
+        "source_url": "https://paradise-wedding.co.il/#why-cyprus"
+      },
+      {
+        "title_original": "לוקיישנים יפים",
+        "text_original": "עיריות, חוף ים ומקומות ייחודיים לטקסים",
+        "source_url": "https://paradise-wedding.co.il/#why-cyprus"
+      }
+    ]
+  },
+  "process_steps": {
+    "heading_original": "איך מתבצע תהליך ארגון החתונה",
+    "subheading_original": "תהליך ברור — מהפנייה הראשונה ועד יום הטקס",
+    "steps": [
+      {
+        "step": 1,
+        "title_original": "יצירת קשר ומידע ראשוני",
+        "text_original": "פונים אלינו ומתארים את המצב שלכם\n(אזרחות, סוג החתונה ותאריכים משוערים)",
+        "source_url": "https://paradise-wedding.co.il/#process"
+      },
+      {
+        "step": 2,
+        "title_original": "בחירת פורמט והסבר התהליך",
+        "text_original": "אנחנו מציעים פורמט מתאים ומסבירים\nאילו מסמכים נדרשים ואיך מתבצע הרישום",
+        "source_url": "https://paradise-wedding.co.il/#process"
+      },
+      {
+        "step": 3,
+        "title_original": "אישור תאריך ופרטים",
+        "text_original": "עירייה, טקס ולוגיסטיקה",
+        "source_url": "https://paradise-wedding.co.il/#process"
+      },
+      {
+        "step": 4,
+        "title_original": "יום החתונה",
+        "text_original": "אתם נהנים מהרגע — אנחנו מתאמים את הכול",
+        "source_url": "https://paradise-wedding.co.il/#process"
+      }
+    ]
+  },
+  "wedding_formats": {
+    "heading_original": "פורמטי חתונה",
+    "subheading_original": "בחרו את הפורמט המתאים — מרישום רשמי ועד חתונה “הכל כלול”",
+    "items_original": [
+      "רישום נישואין בעירייה — מתאים כאשר חשוב החלק המשפטי",
+      "טקס ליד הים — רישום רשמי עם טקס מרגש וצילומים",
+      "חתונה “הכל כלול” — ארגון מלא ללא צורך להיכנס לפרטים"
+    ],
+    "cta_original": "לשאול שאלה על החבילה",
+    "source_url": "https://paradise-wedding.co.il/"
+  },
+  "packages": [
+    {
+      "id": "pkg-500-standard",
+      "package_label_original": "חבילה 1",
+      "tier_name_original": "חבילת סטנדרט",
+      "name_original": "רישום נישואין בעירייה",
+      "subtitle_original": "(יום אחד) רישום נישואין רשמי בעירייה בקפריסין — פתרון פשוט ואמין עם תוקף משפטי",
+      "price_line_original": "עלות: 500 €",
+      "price_eur": 500,
+      "items_original": [
+        "תשלום כל האגרות העירוניות",
+        "תעודת נישואין רשמית עם אפוסטיל",
+        "ליווי מתאם/ת",
+        "הסעה: מלון ← עירייה ← מלון",
+        "ייעוץ ותיאום עד יום הטקס"
+      ],
+      "notes_original": "בחירה נפוצה לזוגות עם אזרחויות שונות",
+      "cta_original": "לשאול שאלה על החבילה",
+      "source_url": "https://paradise-wedding.co.il/#packages",
+      "apostille_included": true,
+      "apostille_evidence": [
+        "item: \"תעודת נישואין רשמית עם אפוסטיל\""
+      ],
+      "details": {
+        "venue_location": {
+          "value": "municipality in Cyprus (which municipality not named)",
+          "evidence": [
+            "subtitle: \"רישום נישואין בעירייה\"",
+            "\"(יום אחד) רישום נישואין רשמי בעירייה בקפריסין — פתרון פשוט ואמין עם תוקף משפטי\""
+          ]
+        },
+        "duration": {
+          "value": "one day",
+          "evidence": [
+            "\"(יום אחד)\""
+          ]
+        },
+        "ceremony": {
+          "value": "registration only (no ceremony/decor listed)",
+          "evidence": [
+            "\"רישום נישואין בעירייה\""
+          ]
+        },
+        "municipal_fees": {
+          "value": "included (all)",
+          "evidence": [
+            "\"תשלום כל האגרות העירוניות\""
+          ]
+        },
+        "coordinator": {
+          "value": "included",
+          "evidence": [
+            "\"ליווי מתאם/ת\"",
+            "\"ייעוץ ותיאום עד יום הטקס\""
+          ]
+        },
+        "transfers": {
+          "value": "hotel -> municipality -> hotel",
+          "evidence": [
+            "\"הסעה: מלון ← עירייה ← מלון\""
+          ]
+        },
+        "photographer": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "flowers": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "decor": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "music": {
+          "value": "not mentioned anywhere on the site",
+          "evidence": []
+        },
+        "translation": {
+          "value": "not stated on the package card (FAQ: in-house notary translates documents to English with apostille)",
+          "evidence": [
+            "FAQ: \"בצוות שלנו יש נוטריון המבצע תרגום של תמצית רישום ומסמכים נוספים לאנגלית עם אפוסטיל.\""
+          ]
+        },
+        "documents": {
+          "value": "official marriage certificate with apostille",
+          "evidence": [
+            "\"תעודת נישואין רשמית עם אפוסטיל\""
+          ]
+        },
+        "makeup_hair": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "champagne": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "food": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "positioning": {
+          "value": "popular with mixed-citizenship couples",
+          "evidence": [
+            "\"בחירה נפוצה לזוגות עם אזרחויות שונות\""
+          ]
+        }
+      }
+    },
+    {
+      "id": "pkg-900-classic",
+      "package_label_original": "חבילה 2",
+      "tier_name_original": "חבילה קלאסית",
+      "name_original": "טקס רשמי בעירייה עם עיצוב",
+      "subtitle_original": "גרסה מורחבת של רישום רשמי עם עיצוב הטקס וצילום מקצועי",
+      "price_line_original": "עלות: 900 €",
+      "price_eur": 900,
+      "items_original": [
+        "תשלום כל האגרות העירוניות",
+        "ליווי מתאם/ת ונסיעה לעירייה ביום הטקס לאישור המסמכים",
+        "קיום טקס נישואין רשמי",
+        "צילום חתונה מקצועי — שעתיים",
+        "עיצוב מקום הטקס:\nשני סטנדים דקורטיביים עם פרחיםעיצוב שולחן הרישום",
+        "בקבוק שמפניה ושתי כוסות"
+      ],
+      "notes_original": "מתאים למי שמחפש רישום רשמי עם אווירה חגיגית",
+      "cta_original": "לשאול שאלה על החבילה",
+      "source_url": "https://paradise-wedding.co.il/#packages",
+      "apostille_included": "unknown",
+      "apostille_evidence": [
+        "No apostille item on this card.",
+        "Site-wide hero claim: \"מסמכים עם אפוסטיל לשימוש בישראל\".",
+        "Related RU site (svadba-kipr.com/uslughi/oficialnaya-svadba/) lists \"✔ Апостиль свидетельства о браке\" in its 900 € «СТАНДАРТ» package — different package composition, ownership of that site unverified."
+      ],
+      "details": {
+        "venue_location": {
+          "value": "municipality (official ceremony at the municipality, with decor)",
+          "evidence": [
+            "\"טקס רשמי בעירייה עם עיצוב\""
+          ]
+        },
+        "duration": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "ceremony": {
+          "value": "official marriage ceremony",
+          "evidence": [
+            "\"קיום טקס נישואין רשמי\""
+          ]
+        },
+        "municipal_fees": {
+          "value": "included (all)",
+          "evidence": [
+            "\"תשלום כל האגרות העירוניות\""
+          ]
+        },
+        "coordinator": {
+          "value": "included + trip to the municipality on the ceremony day to approve documents",
+          "evidence": [
+            "\"ליווי מתאם/ת ונסיעה לעירייה ביום הטקס לאישור המסמכים\""
+          ]
+        },
+        "transfers": {
+          "value": "trip to the municipality on the ceremony day (no hotel transfer stated)",
+          "evidence": [
+            "\"ליווי מתאם/ת ונסיעה לעירייה ביום הטקס לאישור המסמכים\""
+          ]
+        },
+        "photographer": {
+          "value": "professional wedding photography, 2 hours",
+          "evidence": [
+            "\"צילום חתונה מקצועי — שעתיים\""
+          ]
+        },
+        "flowers": {
+          "value": "two decorative stands with flowers",
+          "evidence": [
+            "\"שני סטנדים דקורטיביים עם פרחים\""
+          ]
+        },
+        "decor": {
+          "value": "ceremony-place decor: two flower stands + registration-table decor",
+          "evidence": [
+            "\"עיצוב מקום הטקס:\\nשני סטנדים דקורטיביים עם פרחיםעיצוב שולחן הרישום\" (source glues \"פרחים\" and \"עיצוב\" without separator — almost certainly two bullet points)"
+          ]
+        },
+        "music": {
+          "value": "not mentioned anywhere on the site",
+          "evidence": []
+        },
+        "translation": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "documents": {
+          "value": "documents approved at the municipality on the ceremony day",
+          "evidence": [
+            "\"לאישור המסמכים\""
+          ]
+        },
+        "makeup_hair": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "champagne": {
+          "value": "bottle of champagne and two glasses",
+          "evidence": [
+            "\"בקבוק שמפניה ושתי כוסות\""
+          ]
+        },
+        "food": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "positioning": {
+          "value": "official registration with a festive atmosphere",
+          "evidence": [
+            "\"מתאים למי שמחפש רישום רשמי עם אווירה חגיגית\""
+          ]
+        }
+      }
+    },
+    {
+      "id": "pkg-1200-aphrodite-gardens",
+      "package_label_original": "חבילה 3",
+      "tier_name_original": "חבילה פופולרית",
+      "name_original": "חתונה רשמית בעירייה “גני אפרודיטה”",
+      "subtitle_original": "טקס רשמי בלוקיישן ייחודי עם ליווי מלא",
+      "price_line_original": "עלות: 1200 €",
+      "price_eur": 1200,
+      "items_original": [
+        "אגרות עירוניות",
+        "ליווי מתאם/ת",
+        "טקס נישואין רשמי",
+        "צילום מקצועי — שעתיים",
+        "עיצוב מקום הטקס",
+        "זר לכלה",
+        "בקבוק שמפניה ושתי כוסות",
+        "שירותי סטייליסטית (איפור ותסרוקת)"
+      ],
+      "notes_original": "אחת החבילות המבוקשות ביותר",
+      "cta_original": "לשאול שאלה על החבילה",
+      "source_url": "https://paradise-wedding.co.il/#packages",
+      "apostille_included": "unknown",
+      "apostille_evidence": [
+        "No apostille item on this card.",
+        "Site-wide hero claim: \"מסמכים עם אפוסטיל לשימוש בישראל\".",
+        "Related RU site lists apostille in its 1200 € «ЛЮКС» official package (different composition; unverified)."
+      ],
+      "details": {
+        "venue_location": {
+          "value": "“גני אפרודיטה” (Aphrodite Gardens) — described as a municipal official wedding in a unique location; municipality not named on the Hebrew site",
+          "evidence": [
+            "\"חתונה רשמית בעירייה “גני אפרודיטה”\"",
+            "\"טקס רשמי בלוקיישן ייחודי עם ליווי מלא\""
+          ],
+          "note": "Related RU page (svadba-dlya-izrailtyan) describes \"сады Афродиты\": five minutes' walk from the central square with \"церковь святого Параскевы ... построена не позже, чем в 843 году\" — consistent with Geroskipou/Yeroskipou (Paphos district). This location identification is an INFERENCE, not stated by the client; confirm."
+        },
+        "duration": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "ceremony": {
+          "value": "official marriage ceremony",
+          "evidence": [
+            "\"טקס נישואין רשמי\""
+          ]
+        },
+        "municipal_fees": {
+          "value": "included",
+          "evidence": [
+            "\"אגרות עירוניות\""
+          ]
+        },
+        "coordinator": {
+          "value": "included",
+          "evidence": [
+            "\"ליווי מתאם/ת\"",
+            "\"עם ליווי מלא\""
+          ]
+        },
+        "transfers": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "photographer": {
+          "value": "professional photography, 2 hours",
+          "evidence": [
+            "\"צילום מקצועי — שעתיים\""
+          ]
+        },
+        "flowers": {
+          "value": "bridal bouquet",
+          "evidence": [
+            "\"זר לכלה\""
+          ]
+        },
+        "decor": {
+          "value": "ceremony-place decor",
+          "evidence": [
+            "\"עיצוב מקום הטקס\""
+          ]
+        },
+        "music": {
+          "value": "not mentioned anywhere on the site",
+          "evidence": []
+        },
+        "translation": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "documents": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "makeup_hair": {
+          "value": "stylist: makeup and hair",
+          "evidence": [
+            "\"שירותי סטייליסטית (איפור ותסרוקת)\""
+          ]
+        },
+        "champagne": {
+          "value": "bottle of champagne and two glasses",
+          "evidence": [
+            "\"בקבוק שמפניה ושתי כוסות\""
+          ]
+        },
+        "food": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "positioning": {
+          "value": "one of the most requested packages",
+          "evidence": [
+            "\"אחת החבילות המבוקשות ביותר\""
+          ]
+        }
+      }
+    },
+    {
+      "id": "pkg-1550-by-the-sea",
+      "package_label_original": "חבילה 4",
+      "tier_name_original": "חבילת פרימיום",
+      "name_original": "טקס חתונה רשמי ליד הים",
+      "subtitle_original": "רישום נישואין רשמי וטקס מרגש ליד הים ביום אחד",
+      "price_line_original": "עלות: 1550 €",
+      "price_eur": 1550,
+      "items_original": [
+        "אגרות עירוניות",
+        "ליווי מתאם/ת",
+        "רישום נישואין רשמי",
+        "הסעות",
+        "טקס ליד הים (לאחר 15:00)",
+        "טקסט הטקס באנגלית (וברוסית לפי צורך)",
+        "צילום מקצועי — שעתיים",
+        "קשת חתונה וזר לכלה",
+        "שמפניה, כוסות וכרית לטבעות"
+      ],
+      "notes_original": "שילוב מושלם של רישום רשמי וחוויה רומנטית",
+      "cta_original": "לשאול שאלה על החבילה",
+      "source_url": "https://paradise-wedding.co.il/#packages",
+      "apostille_included": "unknown",
+      "apostille_evidence": [
+        "No apostille item on this card.",
+        "Site-wide hero claim: \"מסמכים עם אפוסטיל לשימוש בישראל\".",
+        "Related RU site lists \"✔ Апостиль свидетельства о браке\" + \"✔ Доставка свидетельства в отель\" in its 1550 € \"Выездная Официальная Свадьба с аркой\" (unverified)."
+      ],
+      "details": {
+        "venue_location": {
+          "value": "by the sea (specific beach/venue not named)",
+          "evidence": [
+            "\"טקס חתונה רשמי ליד הים\"",
+            "\"טקס ליד הים (לאחר 15:00)\""
+          ]
+        },
+        "duration": {
+          "value": "one day: registration + seaside ceremony; seaside ceremony after 15:00",
+          "evidence": [
+            "\"רישום נישואין רשמי וטקס מרגש ליד הים ביום אחד\"",
+            "\"טקס ליד הים (לאחר 15:00)\""
+          ]
+        },
+        "ceremony": {
+          "value": "official registration + ceremony by the sea",
+          "evidence": [
+            "\"רישום נישואין רשמי\"",
+            "\"טקס ליד הים (לאחר 15:00)\""
+          ]
+        },
+        "municipal_fees": {
+          "value": "included",
+          "evidence": [
+            "\"אגרות עירוניות\""
+          ]
+        },
+        "coordinator": {
+          "value": "included",
+          "evidence": [
+            "\"ליווי מתאם/ת\""
+          ]
+        },
+        "transfers": {
+          "value": "included (unspecified)",
+          "evidence": [
+            "\"הסעות\""
+          ]
+        },
+        "photographer": {
+          "value": "professional photography, 2 hours",
+          "evidence": [
+            "\"צילום מקצועי — שעתיים\""
+          ]
+        },
+        "flowers": {
+          "value": "wedding arch + bridal bouquet",
+          "evidence": [
+            "\"קשת חתונה וזר לכלה\""
+          ]
+        },
+        "decor": {
+          "value": "wedding arch; ring pillow",
+          "evidence": [
+            "\"קשת חתונה וזר לכלה\"",
+            "\"שמפניה, כוסות וכרית לטבעות\""
+          ]
+        },
+        "music": {
+          "value": "not mentioned anywhere on the site",
+          "evidence": []
+        },
+        "translation": {
+          "value": "ceremony text in English (and Russian if needed)",
+          "evidence": [
+            "\"טקסט הטקס באנגלית (וברוסית לפי צורך)\""
+          ]
+        },
+        "documents": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "makeup_hair": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "champagne": {
+          "value": "champagne, glasses",
+          "evidence": [
+            "\"שמפניה, כוסות וכרית לטבעות\""
+          ]
+        },
+        "food": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "positioning": {
+          "value": "official registration + romantic experience",
+          "evidence": [
+            "\"שילוב מושלם של רישום רשמי וחוויה רומנטית\""
+          ]
+        }
+      }
+    },
+    {
+      "id": "pkg-2000-all-inclusive",
+      "package_label_original": "חבילה 5",
+      "tier_name_original": "חבילת לוקס",
+      "name_original": "חתונה ליד הים “הכל כלול”",
+      "subtitle_original": "רמת נוחות מקסימלית וארגון מלא של יום החתונה",
+      "price_line_original": "עלות: 2000 €",
+      "price_eur": 2000,
+      "items_original": [
+        "רישום נישואין רשמי",
+        "ליווי מלא של מתאם/ת",
+        "הסעות",
+        "טקס ליד הים",
+        "צילום מקצועי — 3 שעות",
+        "קשת חתונה ועיצוב פרחים",
+        "איפור ותסרוקת",
+        "כיבוד, פירות ועוגת חתונה"
+      ],
+      "notes_original": "למי שמחפש חוויה מושלמת ללא דאגות",
+      "cta_original": "לשאול שאלה על החבילה",
+      "source_url": "https://paradise-wedding.co.il/#packages",
+      "apostille_included": "unknown",
+      "apostille_evidence": [
+        "No apostille item on this card.",
+        "Site-wide hero claim: \"מסמכים עם אפוסטיל לשימוש בישראל\"."
+      ],
+      "details": {
+        "venue_location": {
+          "value": "by the sea, “all inclusive” (venue not named)",
+          "evidence": [
+            "\"חתונה ליד הים “הכל כלול”\"",
+            "\"טקס ליד הים\""
+          ]
+        },
+        "duration": {
+          "value": "not stated on the package card (implied full wedding day)",
+          "evidence": [
+            "\"ארגון מלא של יום החתונה\""
+          ]
+        },
+        "ceremony": {
+          "value": "official registration + ceremony by the sea",
+          "evidence": [
+            "\"רישום נישואין רשמי\"",
+            "\"טקס ליד הים\""
+          ]
+        },
+        "municipal_fees": {
+          "value": "NOT listed on this card (listed on all 4 cheaper cards) — confirm",
+          "evidence": []
+        },
+        "coordinator": {
+          "value": "full coordinator support",
+          "evidence": [
+            "\"ליווי מלא של מתאם/ת\""
+          ]
+        },
+        "transfers": {
+          "value": "included (unspecified)",
+          "evidence": [
+            "\"הסעות\""
+          ]
+        },
+        "photographer": {
+          "value": "professional photography, 3 hours",
+          "evidence": [
+            "\"צילום מקצועי — 3 שעות\""
+          ]
+        },
+        "flowers": {
+          "value": "wedding arch and floral design",
+          "evidence": [
+            "\"קשת חתונה ועיצוב פרחים\""
+          ]
+        },
+        "decor": {
+          "value": "wedding arch and floral design",
+          "evidence": [
+            "\"קשת חתונה ועיצוב פרחים\""
+          ]
+        },
+        "music": {
+          "value": "not mentioned anywhere on the site",
+          "evidence": []
+        },
+        "translation": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "documents": {
+          "value": "not stated on the package card",
+          "evidence": []
+        },
+        "makeup_hair": {
+          "value": "makeup and hair",
+          "evidence": [
+            "\"איפור ותסרוקת\""
+          ]
+        },
+        "champagne": {
+          "value": "NOT listed on this card (listed on 900/1200/1550) — confirm",
+          "evidence": []
+        },
+        "food": {
+          "value": "refreshments, fruit and wedding cake",
+          "evidence": [
+            "\"כיבוד, פירות ועוגת חתונה\""
+          ]
+        },
+        "positioning": {
+          "value": "perfect, worry-free experience",
+          "evidence": [
+            "\"למי שמחפש חוויה מושלמת ללא דאגות\""
+          ]
+        }
+      }
+    }
+  ],
+  "packages_section": {
+    "heading_original": "חבילות חתונה ומחירים",
+    "subheading_original": "חבילות מוכנות עם מחירים ברורים ורמות שירות שונות",
+    "gallery_section_heading_bug": "The #gallery section reuses the packages heading \"חבילות חתונה ומחירים\" + \"חבילות מוכנות עם מחירים ברורים ורמות שירות שונות\" (copy-paste bug)."
+  },
+  "additional_services": {
+    "heading_original": "שירותים נוספים",
+    "text_original": "השלימו את יום החתונה עם שירותים נוספים לפי הצורך",
+    "services_line_original": "השכרת רכב • צילום • עיצוב • סטייליסט • ארוחה רומנטית • לוקיישנים",
+    "services_split": [
+      "השכרת רכב",
+      "צילום",
+      "עיצוב",
+      "סטייליסט",
+      "ארוחה רומנטית",
+      "לוקיישנים"
+    ],
+    "source_url": "https://paradise-wedding.co.il/"
+  },
+  "reviews_section": {
+    "heading_original": "המלצות מלקוחותינו",
+    "subheading_original": "סיפורים אמיתיים של זוגות מישראל שנישאו רשמית בקפריסין בליווי שלנו"
+  },
+  "reviews": [
+    {
+      "id": "he-site-1",
+      "site": "paradise-wedding.co.il",
+      "author_as_shown": null,
+      "text_verbatim": "רצינו לומר לכם תודה גדולה מכל הלב על ארגון טקס החתונה שלנו.\nהיום הזה עלה על כל הציפיות שלנו — הכול היה מתוכנן עד הפרט הקטן ביותר, מהלוקיישן ליד הים ועד העיצוב היפה.\nהתמונות יצאו מדהימות, ונשארו לנו זיכרונות לכל החיים. תודה על יום בלתי נשכח.",
+      "language": "he",
+      "date_if_any": null,
+      "rating_if_any": "5 star icons (decorative SVG, identical on every card; no rating source)",
+      "source_if_any": "site (text block; no platform, no screenshot, no attribution)",
+      "photo_if_any": null,
+      "transcribed_from_image": false,
+      "page_url": "https://paradise-wedding.co.il/",
+      "notes": "Anonymous, undated. Style suggests possible translation from Russian (e.g. formal \"אנחנו מעריכים מאוד את העבודה שלכם\") — cannot be proven."
+    },
+    {
+      "id": "he-site-2",
+      "site": "paradise-wedding.co.il",
+      "author_as_shown": null,
+      "text_verbatim": "תמונות יפות ואיכותיות מאוד.\nאני ואשתי יושבים ומסתכלים עליהן שוב ושוב בהנאה גדולה.\nעבודה ברמה גבוהה מאוד, תודה רבה על הכול.",
+      "language": "he",
+      "date_if_any": null,
+      "rating_if_any": "5 star icons (decorative SVG, identical on every card; no rating source)",
+      "source_if_any": "site (text block; no platform, no screenshot, no attribution)",
+      "photo_if_any": null,
+      "transcribed_from_image": false,
+      "page_url": "https://paradise-wedding.co.il/",
+      "notes": "Anonymous, undated. Style suggests possible translation from Russian (e.g. formal \"אנחנו מעריכים מאוד את העבודה שלכם\") — cannot be proven."
+    },
+    {
+      "id": "he-site-3",
+      "site": "paradise-wedding.co.il",
+      "author_as_shown": null,
+      "text_verbatim": "קיבלנו את המסמכים.\nתודה רבה על ארגון מושלם של החתונה שלנו.\nהמקצועיות והירידה לפרטים גרמו לכך שהכול עבר בצורה מושלמת ואפילו מעבר לציפיות שלנו.\nאנחנו מעריכים מאוד את העבודה שלכם ונזכור את היום הזה בחום.",
+      "language": "he",
+      "date_if_any": null,
+      "rating_if_any": "5 star icons (decorative SVG, identical on every card; no rating source)",
+      "source_if_any": "site (text block; no platform, no screenshot, no attribution)",
+      "photo_if_any": null,
+      "transcribed_from_image": false,
+      "page_url": "https://paradise-wedding.co.il/",
+      "notes": "Anonymous, undated. Style suggests possible translation from Russian (e.g. formal \"אנחנו מעריכים מאוד את העבודה שלכם\") — cannot be proven."
+    },
+    {
+      "id": "he-site-4",
+      "site": "paradise-wedding.co.il",
+      "author_as_shown": null,
+      "text_verbatim": "רצינו לומר שוב תודה גדולה על ארגון נפלא של הרישום שלנו בקפריסין.\nהכול עבר בצורה מושלמת — מרגש, יפה ועם הרבה אהבה.\nהיה לנו תענוג לבלות את היום הזה לצד אנשים חמים ואכפתיים כל כך.\nתודה מיוחדת על התמונות והווידאו — טבעיים, אמיתיים ומלאי רגש.",
+      "language": "he",
+      "date_if_any": null,
+      "rating_if_any": "5 star icons (decorative SVG, identical on every card; no rating source)",
+      "source_if_any": "site (text block; no platform, no screenshot, no attribution)",
+      "photo_if_any": null,
+      "transcribed_from_image": false,
+      "page_url": "https://paradise-wedding.co.il/",
+      "notes": "Anonymous, undated. Style suggests possible translation from Russian (e.g. formal \"אנחנו מעריכים מאוד את העבודה שלכם\") — cannot be proven."
+    },
+    {
+      "id": "he-site-5",
+      "site": "paradise-wedding.co.il",
+      "author_as_shown": null,
+      "text_verbatim": "תודה רבה לכם.\nהתמונות יצאו פשוט מדהימות.\nגם הטקס, גם הצילומים וגם התוצאה — הכול היה ברמה הגבוהה ביותר.\nהיה לנו מאוד נעים לעבוד איתכם, זו הייתה חוויה מאושרת עבורנו.\nבשמחה נמליץ עליכם לחברים.",
+      "language": "he",
+      "date_if_any": null,
+      "rating_if_any": "5 star icons (decorative SVG, identical on every card; no rating source)",
+      "source_if_any": "site (text block; no platform, no screenshot, no attribution)",
+      "photo_if_any": null,
+      "transcribed_from_image": false,
+      "page_url": "https://paradise-wedding.co.il/",
+      "notes": "Anonymous, undated. Style suggests possible translation from Russian (e.g. formal \"אנחנו מעריכים מאוד את העבודה שלכם\") — cannot be proven."
+    },
+    {
+      "id": "he-site-6",
+      "site": "paradise-wedding.co.il",
+      "author_as_shown": null,
+      "text_verbatim": "ערב טוב, צפינו בתמונות — פשוט אין מילים.\nהתמונות יצאו מרהיבות.\nתודה רבה על הכול: על הארגון, היחס והאווירה של היום הזה.",
+      "language": "he",
+      "date_if_any": null,
+      "rating_if_any": "5 star icons (decorative SVG, identical on every card; no rating source)",
+      "source_if_any": "site (text block; no platform, no screenshot, no attribution)",
+      "photo_if_any": null,
+      "transcribed_from_image": false,
+      "page_url": "https://paradise-wedding.co.il/",
+      "notes": "Anonymous, undated. Style suggests possible translation from Russian (e.g. formal \"אנחנו מעריכים מאוד את העבודה שלכם\") — cannot be proven."
+    },
+    {
+      "author_as_shown": "https://www.instagram.com/yuliya_malyutina/",
+      "text_verbatim": "🔥 мы вчера пересматривали видео и опять растрогались до слез, как в тот самый день 🥰 очень благодарны вам за атмосферу, за такие душевные кадры. Фотографии теперь нас греют в дождливой Германии 🥂☀️",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "Instagram (attributed by profile link on the site; original Instagram comment not verified)",
+      "photo_if_any": "generic Instagram icon only",
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-1",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "https://www.instagram.com/nataliianimchenko/",
+      "text_verbatim": "Ещё раз хотим сказать вам спасибо, за нашу прекрасную свадьбу. Вы профессионалы на все 200%. Мы от всего сердца желаем вам процветания и успехов. 😍❤️❤️❤️",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "Instagram (attributed by profile link on the site; original Instagram comment not verified)",
+      "photo_if_any": "generic Instagram icon only",
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-2",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "https://www.instagram.com/oksana.tsumbalist/",
+      "text_verbatim": "Спасибо Вам за то, что вы для нас организовали! Это было лучше, чем мы представляли❤️ Вы супер!",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "Instagram (attributed by profile link on the site; original Instagram comment not verified)",
+      "photo_if_any": "generic Instagram icon only",
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-3",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "https://www.instagram.com/king_artistsp/",
+      "text_verbatim": "Второй раз буду женится буду обращаться к вам😂😂😍👏",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "Instagram (attributed by profile link on the site; original Instagram comment not verified)",
+      "photo_if_any": "generic Instagram icon only",
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-4",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "https://www.instagram.com/marinamar2506/",
+      "text_verbatim": "Великолепно проведённая свадебная церемония !! Невероятные эмоции !! Оригинальные идеи !! Спасибо !! 🙏🙏🙏🙏🙏",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "Instagram (attributed by profile link on the site; original Instagram comment not verified)",
+      "photo_if_any": "generic Instagram icon only",
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-5",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "Яна",
+      "text_verbatim": "Мечтала выйти замуж не придя в ЗАГС и организовав большой банкет, а на берегу моря, в красивой атмосфере. Наш выбор пал на Кипр и мы невероятно рады, что выбрали этот остров! Именно в этом месте мы захотели соединить наши сердца. Нашу мечту воплотили в реальность Paradise Wedding Cyprus, а именно Виолетта и ее команда. На все организационные и волнующие нас вопросы нам отвечали, предоставили огромный выбор стилистов, декораторов, фотографов. Со всей командой было очень легко и комфортно, никаких стеснений.\n\nС нетерпением мы ждали дня когда сможем стать не просто девушкой и парнем. В итоге церемония оказалась великолепной, она была романтичной и мы не сдержали слез, все прошло как в сказке!\n\nСпасибо огромное всей команде за столь волшебное торжество!",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site testimonial (WP Strong Testimonials plugin)",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-6",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "Виктория и Алексей",
+      "text_verbatim": "Хотим выразить благодарность Раисе и компании Paradise Wedding Cyprus. Спасибо за светлые воспоминания на всю жизнь!\n\nПлюсы: Раиса постоянна была на связи, обсуждала все детали, решала все организационные вопросы. Благодаря вашей компании был снят груз поиска фотографа, декоратора, стилиста, а также вопросы с оформлением и регистрацией документов.\n\nТак как мы не пьем алкоголь и изначально отказались от идеи заказа вина, шампанского, то было предложено безалкогольное вино и это идея нас порадовала.\n\nВо время церемонии все было пунктуально, во время и здорово организовано.\n\nМинусы: В день церемонии стало очень ветрено и присутствовал страх за арку так как она сильно раскачивалась, но в кратчайшие сроки было найдено решение для укрепления арки.",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site testimonial (WP Strong Testimonials plugin)",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-7",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "Анна",
+      "text_verbatim": "Наша свадьба состоялась 14 января 2022 года. Все прошло идеально! В такой важный день у меня совершенно не было беспокойства как все организовано и все ли идёт хорошо. Мы сами были гостями на своём мероприятии. Все работало как часы, до мельчайших деталей, нам оставалось только улыбаться и наслаждаться моментом, все остальное было сделано за нас.\n\nМиллион раз спасибо ❤️",
+      "language": "ru",
+      "date_if_any": "14 января 2022 года (stated in text)",
+      "rating_if_any": null,
+      "source_if_any": "site testimonial (WP Strong Testimonials plugin)",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-8",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "Елена",
+      "text_verbatim": "Огромное спасибо всей команде Paradise Wedding, особенно Виолетте за организацию свадьбы мечты, а также Раисе за великолепные фотографии, все было выполнено на высшем уровне, как будто попала в кино или сказку. Не думала, что провести свадьбу на Кипре может быть так доступно и осуществляемо. Все наши пожелания и мечты были выполнены! Обязательно посоветуем вас всем, кто планируем символическую или официальную церемонию.\n\nВ общем мы остались очень довольны, желаю дальнейшего развития и всех благ агентству! Вы огромные молодцы!",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site testimonial (WP Strong Testimonials plugin)",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-9",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "Наталья и Михаил",
+      "text_verbatim": "Выражаем благодарность вашему агентству и организаторам! Эмоции, которые вы нам подарили останутся на всю жизнь. Это был самый чудесный и волшебный день. Спасибо, что всегда были на связи, отвечали на все наши вопросы и исполняли все наши пожелания, несмотря на все сложности и нюансы. Особенно в условиях пандемии. Стилистам и фотографам отдельно спасибо за терпение — вы лучшие, настоящие профессионалы!\n\nСама свадебная церемония была очень красивая. Прекрасный декор, праздничная атмосфера, шикарное море, Кипр — потрясающий остров.\n\nОт всей души желаем вам успеха, а также еще больше довольный клиентов.",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site testimonial (WP Strong Testimonials plugin)",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/otzyvy/",
+      "id": "related-10",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "ИВАН И ОЛЬГА",
+      "text_verbatim": "Виолетта, огромное спасибо за то, что помогла нам почувствовать себя в сказке! Ты очень чуткий, внимательный и заботливый человек, профессионал своего дела! Здорово, что тебе удалось собрать такую профессиональную команду.\n\nОтдельное спасибо хочется сказать флористу Оле за великолепный букет, бутоньерку и оформление места для проведения праздника. Порадовала работа стилиста Марины, которая смогла создать подходящий образ. Фотографироваться с Пепи было просто чудесно! Он подсказывал наиболее удачные идеи для съемки. И теперь мы можем в любое время вспоминать яркие моменты нашего праздника!",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/",
+      "id": "related-11",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "Ivan and Olga",
+      "text_verbatim": "Violetta, I thank you for helping us to feel like in a fairy tale! You are a very sensitive, attentive and caring person, a professional of their craft! It’s great that you managed to assemble such a professional team. I would like to say special thanks to the florist Olya for the magnificent bouquet, boutonniere and decoration of the venue for the celebration. I was pleased with the work of stylist Marina, who was able to create a suitable image. Taking pictures suitable image. Taking pictures with Pepi was amazing! He suggested the most successful shooting ideas. And now we can remember the bright moments of our weeding at any time!",
+      "language": "en",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site (English version of the RU review; contains typos \"weeding\", duplicated phrase)",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/en/",
+      "id": "related-12",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "ואולגה איוון",
+      "text_verbatim": "!תודה רבה לך ויולטה שעזרת לנו להרגיש כמו באגדה !את מאוד רגישה, קשובה ואכפתית, מקצוענית בתחומךממש מעולה שהצלחת להקים צוות כל כך מקצועי\n\nתודה מיוחדת לאולגה, העוסקת בפרחים, על הזר .המפואר, הבוטוניירה והקישוט של מקום החגיגה שמחנו מעבודתה של מרינה המעצבת, אשר הצליחה לייצר !את סיגנון המתאים. להצטלם עם פאפי היה ממש מדהים הוא הציע את הרעיונות המצליחים ביותר לצילום. ועכשיו נוכל בכל עת לזכור את הרגעים המדהימים של החגיגה !שלנו",
+      "language": "he",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site (Hebrew version of the RU review; rendered in broken visual/reversed order — unusable as-is)",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/he/",
+      "id": "related-13",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "Иты и Авраама (heading: \"Иты / и / Авраама\")",
+      "text_verbatim": "Организацией нашей свадьбы занималась Виолетта и команда Paradise Wedding Cyprus. Мы ни разу не пожалели о том, что обратились именно в эту компанию.\n\nПодготовка прошла в приятной атмосфере, не было напряженных моментов, боязни что-то не успеть. Церемонию провели в теплой и романтичной обстановке. Нам не нужно было беспокоиться о том, что кому-то из гостей чего-то не хватит или в ответственный момент какая-то мелочь останется в отеле, а не на празднике.\n\nПонравился формат свадьбы, который был заточен специально для молодоженов. Это праздник новой семьи, а не повод повеселить всех родственников.\n\nФотограф Пеппи организовал нам яркую, динамичную фотосессию с оригинальными снимками. Да, для некоторых кадров пришлось немного постараться, но оно того стоило! За несколько часов съемки мы посетили столько живописных мест – побывали на вилле в традиционном стиле, помахали кораблям в море. После праздника мы взяли машину, чтобы увидеть Кипр с неизведанной для нас стороны.\n\nСвадьба на Кипре действительно запомнится! Некоторые знакомые уже тоже хотят такую же.",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site (\"НАШЕ ВДОХНОВЕНИЕ\" block on the \"Свадьба на Кипре для израильтян\" page)",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/uslughi/svadba-dlya-izrailtyan/",
+      "notes": "Israeli couple names; text duplicated twice on the page (desktop/mobile blocks). Personal names/handles of third parties: get client confirmation + couple consent before reuse.",
+      "id": "related-14",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false
+    },
+    {
+      "author_as_shown": "Ирина и Александр",
+      "text_verbatim": "Наша молодая семья выражает огромную благодарность Paradise Wedding Cyprus и лично Виолетте за проведение свадьбы! Это была невероятно романтичная, красивая и продуманная церемония.\n\nКоманда справилась с поставленной задачей на отлично! Профессиональный визажист помог создать образ невесте. Флорист выбрал букет, бутоньерку и поработал над оформлением пространства. Фотограф сделал классную фотосессию, которая позволит нам вспоминать о волшебном путешествии на остров в Средиземном море.\n\nМы очень рады, что нашли именно вас и доверили вам проведение такого ответственного и волнительного мероприятия. И во время подготовки и на самой церемонии была приятная атмосфера, не чувствовалось напряжения. Спасибо за то, что подарили нам такие яркие эмоции!",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/uslughi/oficialnaya-svadba/",
+      "id": "related-15",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false,
+      "notes": "Personal names/handles of third parties: get client confirmation + couple consent before reuse."
+    },
+    {
+      "author_as_shown": "Ирина и Александр",
+      "text_verbatim": "Благодарим вас за создание волшебного праздника и организацию мероприятия! Весь вечер мы были уверены, что все пройдет как запланировано!\n\nВы очень приятные и позитивные люди! Желаем вам и вашему бизнесу только побед и благодарных клиентов!",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/uslughi/svadba-dlia-dvoikh/",
+      "notes": "SAME author names as the oficialnaya-svadba review but DIFFERENT text; this exact text also appears under \"Максим\" on /uslughi/uzhin-na-bierieghu/ -> credibility issue, do not reuse without client confirmation. Personal names/handles of third parties: get client confirmation + couple consent before reuse.",
+      "id": "related-16",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false
+    },
+    {
+      "author_as_shown": "Максим",
+      "text_verbatim": "Благодарим вас за создание волшебного праздника и организацию мероприятия! Весь вечер мы были уверены, что все пройдет как запланировано!\n\nВы очень приятные и позитивные люди! Желаем вам и вашему бизнесу только побед и благодарных клиентов!",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/uslughi/uzhin-na-bierieghu/",
+      "notes": "Identical text to \"Ирина и Александр\" on /uslughi/svadba-dlia-dvoikh/ -> duplicate/recycled review. Personal names/handles of third parties: get client confirmation + couple consent before reuse.",
+      "id": "related-17",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false
+    },
+    {
+      "author_as_shown": "ИГОРЬ И ЕВГЕНИЯ",
+      "text_verbatim": "Если вы планируете свадьбу на греческих островах, советуем обратиться в Paradise Wedding Cyprus! Мы очень довольны работой Виолетты и ее команды. Ребята провели незабываемую свадебную церемонию при нашей минимальной вовлеченности. Мы только определились с датами и выбрали общую концепцию праздника. Мы действительно смогли почувствовать себя гостями на нашем важном празднике. Не пришлось контролировать каждую мелочь, а была возможность эмоционально подготовиться к свадьбе.\n\nФотограф Раиса сделала потрясающие снимки. Она задавала атмосферу, подбадривала нас в то время, когда мы терялись, выбирала наиболее выгодные ракурсы. В результате у нас стопка фотографий, которые мы будем пересматривать вместе с внуками)",
+      "language": "ru",
+      "date_if_any": null,
+      "rating_if_any": null,
+      "source_if_any": "site",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/uslugi-arendy/svadba-na-iakhtie/",
+      "notes": "Mentions \"свадьбу на греческих островах\" (sic). Personal names/handles of third parties: get client confirmation + couple consent before reuse.",
+      "id": "related-18",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false
+    },
+    {
+      "author_as_shown": "Антон и Катя",
+      "text_verbatim": "Спасибо Виолетте и ее коллективу профессионалов! Мы стали семьей 20.05.2017 года, но помним этот праздник в мельчайших подробностях.\n\nЯркое солнце, отличная погода и команда влюбленных в свое дело профессионалов, которая предусмотрела каждую деталь для создания праздничной атмосферы. Каждый момент был продуман, сделан качественно.\n\nВиолетта нашла нам опытного стилиста и визажиста, помогла выбрать фотографа.\n\nНесмотря на то, что к ребятам мы обратились за месяц до торжества, а это небольшой срок, все пожелания были учтены.\n\nСпасибо за заботу и за то, что в такой ответственный день вы были с нами рядом и помогали нам стать семьей в такой атмосфере!",
+      "language": "ru",
+      "date_if_any": "20.05.2017 (stated in text)",
+      "rating_if_any": null,
+      "source_if_any": "site",
+      "photo_if_any": null,
+      "page_url": "https://svadba-kipr.com/uslughi/simvolichieskaia-tsieriemoniia/",
+      "notes": "Symbolic ceremony. Personal names/handles of third parties: get client confirmation + couple consent before reuse.",
+      "id": "related-19",
+      "site": "svadba-kipr.com (RELATED property; ownership by client NOT confirmed — see related_properties)",
+      "transcribed_from_image": false
+    }
+  ],
+  "faq": {
+    "heading_original": "שאלות נפוצות",
+    "subheading_original": "תשובות לשאלות הנפוצות ביותר של זוגות מישראל",
+    "items": [
+      {
+        "q_original": "האם זה מתאים אם יש לנו אזרחויות שונות?",
+        "a_original": "כן. זהו אחד הבקשות הנפוצות ביותר. אנו מארגנים רישום נישואין רשמי בקפריסין ומסבירים כיצד זוגות מישראל נוהגים לפעול בהמשך.",
+        "language": "he",
+        "source_url": "https://paradise-wedding.co.il/#faq"
+      },
+      {
+        "q_original": "האם אתם מסייעים בהליך “סטופר” בישראל?",
+        "a_original": "איננו מבצעים את ההליך בישראל ואיננו מחליפים עורך דין, אך מסבירים את הלוגיקה הכללית של התהליך ומכינים מצידנו את כל המסמכים הקשורים לרישום הנישואין בקפריסין.",
+        "language": "he",
+        "source_url": "https://paradise-wedding.co.il/#faq"
+      },
+      {
+        "q_original": "האם אתם מסייעים בתרגום ואפוסטיל למסמכים?",
+        "a_original": "כן. בצוות שלנו יש נוטריון המבצע תרגום של תמצית רישום ומסמכים נוספים לאנגלית עם אפוסטיל.",
+        "language": "he",
+        "source_url": "https://paradise-wedding.co.il/#faq"
+      },
+      {
+        "q_original": "האם הרישום הוא רשמי ומוכר?",
+        "a_original": "כן. הנישואין נרשמים בעירייה בקפריסין ובעלי תוקף משפטי.",
+        "language": "he",
+        "source_url": "https://paradise-wedding.co.il/#faq"
+      },
+      {
+        "q_original": "באיזו שפה מתקיים הטקס?",
+        "a_original": "החלק הרשמי מתקיים באנגלית. במידת הצורך אנו מספקים ליווי ותמיכה ברוסית.",
+        "language": "he",
+        "source_url": "https://paradise-wedding.co.il/#faq"
+      },
+      {
+        "q_original": "אם איננו יודעים איזו חבילה לבחור?",
+        "a_original": "פנו אלינו. נשאל מספר שאלות ונציע את הפתרון המתאים ביותר למצב שלכם.",
+        "language": "he",
+        "source_url": "https://paradise-wedding.co.il/#faq"
+      }
+    ]
+  },
+  "contact_section": {
+    "heading_original": "צרו קשר ב-WhatsApp",
+    "text_original": "שאלו שאלה — נחזור אליכם במהירות ונעזור לבחור את פורמט החתונה המתאים",
+    "buttons": [
+      {
+        "text_original": "כתיבה ב-WhatsApp",
+        "href": "https://wa.me/972507140187"
+      },
+      {
+        "text_original": "Написать в WhatsApp",
+        "href": "https://wa.me/35796622842"
+      }
+    ],
+    "source_url": "https://paradise-wedding.co.il/#contact"
+  },
+  "privacy_policy": {
+    "url": "https://paradise-wedding.co.il/privacy-policy",
+    "text_original": "האתר אינו אוסף, שומר או מעבד מידע אישי של גולשים.כל יצירת הקשר מתבצעת באמצעות WhatsApp או אפליקציות מסרים חיצוניות בלבד.\nהשימוש ב-WhatsApp כפוף למדיניות הפרטיות ולתנאי השימוש של WhatsApp.האתר אינו כולל טפסי יצירת קשר, הרשמה או תשלומים ואינו שומר נתונים אישיים בשרתים שלו.אם יש לכם שאלות בנושא פרטיות, ניתן לפנות אלינו ישירות ב-WhatsApp."
+  },
+  "contacts": {
+    "client_site": {
+      "whatsapp": [
+        {
+          "number": "+972 50-714-0187",
+          "link": "https://wa.me/972507140187",
+          "label_original": "כתיבה ב-WhatsApp",
+          "where": "#contact button + floating WhatsApp icon (bottom of page)",
+          "source_url": "https://paradise-wedding.co.il/"
+        },
+        {
+          "number": "+357 96 622842",
+          "link": "https://wa.me/35796622842",
+          "label_original": "Написать в WhatsApp",
+          "where": "#contact button (Russian-language label)",
+          "source_url": "https://paradise-wedding.co.il/"
+        }
+      ],
+      "phones_tel_links": [],
+      "emails": [],
+      "facebook": null,
+      "instagram": {
+        "handle": "paradise_cyprus_wedding",
+        "link_as_on_site": "https://www.instagram.com/paradise_cyprus_wedding?igsh=NmVpaXh4MDk3Z3lq",
+        "canonical": "https://www.instagram.com/paradise_cyprus_wedding/",
+        "where": "navbar + footer"
+      },
+      "address": null,
+      "contact_form": null,
+      "privacy_statement_on_contact": "\"כל יצירת הקשר מתבצעת באמצעות WhatsApp או אפליקציות מסרים חיצוניות בלבד\" (privacy-policy)"
+    },
+    "related_site_svadba_kipr_com": {
+      "note": "Different numbers from the Hebrew site — confirm which are current before reuse.",
+      "phones": [
+        {
+          "number": "+357 96727341",
+          "channels": "Viber / WhatsApp / tel",
+          "source_url": "https://svadba-kipr.com/contacts/"
+        },
+        {
+          "number": "+357 96230563",
+          "channels": "phone in meta descriptions",
+          "source_url": "https://svadba-kipr.com/about-us/"
+        }
+      ],
+      "emails": [
+        {
+          "email": "maxphotopep@gmail.com",
+          "source_url": "https://svadba-kipr.com/contacts/",
+          "note": "Looks like a photographer's personal mailbox (team photographer \"Пепи Иванов\") — do not publish without client confirmation."
+        }
+      ],
+      "instagram": "https://www.instagram.com/paradise_cyprus_wedding (same handle as Hebrew site)",
+      "map_pin": {
+        "address_decoded_from_google_maps_embed": "Eleftheriou Venizelou 19, Egkomi, Кипр",
+        "coords": "35.1596, 33.3137",
+        "source_url": "https://svadba-kipr.com/contacts/",
+        "note": "Egkomi is in the Nicosia district, while all venues/photos are Paphos-area — may be an office/registered address or outdated; confirm."
+      }
+    }
+  },
+  "legal_company": {
+    "client_site": {
+      "copyright_original": "© 2022 Paradise Wedding. All right reserved.",
+      "company_name_registered": null,
+      "registration_number": null,
+      "vat": null,
+      "address": null,
+      "terms_page": null,
+      "accessibility_statement": null,
+      "note": "No legal entity, registration number or address anywhere on paradise-wedding.co.il."
+    },
+    "related_site": {
+      "text_original": "Официальная зарегистрированная компания. Официальная дата основания — 2015 год. За это время провели 250 свадеб. Подарили подарки каждому клиенту",
+      "source_url": "https://svadba-kipr.com/about-us/",
+      "brand": "«Paradise Wedding Cyprus»"
+    },
+    "name_collision_warning": {
+      "text": "A different Cyprus business \"PARADISE WEDDING DREAM\" (business name EE31628, Paphos, registered 19/02/2008; owner name listed in registry snippets) exists and is active on Facebook. NOT verified as the client — do not use its registry data. Also paradisewedding.gr is an unrelated Greek shop; ParadiseWeddings.com (US) unrelated.",
+      "sources": [
+        "https://companiesregistry.cy/company-details/paradise-wedding-dream-31628",
+        "https://companieshousecyprus.com/company/paradise-wedding-dream-ee31628"
+      ]
+    }
+  },
+  "other_claims": {
+    "client_site": [
+      {
+        "claim_original": "מסמכים עם אפוסטיל לשימוש בישראל",
+        "where": "hero subtitle + meta description"
+      },
+      {
+        "claim_original": "כולל זוגות עם אזרחויות שונות",
+        "where": "hero subtitle"
+      },
+      {
+        "claim_original": "הנישואין נרשמים בעירייה ובעלי תוקף משפטי",
+        "where": "why-cyprus + FAQ"
+      },
+      {
+        "claim_original": "ללא המתנות ארוכות ובירוקרטיה מיותרת",
+        "where": "why-cyprus"
+      },
+      {
+        "claim_original": "עיריות, חוף ים ומקומות ייחודיים לטקסים",
+        "where": "why-cyprus"
+      },
+      {
+        "claim_original": "חתונה רשמית בעירייה “גני אפרודיטה”",
+        "where": "package 3 — only named venue on the site"
+      },
+      {
+        "claim_original": "טקס ליד הים (לאחר 15:00)",
+        "where": "package 4"
+      },
+      {
+        "claim_original": "בצוות שלנו יש נוטריון המבצע תרגום של תמצית רישום ומסמכים נוספים לאנגלית עם אפוסטיל.",
+        "where": "FAQ"
+      },
+      {
+        "claim_original": "החלק הרשמי מתקיים באנגלית. במידת הצורך אנו מספקים ליווי ותמיכה ברוסית.",
+        "where": "FAQ"
+      },
+      {
+        "claim_original": "איננו מבצעים את ההליך בישראל ואיננו מחליפים עורך דין",
+        "where": "FAQ (סטופר)"
+      },
+      {
+        "claim_original": "השכרת רכב • צילום • עיצוב • סטייליסט • ארוחה רומנטית • לוקיישנים",
+        "where": "additional services"
+      },
+      {
+        "claim_original": "סיפורים אמיתיים של זוגות מישראל שנישאו רשמית בקפריסין בליווי שלנו",
+        "where": "reviews subheading (reviews themselves are anonymous)"
+      }
+    ],
+    "municipalities_named_on_client_site": [],
+    "partner_names_on_client_site": [],
+    "visible_in_photos": [
+      "\"ΔΗΜΟΤΙΚΟ ΜΕΓΑΡΟ\" (Municipal Hall) façade — photo 29 (looks like Paphos Municipal Hall; visual guess)",
+      "\"CYPRUS LOVE WEDDING BUS\" / \"DIAMOND BUS\" open-top bus — photo 19 (site alt calls it \"אוטובוס החתונה Cyprus Love\")",
+      "\"TASIES ... cafe\" shop sign with blue shutters — photo 20",
+      "White chapel with Greek and Cypriot flags — photo 21",
+      "Offshore sea stacks resembling Petra tou Romiou (Aphrodite's Rock) — photos 01, 16, 25, 27, 32",
+      "White chalk cliffs — photos 03, 07, 08, 15, 23, 31",
+      "Stone-arched courtyard venue (recurring) — photos 02, 09, 10, 18, 24, 26, 28, 33"
+    ],
+    "related_site": [
+      {
+        "claim_original": "Утром вы прилетаете, днем еще до обеда заключаете брак (муниципалитет работает с 9.00 до 13.30), вечером возвращаетесь домой.",
+        "source_url": "https://svadba-kipr.com/uslughi/svadba-dlya-izrailtyan/"
+      },
+      {
+        "claim_original": "Апостиль на свидетельств о браке с бесплатной доставкой",
+        "source_url": "https://svadba-kipr.com/uslughi/svadba-dlya-izrailtyan/",
+        "note": "499 € \"Официальная Свадьба за 1 день\" package"
+      },
+      {
+        "claim_original": "Вы должны быть на Кипре 2-3 рабочих дня после свадьбы для получения всех документов.",
+        "source_url": "https://svadba-kipr.com/uslughi/oficialnaya-svadba/",
+        "note": "CONFLICTS with same-day return + the FlyWed promise \"fly home with apostilled documents\" — must clarify with client (likely: certificate+apostille delivered/couriered after return)."
+      },
+      {
+        "claim_original": "Все вышеуказанные документы необходимо отсканировать и отправить нам не позднее 15 дней до регистрации.",
+        "source_url": "https://svadba-kipr.com/uslughi/oficialnaya-svadba/"
+      },
+      {
+        "claim_original": "Какие документы нужны для бракосочетания: Даркон — действующий паспорт. / Тамцит ришум или справку о семейном положении. Главное не забудьте, что этот документ действителен только 3 месяца после получения. / Справка о свободе / Свидетельство о рождении. Все эти документы обязательно нужно заранее перевести на английский язык. При этом на них также необходимо проставить Апостиль, подпись переводчика должна быть официально заверена у нотариуса.",
+        "source_url": "https://svadba-kipr.com/uslughi/svadba-dlya-izrailtyan/"
+      },
+      {
+        "claim_original": "Своим клиентам мы предлагаем бракосочетание и в садах Афродиты ... Всего пять минут пешком по уютным улочкам старого города, и вы окажетесь на центральной площади. А там вас ждет старейший храм — церковь святого Параскевы. Она построена не позже, чем в 843 году.",
+        "source_url": "https://svadba-kipr.com/uslughi/svadba-dlya-izrailtyan/",
+        "note": "Likely the \"גני אפרודיטה\" of package 3; St Paraskevi church => Geroskipou/Yeroskipou (inference, confirm)."
+      },
+      {
+        "claim_original": "Team: РАИСА ПАНАЙОТОВА — ФОТОГРАФ; ПЕПИ ИВАНОВ — ФОТОГРАФ (\"Разговаривает на 4 языках\"); ВИОЛЕТТА — КООРДИНАТОР (\"Талантливый Флорист ... Занимается свадебным декором уже более 5 лет\"). Reviews also name florist Оля/Ольга and stylist Марина.",
+        "source_url": "https://svadba-kipr.com/about-us/"
+      },
+      {
+        "claim_original": "Locations pages: Айя-Напа (Мост влюбленных, Мыс Каво-Греко), Лимассол, Пафос (Место рождения Афродиты, Белые скалы), Пляж Сатира (Сиренс), Губернаторский пляж, Пляж Святого Георгия",
+        "source_url": "https://svadba-kipr.com/mesta/"
+      },
+      {
+        "claim_original": "Older price list: Аренда свадебного декора от 200 €; Символическая свадьба от 650 €; Официальная свадьба от 700 €; Венчание от 850 €; Свадьба для двоих от 650 €; Символическая свадьба на яхте от 1 600 €",
+        "source_url": "https://svadba-kipr.com/tseny/",
+        "note": "Outdated vs Hebrew site prices."
+      },
+      {
+        "claim_original": "RU official packages: «СТАНДАРТ» 900 €, «ЛЮКС» 1200 €, «Выездная Официальная Свадьба с аркой» 1550 € — each lists coordinator, document prep, municipality booking, fees, apostille, certificate delivery to hotel, transfer, ceremony translator, witnesses, bouquet, boutonniere, champagne, photography (+30 min / 2 h).",
+        "source_url": "https://svadba-kipr.com/uslughi/oficialnaya-svadba/",
+        "note": "Same price points as Hebrew packages 2–4 but different names/contents — useful to ask the client what the Hebrew packages really include (apostille, translator, witnesses, delivery)."
+      }
+    ]
+  },
+  "videos": {
+    "client_site": [],
+    "client_site_note": "No video embeds on paradise-wedding.co.il (one review mentions \"התמונות והווידאו\").",
+    "related": [
+      {
+        "url": "https://www.youtube.com/watch?v=eDMj3Lwm944",
+        "title_public": "Weeding Cyprus",
+        "channel": "TrashHolder (@trashholder8784)",
+        "embedded_on": [
+          "https://svadba-kipr.com/",
+          "https://svadba-kipr.com/en/",
+          "https://svadba-kipr.com/he/"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=h2ewGKAH1-E",
+        "title_public": "свадебный клип",
+        "channel": "Екатерина (personal channel)",
+        "embedded_on": [
+          "https://svadba-kipr.com/video-portfolio/",
+          "https://svadba-kipr.com/portfolio/"
+        ]
+      },
+      {
+        "url": "https://www.youtube.com/watch?v=-zNrvkotzjU",
+        "title_public": "свадьба",
+        "channel": "Екатерина (personal channel)",
+        "embedded_on": [
+          "https://svadba-kipr.com/video-portfolio/",
+          "https://svadba-kipr.com/portfolio/"
+        ]
+      },
+      {
+        "url": "https://www.instagram.com/reel/DXBdTLsCIy4/",
+        "title_public": "חתונה בקפריסין עם paradise wedding (from search snippet)",
+        "channel": "Instagram (account not verified)",
+        "embedded_on": []
+      }
+    ],
+    "note": "Videos sit on third-party/personal YouTube channels — ownership/rights unclear; ask client for source files."
+  },
+  "related_properties": [
+    {
+      "url": "https://svadba-kipr.com/",
+      "name": "Paradise Wedding Cyprus (svadba-kipr.com) — WordPress, RU (root) / EN (/en/) / HE (/he/, /tseny-he/)",
+      "relation": "VERY LIKELY same business/team, NOT confirmed as owned by the client.",
+      "evidence": [
+        "Same Instagram handle paradise_cyprus_wedding linked in header/footer",
+        "Hosts the full-size originals of 4 photos used on paradise-wedding.co.il (DSC_7763, DSC_0344, DSC_4115, DSC_7993; image comparison RMSE ≈ 0.002)",
+        "Same stats (250+ couples, 7+ years, 5000+ guests) and same price points 900/1200/1550 €",
+        "Brand \"Paradise Wedding\" / \"Paradise Wedding Cyprus\""
+      ],
+      "differences": [
+        "Different phone numbers (+357 96727341, +357 96230563) and an email (maxphotopep@gmail.com)",
+        "Older/different prices and package contents",
+        "Hebrew pages are rendered in broken reversed word order (unusable)"
+      ],
+      "size": {
+        "pages": 41,
+        "blog_posts": 10,
+        "testimonials": 5,
+        "wp_media_items": 553
+      },
+      "extracted_to": "docs/research/source-content.md (Appendix A, verbatim)",
+      "reuse_status": "Text/photos/reviews from this site: ask client to confirm ownership + rights before reuse (some photos may belong to the team photographers)."
+    }
+  ],
+  "photos_summary": {
+    "manifest": "assets/source-photos/manifest.json",
+    "client_site_unique_photos": 38,
+    "files_downloaded": 43,
+    "note": "39 webp from client site (11 and 14 are the same frame) + 4 full-res JPG originals (from related site) for the 4 photos the client site shows at only 1024px; old logo/favicons in _misc/.",
+    "best_8_hero_candidates": [
+      "15-gallery-9cc4ee-17.webp",
+      "25-gallery-ef5f59-unnamed-5-1.webp",
+      "16-gallery-868e42-20.webp",
+      "18-gallery-d90276-21.webp",
+      "29-gallery-6f0b66-13.webp",
+      "07-hero-1da9c7-unnamed-5.webp",
+      "08-hero-8007bb-ree.webp",
+      "04-hero-0940af-unnamed-5-1.webp"
+    ],
+    "runners_up": [
+      "01-hero-e1093f-unnamed-3-1.webp",
+      "03-hero-f6ed9d-747.webp",
+      "30-gallery-84913d-14.webp",
+      "33-gallery-095792-19.webp",
+      "17-gallery-3a0f48-16.webp",
+      "39-contact-0dd604-unnamed-7-1.webp"
+    ]
+  },
+  "problems_found": [
+    "html has no lang=\"he\" / dir=\"rtl\"; Hebrew page renders LTR (layout mirrored wrong, parentheses misplaced e.g. \"(יום אחד) רישום ...\").",
+    "#gallery section shows the packages heading \"חבילות חתונה ומחירים\" (copy-paste bug) — gallery has no own heading.",
+    "All 12 hero images + CTA images have empty alt; the formats image has template alt \"Dashboard mockup\".",
+    "Package 2 item glues two items: \"שני סטנדים דקורטיביים עם פרחיםעיצוב שולחן הרישום\".",
+    "Package 5 (2000 €) does not list municipal fees, champagne or ceremony language that cheaper packages list — likely omission, confirm.",
+    "Apostille explicitly listed only in package 1 (500 €) although hero promises \"מסמכים עם אפוסטיל\" — confirm for packages 2–5.",
+    "\"יותר מ-5,000 זוגות ואורחים מרוצים\" — must NOT be reused (brief). \"מעל 7 שנות\" likely stale (company founded 2015 per related site). \"יותר מ-250 ... נרשמו לנישואין רשמיים\" may overstate (RU source: 250 weddings total).",
+    "Reviews are anonymous, undated, no source; decorative 5 stars; no schema-able attribution. Hebrew reads partly translated.",
+    "Footer \"© 2022\" stale and \"All right reserved\" typo; privacy text missing spaces after periods (\"גולשים.כל\", \"WhatsApp.האתר\", \"שלו.אם\").",
+    "Hebrew phrasing that sounds translated/calqued: \"זהו אחד הבקשות הנפוצות ביותר\" (gender error; should be \"זו אחת הבקשות\"), \"מסבירים את הלוגיקה הכללית של התהליך\", \"חתונה וחופשה רומנטית באותו פורמט\" / \"פורמטי חתונה\" / \"פורמט\" (Russian calque), \"טקסט הטקס באנגלית\" (better \"נוסח הטקס\"), \"מסבירים כיצד זוגות מישראל נוהגים לפעול בהמשך\" (vague), \"ליווי מתאם/ת\".",
+    "Related RU site: identical review text published under two different names (\"Ирина и Александр\" vs \"Максим\"); same names used for two different texts — credibility risk.",
+    "Related site conflict: \"stay 2–3 working days after the wedding to receive all documents\" vs \"fly in the morning, home in the evening\" — directly affects FlyWed promise; clarify.",
+    "Photos: no watermarks found. 4 gallery photos were only 1024px on the client site (full originals recovered). Most others are 2500px heavily-compressed WebP (q≈92 but small files, slight softness/halos on some, e.g. 15). Practically all photos show identifiable couples — confirm consent.",
+    "Unknown third-party script injected via Webflow embed (cb.bestfreecdn.com/storage/js/cb-8373.js)."
+  ]
+}

@@ -8,3 +8,7 @@ dist/
 !.env.example
 .lighthouse/
 .cache/
+
+# raw downloads from the source site (curated copies live in packages/core/src/photos)
+assets/source-photos/*
+!assets/source-photos/manifest.json
