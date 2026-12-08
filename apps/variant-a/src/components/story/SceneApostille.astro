@@ -32,15 +32,17 @@ const C = STORY_HE.certificate;
     <circle cx="150" cy="300" r="22" fill="#d9a45b" opacity="0.9"/><circle cx="150" cy="300" r="15" fill="none" stroke="#fffaf0" stroke-width="1.5"/>
   </g></g>
   <!-- apostille, stapled on top -->
-  <g class="ap-form"><g filter="url(#ap-sh)" transform="translate(380 220) rotate(4)">
+  <!-- The apostille is an English (LTR) form: isolate it from the page's RTL direction. -->
+  <g class="ap-form" direction="ltr"><g filter="url(#ap-sh)" transform="translate(380 220) rotate(4)">
     <rect width="270" height="330" rx="4" fill="#ffffff"/>
-    <text x="135" y="44" text-anchor="middle" class="svg-ui" font-size="22" font-weight="700" fill="#1e1b2e" letter-spacing="4">{A.title}</text>
-    <text x="135" y="62" text-anchor="middle" class="svg-ui" font-size="8.5" fill="#625a70">{A.convention}</text>
-    <g class="svg-ui" font-size="9.5" fill="#1e1b2e" opacity="0.75">
+    <text x="135" y="44" text-anchor="middle" direction="ltr" class="svg-ui" font-size="22" font-weight="700" fill="#1e1b2e" letter-spacing="4">{A.title}</text>
+    <text x="135" y="62" text-anchor="middle" direction="ltr" class="svg-ui" font-size="8.5" fill="#625a70">{A.convention}</text>
+    <g class="svg-ui" font-size="9.5" fill="#1e1b2e" opacity="0.75" direction="ltr" text-anchor="start">
       {A.fields.map((f, i) => (
         <g>
-          <text x="24" y={92 + i * 21}>{i + 1}. {f}</text>
-          <path d={`M${110 + (i > 4 ? 0 : 20)} ${94 + i * 21}h136`} stroke="#1e1b2e" stroke-opacity="0.18" />
+          <text x="24" y={92 + i * 21} direction="ltr" text-anchor="start">{i + 1}. {f}</text>
+          {/* fill-in line to the right of the label, inside the 270-wide sheet (fields 1-4 have the long labels) */}
+          <path d={`M${i < 4 ? 154 : 100} ${94 + i * 21}H246`} stroke="#1e1b2e" stroke-opacity="0.18" />
         </g>
       ))}
     </g>

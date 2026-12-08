@@ -168,7 +168,10 @@ if (pk) {
 function updateDock(col?: HTMLElement) {
   if (!dock || !col) return;
   const name = $('.pk__name', col)?.textContent ?? '';
-  const price = $('.pk__price', col)?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+  // "1,200 €" with a no-break space: in the RTL dock it reads like the other prices (€ on the visual left)
+  const amount = $('.pk__price .num', col)?.textContent?.trim() ?? '';
+  const cur = $('.pk__cur', col)?.textContent?.trim() ?? '';
+  const price = amount ? `${amount} ${cur}`.trim() : '';
   const wa = $<HTMLAnchorElement>('.pk__cta a', col)?.href;
   const n = $('[data-dock-name]', dock);
   const p = $('[data-dock-price]', dock);

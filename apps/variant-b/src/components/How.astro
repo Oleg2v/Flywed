@@ -1,6 +1,7 @@
 ---
 import { getHome } from '@flywed/core/content';
 import { B_HE } from '../content/b.he';
+import Nb from './Nb.astro';
 const h = getHome('he');
 const T = B_HE.timeline;
 ---
@@ -18,8 +19,8 @@ const T = B_HE.timeline;
         <li class="how__step" data-reveal style={`transition-delay:${i * 90}ms`}>
           <span class="how__dot" aria-hidden="true"></span>
           <span class="how__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="how__t">{s.title}</h3>
-          <p class="how__p">{s.text}</p>
+          <h3 class="how__t"><Nb text={s.title} /></h3>
+          <p class="how__p"><Nb text={s.text} /></p>
         </li>
       ))}
     </ol>
@@ -38,9 +39,9 @@ const T = B_HE.timeline;
         <p class="how__honest">{T.honest}</p>
       </div>
       <aside class="how__after" aria-labelledby="how-after">
-        <p class="label how__after-k">TLV · ISRAEL</p>
+        <p class="label label--latin how__after-k" lang="en">TLV · ISRAEL</p>
         <h3 id="how-after" class="how__after-t">{h.how.after.title}</h3>
-        <p>{h.how.after.text}</p>
+        <p><Nb text={h.how.after.text} /></p>
       </aside>
     </div>
   </div>
@@ -61,13 +62,18 @@ const T = B_HE.timeline;
   .how__bottom { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.5rem, 3vw, 3rem); margin-block-start: clamp(3rem, 2rem + 4vw, 6rem); }
   .how__plan { background: var(--white); padding: clamp(1.4rem, 1rem + 2vw, 2.6rem); box-shadow: 0 0 0 1px var(--line); }
   .how__plan-title { display: grid; gap: 0.6rem; font-size: var(--fs-xl); font-stretch: 72%; margin-block-end: 1.2rem; }
-  .how__plan-title .label { font-weight: 500; letter-spacing: 0.14em; color: var(--red-ink); }
+  .how__plan-title .label { font-size: var(--fs-sm); color: var(--red-ink); }
   .how__table { inline-size: 100%; border-collapse: collapse; }
   .how__table th, .how__table td { text-align: start; padding: 0.8rem 0; border-block-start: 1px solid var(--line); vertical-align: baseline; }
-  .how__table th { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; color: var(--muted); inline-size: 34%; padding-inline-end: 1rem; text-transform: none; letter-spacing: 0.02em; }
+  .how__table th { font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; color: var(--muted); inline-size: 34%; padding-inline-end: 1rem; }
   .how__table td { font-weight: 600; }
   .how__honest { margin-block-start: 1.1rem; padding: 0.9rem 1rem; background: var(--paper-2); font-size: var(--fs-sm); border-inline-start: 4px solid var(--red-ink); }
-  .how__after { background: var(--blue); color: var(--white); padding: clamp(1.4rem, 1rem + 2vw, 2.6rem); display: grid; gap: 0.9rem; align-content: start; position: relative; overflow: hidden; }
+  /* Sized to its own content (no stretch to the timeline's height, which left a block of empty
+     blue); on desktop it stays in view beside the timeline while that scrolls past. */
+  .how__after { align-self: start; background: var(--blue); color: var(--white); padding: clamp(1.4rem, 1rem + 2vw, 2.6rem); display: grid; gap: 0.9rem; align-content: start; position: relative; overflow: hidden; }
+  @media (min-width: 981px) {
+    .how__after { position: sticky; inset-block-start: calc(var(--header-h) + 2rem); }
+  }
   .how__after::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 10px; background: repeating-linear-gradient(-45deg, var(--red) 0 9px, var(--white) 9px 18px, var(--blue) 18px 27px, var(--white) 27px 36px); }
   .how__after-k { color: rgb(255 255 255 / 0.75); letter-spacing: 0.2em; margin-block-start: 0.6rem; }
   .how__after-t { font-size: var(--fs-2xl); font-stretch: 68%; }

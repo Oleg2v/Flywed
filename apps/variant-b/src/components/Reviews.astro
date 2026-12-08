@@ -23,7 +23,7 @@ const pad = (x: number) => String(x).padStart(2, '0');
 
     <div class="rv__car" role="region" aria-roledescription="carousel" aria-label={h.reviews.h2} data-carousel>
       <div class="rv__ctrl">
-        <p class="rv__pos label" aria-hidden="true"><span class="num" data-car-cur>01</span><span class="rv__of">/</span><span class="num">{pad(n)}</span></p>
+        <p class="rv__pos label label--latin" aria-hidden="true"><span class="num"><span data-car-cur>01</span><span class="rv__of"> / </span>{pad(n)}</span></p>
         <div class="rv__bar" aria-hidden="true"><span class="airmail" data-car-bar style={`--p:${1 / n}`}></span></div>
         <div class="rv__btns">
           <button type="button" class="rv__btn" data-car-prev aria-label={R.prev} hidden><Icon name="arrow" class="rv__ar rv__ar--prev" /></button>
@@ -53,14 +53,16 @@ const pad = (x: number) => String(x).padStart(2, '0');
   .rv .kicker { color: #ff8a80; }
   .rv__top { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-block-end: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
   .rv__top .section-head { margin-block-end: 0; max-inline-size: 52rem; }
-  .rv__stats { display: flex; gap: clamp(1.5rem, 1rem + 3vw, 4rem); margin: 0; }
-  .rv__stats div { display: flex; flex-direction: column-reverse; gap: 0.4rem; max-inline-size: 12rem; }
-  .rv__stats dt { font-size: var(--fs-sm); color: var(--on-night-muted); }
-  .rv__stats dd { margin: 0; font-weight: 850; font-stretch: 62%; font-size: var(--fs-3xl); line-height: 0.85; }
+  /* Each stat is one unit: number over caption, both on the RTL inline-start edge, tops aligned
+     across the pair (a caption that wraps can't push its number out of line). */
+  .rv__stats { display: flex; align-items: start; gap: clamp(1.5rem, 1rem + 3vw, 4rem); margin: 0; }
+  .rv__stats div { display: grid; grid-template-rows: auto auto; justify-items: start; row-gap: 0.4rem; max-inline-size: 12rem; }
+  .rv__stats dt { grid-row: 2; font-size: var(--fs-sm); color: var(--on-night-muted); text-wrap: balance; }
+  .rv__stats dd { grid-row: 1; margin: 0; font-weight: 850; font-stretch: 62%; font-size: var(--fs-3xl); line-height: 0.85; }
 
   .rv__car { border-block-start: 1px solid rgb(255 255 255 / 0.22); padding-block-start: 1.4rem; }
   .rv__ctrl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; margin-block-end: clamp(1.5rem, 1rem + 2vw, 3rem); }
-  .rv__pos { display: flex; gap: 0.5rem; align-items: baseline; color: var(--paper); font-size: var(--fs-sm); }
+  .rv__pos { color: var(--paper); font-size: var(--fs-sm); }
   .rv__of { color: var(--on-night-muted); }
   .rv__bar { block-size: 4px; background: rgb(255 255 255 / 0.15); position: relative; overflow: hidden; }
   .rv__bar span { position: absolute; inset: 0; transform-origin: right; transform: scaleX(var(--p)); transition: transform 0.6s var(--ease-out); background-image: repeating-linear-gradient(-45deg, var(--red) 0 9px, var(--paper) 9px 18px, #6f8fe8 18px 27px, var(--paper) 27px 36px); }

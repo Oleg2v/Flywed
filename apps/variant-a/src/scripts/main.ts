@@ -96,6 +96,20 @@ if ('IntersectionObserver' in window && !env.reducedMotion()) {
 $$('[data-tabs]').forEach((root) => {
   const tabs = $$<HTMLButtonElement>('[role="tab"]', root);
   const panels = $$('[role="tabpanel"]', root);
+  const list = $('[data-tablist]', root);
+  /* On phones the tabs are a horizontal chip scroller: keep the active chip in view.
+     Scrolls only the scroller (never the page), so it causes no vertical jump or layout shift. */
+  const reveal = (i: number, smooth: boolean) => {
+    if (!list || list.scrollWidth <= list.clientWidth + 1) return;
+    const s = list.getBoundingClientRect();
+    const r = tabs[i].getBoundingClientRect();
+    const delta = r.left + r.width / 2 - (s.left + s.width / 2);
+    if (Math.abs(delta) < 2) return;
+    list.scrollTo({ left: list.scrollLeft + delta, behavior: smooth && !env.reducedMotion() ? 'smooth' : 'auto' });
+  };
+  const current = () => Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
+  reveal(current(), false);
+  document.fonts?.ready.then(() => reveal(current(), false));
   const select = (i: number, focus = false) => {
     tabs.forEach((t, k) => {
       const on = k === i;
@@ -104,7 +118,8 @@ $$('[data-tabs]').forEach((root) => {
       panels[k].hidden = !on;
     });
     root.style.setProperty('--pos', tabs[i].dataset.pos ?? '0');
-    if (focus) tabs[i].focus();
+    if (focus) tabs[i].focus({ preventScroll: true });
+    reveal(i, true);
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(i));
@@ -117,6 +132,22 @@ $$('[data-tabs]').forEach((root) => {
       select(n, true);
     });
   });
+});
+
+/* Horizontal scrollers (packages comparison on phones): fade the edge only while more content follows */
+$$('[data-scroll-box]').forEach((box) => {
+  const sc = $('[data-scroll]', box);
+  if (!sc) return;
+  const update = () => {
+    const max = sc.scrollWidth - sc.clientWidth;
+    const x = Math.abs(sc.scrollLeft); // RTL scrollLeft runs negative
+    box.classList.toggle('can-scroll', max > 1);
+    box.classList.toggle('at-end', max > 1 && x >= max - 2);
+  };
+  sc.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update, { passive: true });
+  update();
+  box.classList.add('is-ready');
 });
 
 /* Heavy motion, after first paint */

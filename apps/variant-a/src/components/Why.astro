@@ -52,7 +52,9 @@ const codes = ['PFO', 'LCA', 'PFO', 'TLV', 'PFO', 'LCA'];
     font-family: ui-monospace, "SFMono-Regular", Menlo, monospace; font-size: 0.95rem; letter-spacing: 0.08em; color: var(--gold-light);
     display: grid; gap: 0.2rem; direction: ltr; text-align: start; justify-items: start;
   }
-  [dir="rtl"] .board__code { justify-items: end; text-align: end; }
+  /* Codes stay LTR inside, but the cell hugs the right edge under the "טיסה" header in RTL.
+     (:global, because Astro would otherwise scope the [dir] attribute to this component and the rule never matched.) */
+  :global([dir="rtl"]) .board__code { justify-items: end; text-align: end; }
   .board__code small { color: rgb(246 238 227 / 0.55); font-size: 0.78rem; }
   .board__title { font-size: var(--fs-xl); font-weight: 700; line-height: 1.1; }
   .board__text { margin-block-start: 0.5rem; color: rgb(246 238 227 / 0.78); max-inline-size: 40rem; }
@@ -72,6 +74,7 @@ const codes = ['PFO', 'LCA', 'PFO', 'TLV', 'PFO', 'LCA'];
     .board__head { display: none; }
     .board__row { grid-template-columns: 1fr auto; grid-template-areas: "code status" "body body"; gap: 0.7rem; padding: 1.2rem 0.4rem; }
     .board__code { grid-area: code; display: flex; gap: 0.6rem; }
+    :global([dir="rtl"]) .board__code { justify-self: start; }
     .board__status { grid-area: status; }
     .board__body { grid-area: body; }
   }

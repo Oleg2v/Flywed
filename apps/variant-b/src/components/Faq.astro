@@ -3,6 +3,7 @@ import { getHome } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import Icon from './Icon.astro';
 import { B_HE } from '../content/b.he';
+import Nb from './Nb.astro';
 const h = getHome('he');
 ---
 <section class="faq section" id={h.faq.id} aria-labelledby="faq-title">
@@ -22,7 +23,7 @@ const h = getHome('he');
             <h3 class="faq__q">{f.q}</h3>
             <span class="faq__icon" aria-hidden="true"><Icon name="plus" size={22} /></span>
           </summary>
-          <div class="faq__a"><p>{f.a}</p></div>
+          <div class="faq__a"><p><Nb text={f.a} /></p></div>
         </details>
       ))}
     </div>

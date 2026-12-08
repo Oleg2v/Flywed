@@ -1,0 +1,17 @@
+---
+/**
+ * One way to print a price in the Hebrew (RTL) page: the amount is an LTR
+ * isolate (so "1,200" never reorders) followed by a no-break space and "€".
+ * Logical order is "1,200 €"; in RTL it renders with € to the left of the
+ * amount, exactly like the plain-text prices in the copy ("מ-500 €").
+ * `from` prefixes "מ-" for "starting at" prices.
+ */
+import { formatPrice } from '@flywed/core/content';
+interface Props { value: number; from?: boolean; class?: string }
+const { value, from = false, class: cls } = Astro.props;
+---
+<span class:list={['price', cls]}>{from && 'מ-'}<bdi class="price__amount">{formatPrice(value, 'he')}</bdi>&nbsp;€</span>
+<style>
+  .price { unicode-bidi: isolate; white-space: nowrap; }
+  .price__amount { direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums lining-nums; }
+</style>

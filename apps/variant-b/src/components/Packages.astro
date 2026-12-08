@@ -101,13 +101,13 @@ const ROWS = COMPARE_ROWS.length;
   .pk__col { position: relative; grid-row: 1 / -1; border-inline-start: 1px solid var(--line); cursor: default; transition: background-color 0.35s; }
   .pk__col:hover { background: color-mix(in oklab, var(--paper-2) 70%, transparent); }
   .pk__ch { display: grid; align-content: start; gap: 0.35rem; padding: 1.2rem 1rem 1.3rem; border-block-end: 1px solid var(--line); }
-  .pk__idx { display: flex; gap: 0.5rem; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: none; }
-  .pk__idx .num { color: var(--red-ink); }
+  .pk__idx { display: flex; gap: 0.5rem; align-items: baseline; }
+  .pk__idx .num { font-size: 0.68rem; color: var(--red-ink); }
   .pk__name { font-size: var(--fs-lg); font-stretch: 74%; font-weight: 800; line-height: 1.05; min-block-size: 2.1em; }
   .pk__price { display: flex; align-items: baseline; gap: 0.15rem; margin-block-start: 0.4rem; font-weight: 850; font-stretch: 62%; line-height: 0.86; }
   .pk__price .num { font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4.6rem); letter-spacing: -0.02em; }
   .pk__cur { font-size: var(--fs-xl); }
-  .pk__per { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+  .pk__per { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
   .pk__tag { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.45; margin-block-start: 0.4rem; }
   .pk__rows { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; margin: 0; }
   .pk__row { display: flex; align-items: center; padding: 0.85rem 1rem; border-block-end: 1px solid var(--line); font-size: var(--fs-sm); line-height: 1.3; }

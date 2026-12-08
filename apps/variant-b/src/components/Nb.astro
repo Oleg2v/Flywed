@@ -1,0 +1,10 @@
+---
+/**
+ * Renders copy unchanged, but keeps a one-letter Hebrew prefix with the Latin word that
+ * follows it ("ב-WhatsApp", "ב-Instagram"), so the prefix is never left alone at a line end.
+ */
+interface Props { text: string }
+const { text } = Astro.props;
+const parts = text.split(/((?<![\p{L}\p{N}])[בהוכלמש]-[A-Za-z][A-Za-z0-9]*)/u);
+---
+{parts.map((p, i) => (i % 2 ? <span class="nobr">{p}</span> : p))}

@@ -3,6 +3,7 @@ import { getHome } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import Icon from './Icon.astro';
 import { B_HE } from '../content/b.he';
+import Nb from './Nb.astro';
 const h = getHome('he');
 const D = B_HE.builder;
 const L = D.labels;
@@ -17,7 +18,7 @@ const defCount = D.items.filter((it) => match(it, DEF.c, DEF.s)).length;
     <header class="section-head doc__head">
       <p class="kicker">{D.kicker}</p>
       <h2 id="doc-title" data-split>{D.h2}</h2>
-      <p class="lead">{D.intro}</p>
+      <p class="lead"><Nb text={D.intro} /></p>
     </header>
 
     <div class="doc__grid">
@@ -68,7 +69,7 @@ const defCount = D.items.filter((it) => match(it, DEF.c, DEF.s)).length;
         <p class="doc__validity">{D.validity}</p>
       </div>
       <a class="btn" href={whatsappUrl('he', defMsg)} target="_blank" rel="noopener" data-builder-send data-magnetic data-cursor="WhatsApp">
-        <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>{D.send}</span><span class="sr-only">{h.a11y.newTab}</span>
+        <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span><span><Nb text={D.send} /></span></span><span class="sr-only">{h.a11y.newTab}</span>
       </a>
     </div>
     <p class="sr-only" aria-live="polite" data-doc-live></p>
@@ -101,7 +102,8 @@ const defCount = D.items.filter((it) => match(it, DEF.c, DEF.s)).length;
 
   .doc__list { border-block-start: 2px solid var(--ink); padding-block-start: 0.9rem; }
   .doc__list-t { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-weight: 700; margin-block-end: 0.4rem; }
-  .doc__count { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; color: var(--muted); }
+  .doc__count { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+  .doc__count .num { font-family: var(--mono); font-weight: 500; }
   .doc__nojs { font-size: var(--fs-sm); color: var(--muted); }
   :global(.js) .doc__nojs { display: none; }
   .doc__item { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.8rem; padding-block: 0.75rem; border-block-end: 1px solid var(--line); align-items: start; }
@@ -110,7 +112,7 @@ const defCount = D.items.filter((it) => match(it, DEF.c, DEF.s)).length;
   @keyframes doc-in { from { opacity: 0; transform: translateY(-6px); background: var(--marker); } }
   .doc__box { inline-size: 1.5rem; block-size: 1.5rem; border: 1.5px solid var(--ink); display: grid; place-items: center; margin-block-start: 0.12rem; }
   .doc__txt { display: grid; gap: 0.2rem; line-height: 1.45; }
-  .doc__tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--red-ink); }
+  .doc__tag { font-size: var(--fs-xs); font-weight: 600; color: var(--red-ink); }
 
   .doc__foot { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; flex-wrap: wrap; margin-block-start: clamp(1.8rem, 1rem + 2vw, 3rem); }
   .doc__notes { display: grid; gap: 0.7rem; max-inline-size: 46rem; }

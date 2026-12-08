@@ -34,7 +34,7 @@ const photos = keys.map((k) => PHOTOS[k]);
               class:list={['why__img', { 'is-on': i === 0 }]} data-why-img={i}
             />
           ))}
-          <span class="why__count label" aria-hidden="true"><span class="num" data-why-count>01</span> / <span class="num">06</span></span>
+          <span class="why__count label label--latin" aria-hidden="true"><span class="num"><span data-why-count>01</span> / {String(photos.length).padStart(2, '0')}</span></span>
         </div>
       </div>
     </div>
@@ -48,12 +48,17 @@ const photos = keys.map((k) => PHOTOS[k]);
     display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.5rem;
     padding-block: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); border-block-end: 1px solid var(--line); position: relative;
   }
-  .why__n { grid-row: span 2; font-family: var(--mono); font-size: var(--fs-sm); color: var(--red-ink); padding-block-start: 0.5rem; }
+  .why__n { grid-row: span 2; font-family: var(--mono); font-size: var(--fs-sm); color: var(--red-ink); padding-block-start: 0.5rem; transition: color 0.4s; }
   .why__t { font-size: var(--fs-2xl); font-stretch: 68%; transition: color 0.4s; }
   .why__p { color: var(--ink-2); max-inline-size: 36rem; }
   .why__item::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-end: -1px; block-size: 2px; inline-size: 100%; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform 0.7s var(--ease-out); }
   :global(.js) .why__item.is-on::after { transform: scaleX(1); }
-  :global(.js) .why__item:not(.is-on) .why__t { color: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+  /* Active row (synced with the sticky photo, desktop only): blue heading, red number and the
+     ink rule. Inactive rows stay fully dark (ink heading, muted 6:1 number), never washed out. */
+  @media (min-width: 981px) {
+    :global(.js) .why__item:not(.is-on) .why__n { color: var(--muted); }
+    :global(.js) .why__item.is-on .why__t { color: var(--blue); }
+  }
 
   .why__media { position: sticky; inset-block-start: calc(var(--header-h) + 2rem); }
   .why__frame { position: relative; aspect-ratio: 4 / 5; background: var(--paper-2); overflow: hidden; }
@@ -67,6 +72,5 @@ const photos = keys.map((k) => PHOTOS[k]);
     .why__grid { grid-template-columns: 1fr; }
     .why__media { display: none; }
     .why__item { grid-template-columns: 2.6rem minmax(0, 1fr); }
-    :global(.js) .why__item:not(.is-on) .why__t { color: inherit; }
   }
 </style>

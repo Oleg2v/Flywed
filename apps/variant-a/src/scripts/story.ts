@@ -124,6 +124,9 @@ export function initStory(root: HTMLElement) {
     next.classList.add('is-active');
     const b = built.get(name)!;
     if (reduced) {
+      // instant switch; clear the inline autoAlpha:0 set at init, or the scene stays invisible
+      gsap.set(next, { autoAlpha: 1 });
+      if (prev) gsap.set(prev, { autoAlpha: 0 });
       prev?.classList.remove('is-active');
       b.enter.progress(1);
       b.scrub.progress(1);
@@ -133,6 +136,16 @@ export function initStory(root: HTMLElement) {
     if (prev) gsap.to(prev, { autoAlpha: 0, duration: 0.6, ease: 'power2.out', overwrite: true, onComplete: () => prev.classList.remove('is-active') });
     b.enter.restart();
   };
+
+  // Initial state: the first scene is visible in the HTML; play its entrance.
+  // Set it before the triggers exist: when this module loads with the page already
+  // inside the story, a trigger is active on creation and activates its scene at once,
+  // which must not be undone (hidden again, `current` reset) afterwards.
+  scenes.forEach((s, name) => { if (name !== 'prep') gsap.set(s, { autoAlpha: 0 }); });
+  current = 'prep';
+  dots[0]?.classList.add('is-active');
+  if (reduced) { built.get('prep')!.enter.progress(1); built.get('prep')!.scrub.progress(1); }
+  else built.get('prep')!.enter.play(0);
 
   chapters.forEach((ch, i) => {
     const b = built.get(ch.dataset.scene!)!;
@@ -148,11 +161,5 @@ export function initStory(root: HTMLElement) {
     });
   });
 
-  // Initial state: the first scene is visible in the HTML; play its entrance.
-  scenes.forEach((s, name) => { if (name !== 'prep') gsap.set(s, { autoAlpha: 0 }); });
-  current = 'prep';
-  dots[0]?.classList.add('is-active');
-  if (reduced) { built.get('prep')!.enter.progress(1); built.get('prep')!.scrub.progress(1); }
-  else built.get('prep')!.enter.play(0);
   ScrollTrigger.refresh();
 }

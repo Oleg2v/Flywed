@@ -28,12 +28,12 @@ const h1b = h.hero.h1.slice(cut + 1);
 
       <div class="hero__stage" data-stage>
         <div class="stage" aria-hidden="true">
-          <p class="stage__route label">{B.route}</p>
+          <p class="stage__route label label--latin" lang="en">{B.route}</p>
           <div class="seam airmail" data-seam></div>
           {B.passports.map((p, i) => (
             <div class:list={['pp', i === 0 ? 'pp--a' : 'pp--b']} data-pp={i}>
               <div class="pp__cover">
-                <span class="pp__top">PASSPORT · דרכון</span>
+                <span class="pp__top"><span lang="en">PASSPORT</span> · <span class="pp__he">דרכון</span></span>
                 <svg class="pp__globe" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" /><ellipse cx="50" cy="50" rx="17" ry="40" /><path d="M10 50h80M16 30h68M16 70h68" /></svg>
                 <svg class="pp__chip" viewBox="0 0 40 26"><rect x="1" y="1" width="38" height="24" rx="4" /><circle cx="20" cy="13" r="5" /><path d="M1 13h14M25 13h14" /></svg>
                 <span class="pp__code">{p.code}</span>
@@ -80,7 +80,7 @@ const h1b = h.hero.h1.slice(cut + 1);
   .hero__pin { min-block-size: calc(100svh - var(--header-h)); display: grid; align-items: center; padding-block: clamp(1.5rem, 3vh, 3rem) clamp(2rem, 4vh, 3.5rem); }
   .hero__grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: clamp(2rem, 4vw, 5rem); align-items: center; }
   .hero__copy { display: grid; gap: 1.25rem; justify-items: start; }
-  .hero__eyebrow { color: var(--red-ink); }
+  .hero__eyebrow { font-size: var(--fs-sm); color: var(--red-ink); }
   .hero__h1 { font-size: clamp(3.1rem, 0.9rem + 6.4vw, 8.4rem); font-stretch: 66%; font-weight: 850; line-height: 0.9; letter-spacing: -0.015em; }
   .hero__h1 > span { display: block; }
   .hero__h1 > span + span { color: var(--blue); }
@@ -107,6 +107,7 @@ const h1b = h.hero.h1.slice(cut + 1);
   .pp--a .pp__cover { background: var(--blue); }
   .pp--b .pp__cover { background: #7c1d1a; }
   .pp__top { font-family: var(--mono); font-size: clamp(0.5rem, 0.6vw, 0.66rem); letter-spacing: 0.14em; }
+  .pp__he { font-family: var(--sans); font-weight: 600; letter-spacing: 0; }
   .pp__globe { inline-size: 54%; fill: none; stroke: currentColor; stroke-width: 2.2; }
   .pp__chip { inline-size: 26%; fill: none; stroke: currentColor; stroke-width: 1.6; }
   .pp__code { font-family: var(--mono); font-size: clamp(0.55rem, 0.7vw, 0.75rem); letter-spacing: 0.2em; margin-block-start: 0.6rem; }

@@ -3,6 +3,7 @@ import { getHome } from '@flywed/core/content';
 import { whatsappUrl, INSTAGRAM } from '@flywed/core/contacts';
 import Icon from './Icon.astro';
 import { B_HE } from '../content/b.he';
+import Nb from './Nb.astro';
 const h = getHome('he');
 ---
 <section class="cta on-night" id={h.cta.id} aria-labelledby="cta-title" data-dock-hide>
@@ -13,7 +14,7 @@ const h = getHome('he');
       {B_HE.cta.lines.map((l, i) => <span class:list={['cta__line', { 'is-last': i === B_HE.cta.lines.length - 1 }]} data-cta-line>{l}</span>)}
     </p>
     <div class="cta__row">
-      <p class="cta__text">{h.cta.text}</p>
+      <p class="cta__text"><Nb text={h.cta.text} /></p>
       <div class="cta__btns">
         <a class="btn btn--paper" href={whatsappUrl('he', h.hero.whatsappMessage)} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
           <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>{h.cta.button}</span><span class="sr-only">{h.a11y.newTab}</span>
@@ -23,7 +24,7 @@ const h = getHome('he');
         </a>
       </div>
       <a class="cta__ig" href={INSTAGRAM.url} target="_blank" rel="noopener">
-        <Icon name="instagram" size={20} /><span>{h.cta.instagram}</span><span class="cta__handle" lang="en" dir="ltr">@{INSTAGRAM.handle}</span><span class="sr-only">{h.a11y.newTab}</span>
+        <Icon name="instagram" size={20} /><span><Nb text={h.cta.instagram} /></span><span class="cta__handle" lang="en" dir="ltr">@{INSTAGRAM.handle}</span><span class="sr-only">{h.a11y.newTab}</span>
       </a>
     </div>
   </div>

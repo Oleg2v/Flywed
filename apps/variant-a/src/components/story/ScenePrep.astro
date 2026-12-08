@@ -26,7 +26,7 @@
   </g></g>
 
   <!-- passport -->
-  <g class="pr-passport"><g filter="url(#pr-sh)" transform="translate(118 420) rotate(10)">
+  <g class="pr-passport"><g filter="url(#pr-sh)" transform="translate(118 384) rotate(10)">
     <rect width="150" height="200" rx="12" fill="#22305a"/>
     <circle cx="75" cy="84" r="26" fill="none" stroke="#d9a45b" stroke-width="2.5"/>
     <circle cx="75" cy="84" r="14" fill="none" stroke="#d9a45b" stroke-width="1.5"/>
@@ -40,38 +40,39 @@
     <rect x="12" y="14" width="206" height="62" rx="24" fill="#17505c"/>
     <rect x="12" y="50" width="206" height="26" fill="#17505c"/>
     <circle cx="190" cy="46" r="14" fill="#f2c47e"/>
-    <text x="168" y="51" text-anchor="end" direction="rtl" class="svg-ui" font-size="14" font-weight="600" fill="#fff">FlyWed</text>
+    <text x="168" y="51" text-anchor="end" direction="ltr" class="svg-ui" font-size="14" font-weight="600" fill="#fff">FlyWed</text>
     <g class="pr-bubble pr-bubble--1">
       <rect x="62" y="98" width="146" height="58" rx="14" fill="#d8f2c9"/>
-      <text x="198" y="122" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">רוצים להתחתן</text>
-      <text x="198" y="142" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">בקפריסין!</text>
+      <text x="196" y="122" text-anchor="start" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">רוצים להתחתן</text>
+      <text x="196" y="142" text-anchor="start" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">בקפריסין!</text>
     </g>
     <g class="pr-bubble pr-bubble--2">
       <rect x="22" y="170" width="160" height="78" rx="14" fill="#fff"/>
-      <text x="172" y="194" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">מזל טוב מראש!</text>
-      <text x="172" y="214" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">שולחים לכם רשימת</text>
-      <text x="172" y="234" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">מסמכים</text>
+      <text x="170" y="194" text-anchor="start" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">מזל טוב מראש!</text>
+      <text x="170" y="214" text-anchor="start" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">שולחים לכם רשימת</text>
+      <text x="170" y="234" text-anchor="start" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">מסמכים</text>
     </g>
     <g class="pr-bubble pr-bubble--3">
       <rect x="22" y="262" width="160" height="58" rx="14" fill="#fff"/>
-      <text x="172" y="286" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">התאריך בעירייה</text>
-      <text x="172" y="306" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">סגור. נתראה בפאפוס</text>
+      <text x="170" y="286" text-anchor="start" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">התאריך בעירייה</text>
+      <text x="170" y="306" text-anchor="start" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">סגור. נתראה בפאפוס</text>
     </g>
   </g></g>
 
-  <!-- checklist -->
-  <g class="pr-check"><g filter="url(#pr-sh)" transform="translate(360 430) rotate(-3)">
-    <rect width="300" height="170" rx="16" fill="#fffaf2"/>
-    <g class="svg-ui" font-size="17" fill="#1e1b2e" text-anchor="end" direction="rtl">
-      <text x="250" y="48">כותבים לנו</text>
-      <text x="250" y="96">מסמכים ואפוסטיל</text>
-      <text x="250" y="144">תאריך בעירייה</text>
+  <!-- checklist: sits above the bottom-right corner where the stage's clock pill lives (all viewports) -->
+  <g class="pr-check"><g filter="url(#pr-sh)" transform="translate(290 402) rotate(2)">
+    <rect width="300" height="148" rx="16" fill="#fffaf2"/>
+    <!-- RTL rows: checkbox on the right (x 260..284), label anchored at its right end (start) and growing leftward -->
+    <g class="svg-ui" font-size="17" fill="#1e1b2e" text-anchor="start" direction="rtl">
+      <text x="246" y="42">כותבים לנו</text>
+      <text x="246" y="80">מסמכים ואפוסטיל</text>
+      <text x="246" y="118">תאריך בעירייה</text>
     </g>
-    <g fill="none" stroke="#1e1b2e" stroke-width="2" opacity="0.35"><rect x="260" y="30" width="24" height="24" rx="6"/><rect x="260" y="78" width="24" height="24" rx="6"/><rect x="260" y="126" width="24" height="24" rx="6"/></g>
+    <g fill="none" stroke="#1e1b2e" stroke-width="2" opacity="0.35"><rect x="260" y="24" width="24" height="24" rx="6"/><rect x="260" y="62" width="24" height="24" rx="6"/><rect x="260" y="100" width="24" height="24" rx="6"/></g>
     <g fill="none" stroke="#b0441f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-      <path class="pr-tick" d="M264 43l7 7 14-17"/>
-      <path class="pr-tick" d="M264 91l7 7 14-17"/>
-      <path class="pr-tick" d="M264 139l7 7 14-17"/>
+      <path class="pr-tick" d="M265.5 36.5l4.5 4.5 8.5-10"/>
+      <path class="pr-tick" d="M265.5 74.5l4.5 4.5 8.5-10"/>
+      <path class="pr-tick" d="M265.5 112.5l4.5 4.5 8.5-10"/>
     </g>
   </g></g>
 </svg>

@@ -7,7 +7,7 @@ const fromLabel = `מ-${formatPrice(PACKAGES[0].priceEur, 'he')} €`;
 ---
 <div class="dock" data-dock>
   <a class="dock__prices" href="#packages" data-dock-pk data-default-name={h.nav[2].label} data-default-price={fromLabel}>
-    <span data-dock-name>{h.nav[2].label}</span><span class="dock__from num" data-dock-price>{fromLabel}</span>
+    <span data-dock-name>{h.nav[2].label}</span><span class="dock__from" dir="rtl" data-dock-price>{fromLabel}</span>
   </a>
   <a class="dock__wa" href={whatsappUrl('he', h.hero.whatsappMessage)} target="_blank" rel="noopener" data-dock-wa data-cursor="WhatsApp">
     <span class="wa-dot"><Icon name="whatsapp" /></span><span>WhatsApp</span><span class="sr-only">{h.a11y.newTab}</span>
@@ -24,7 +24,8 @@ const fromLabel = `מ-${formatPrice(PACKAGES[0].priceEur, 'he')} €`;
   .dock a { display: inline-flex; align-items: center; gap: 0.55rem; min-block-size: 48px; padding-inline: 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 650; font-size: var(--fs-sm); white-space: nowrap; }
   .dock__prices { min-inline-size: 0; }
   .dock__prices > span:first-child { overflow: hidden; text-overflow: ellipsis; }
-  .dock__from { font-family: var(--mono); font-weight: 500; font-size: 0.8rem; color: var(--marker); }
+  /* Price reads RTL like every other price on the page ("מ-500 €", the € on the visual left) */
+  .dock__from { font-weight: 700; font-size: 0.9rem; font-variant-numeric: tabular-nums lining-nums; color: var(--marker); }
   .dock__wa { background: var(--paper); color: var(--ink); padding-inline: 0.5rem 1.1rem !important; }
   .dock .wa-dot { inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--wa); color: var(--ink); display: grid; place-items: center; }
   .dock .wa-dot :global(svg) { inline-size: 18px; block-size: 18px; }

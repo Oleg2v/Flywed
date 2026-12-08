@@ -1,5 +1,5 @@
 ---
-import { Font } from 'astro:assets';
+import { Font, fontData } from 'astro:assets';
 import SeoHead from '@flywed/core/components/SeoHead.astro';
 import { getHome } from '@flywed/core/content';
 import { homeJsonLd } from '@flywed/core/seo';
@@ -9,6 +9,12 @@ import '../styles/global.css';
 interface Props { ogImage: { src: string; width: number; height: number } }
 const { ogImage } = Astro.props;
 const h = getHome('he');
+/* The Hebrew file of FW Sans (first variant in astro.config), re-declared as a Hebrew-only
+   family for the mono stack (see --mono in global.css). Same URL, so no second download. */
+const heFile = fontData['--font-sans']?.[0]?.src?.find((s) => s.format === 'woff2' || /\.woff2$/.test(s.url))?.url;
+const heFace = heFile
+  ? `@font-face{font-family:"FW Hebrew UI";src:url("${heFile}") format("woff2");font-display:swap;font-weight:100 900;font-style:normal;font-stretch:62.5% 100%;unicode-range:U+0590-05FF,U+FB1D-FB4F;}`
+  : '';
 const jsonLd = homeJsonLd('he', {
   logoUrl: `${SITE_URL}/brand/icon-512.png`,
   ogImage: { url: new URL(ogImage.src, SITE_URL).href, width: ogImage.width, height: ogImage.height },
@@ -23,6 +29,7 @@ const jsonLd = homeJsonLd('he', {
     <Font cssVariable="--font-sans" preload />
     <Font cssVariable="--font-cyr" />
     <Font cssVariable="--font-mono" />
+    {heFace && <style is:inline set:html={heFace} />}
     <SeoHead
       locale="he"
       route="home"

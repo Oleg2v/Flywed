@@ -20,7 +20,10 @@
   --on-night-muted: #b9b9c0;
 
   --sans: var(--font-sans), var(--font-cyr), Arial, sans-serif;
-  --mono: var(--font-mono), var(--font-sans), ui-monospace, monospace;
+  /* "FW Hebrew UI" is the Hebrew-only face of FW Sans (declared in Base.astro, unicode-range
+     limited to Hebrew). Listed first so any Hebrew that lands in a mono run uses the Hebrew
+     UI font instead of Courier New or a system monospace; Latin and digits skip it. */
+  --mono: "FW Hebrew UI", var(--font-mono), var(--font-sans), ui-monospace, monospace;
 
   --fs-xs: clamp(0.76rem, 0.74rem + 0.1vw, 0.82rem);
   --fs-sm: clamp(0.88rem, 0.85rem + 0.15vw, 0.96rem);
@@ -88,14 +91,22 @@ p { text-wrap: pretty; }
 .skip-link:focus { transform: none; }
 
 .wrap { inline-size: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
+/* Small labels. Hebrew is never tracked or set in the mono: it uses the Hebrew UI face at
+   letter-spacing 0. Mono + tracking is kept for Latin-only labels (.label--latin) and for
+   digits inside a label (.num). */
 .label {
-  font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.06em;
-  text-transform: uppercase; color: var(--muted);
+  font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0; color: var(--muted);
 }
+.label .num { font-family: var(--mono); font-weight: 500; }
+.label--latin { font-family: var(--mono); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+/* Keep a one-letter Hebrew prefix with the Latin word after it ("ב-WhatsApp") */
+.nobr { white-space: nowrap; }
 .kicker { display: inline-flex; align-items: center; gap: 0.7rem; font-size: var(--fs-sm); font-weight: 600; color: var(--red-ink); }
 .kicker::before { content: ""; inline-size: 2.2rem; block-size: 6px; background: var(--airmail); background-size: 36px 36px; }
 .lead { font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-2); max-inline-size: 40rem; }
-.num { font-variant-numeric: tabular-nums lining-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+/* LTR-isolated digits. As a grid item it would stretch and its own LTR "start" would push it
+   to the far (left) edge of the cell, so it hugs the RTL inline-start instead. */
+.num { font-variant-numeric: tabular-nums lining-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; justify-self: start; }
 .mark { background: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%); padding-inline: 0.06em; }
 .js .mark[data-mark] { background-size: 0% 100%; background-repeat: no-repeat; background-position: right; transition: background-size 1.1s var(--ease-out) 0.2s; background-image: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%); background-color: transparent; }
 .js .mark[data-mark].is-in { background-size: 100% 100%; }

@@ -2,9 +2,11 @@
 /* Chapter 3 — over the sea: real coastline (Natural Earth), TLV → PFO arc, plane follows the scroll. */
 import { GEO } from '../../content/geo.ts';
 import { STORY_HE } from '../../content/story.he.ts';
-// Crop the map: x 180..907, y 225..807 of the 1000-wide projection -> 800x640.
+// Crop the map: x 180..907, y 243..825 of the 1000-wide projection -> 800x640.
+// (Y0 keeps the TLV-PFO route vertically centred, so the short 44svh mobile stage,
+// which crops top and bottom, still shows both airports and their labels.)
 const k = 1.1;
-const X0 = 180, Y0 = 225;
+const X0 = 180, Y0 = 243;
 const T = `matrix(${k} 0 0 ${k} ${-X0 * k} ${-Y0 * k})`;
 const p = (pt: readonly [number, number]) => [(pt[0] - X0) * k, (pt[1] - Y0) * k] as const;
 const tlv = p(GEO.poi.tlv);
@@ -25,20 +27,22 @@ const P = STORY_HE.places;
     <path d={GEO.land} fill="#ead9bf"/>
     <path d={GEO.cyprus} fill="#f2c47e"/>
   </g>
-  <g class="svg-ui" font-weight="600" fill="#5a4a3a" text-anchor="middle">
-    <text x={(tlv[0] + 110).toFixed(0)} y={(tlv[1] + 10).toFixed(0)} font-size="22" opacity="0.7">{P.israel}</text>
-    <text x={(pfo[0] + 140).toFixed(0)} y={(pfo[1] - 20).toFixed(0)} font-size="22" opacity="0.75">{P.cyprus}</text>
+  <!-- Country names sit on land, clear of the pins, the route and the stage overlays
+       (flight-time card top-right, clock pill bottom-right). -->
+  <g class="svg-ui" font-weight="600" fill="#5a4a3a" text-anchor="middle" direction="rtl">
+    <text x={(tlv[0] + 112).toFixed(0)} y={(tlv[1] - 30).toFixed(0)} font-size="22">{P.israel}</text>
+    <text x={(pfo[0] + 90).toFixed(0)} y={(pfo[1] - 36).toFixed(0)} font-size="22">{P.cyprus}</text>
   </g>
   <path class="fl-route-ghost" d={arc} fill="none" stroke="#f6eee3" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
   <path class="fl-route" d={arc} fill="none" stroke="#f2c47e" stroke-width="3.5" stroke-linecap="round"/>
   <g class="fl-pin fl-pin--tlv" transform={`translate(${tlv[0].toFixed(1)} ${tlv[1].toFixed(1)})`}>
     <circle r="16" fill="#b0441f" opacity="0.25" class="fl-pulse"/>
     <circle r="7" fill="#b0441f" stroke="#fff" stroke-width="2.5"/>
-    <text x="-14" y="5" text-anchor="end" class="svg-ui" font-size="17" font-weight="700" fill="#1e1b2e" direction="rtl">{P.tlv}</text>
+    <text x="20" y="6" text-anchor="end" class="svg-ui" font-size="17" font-weight="700" fill="#1e1b2e" direction="rtl">{P.tlv}</text>
   </g>
   <g class="fl-pin fl-pin--pfo" transform={`translate(${pfo[0].toFixed(1)} ${pfo[1].toFixed(1)})`}>
     <circle r="7" fill="#1e1b2e" stroke="#fff" stroke-width="2.5"/>
-    <text x="-14" y="24" text-anchor="end" class="svg-ui" font-size="17" font-weight="700" fill="#1e1b2e" direction="rtl">{P.paphos}</text>
+    <text x="20" y="-6" text-anchor="end" class="svg-ui" font-size="17" font-weight="700" fill="#1e1b2e" direction="rtl">{P.paphos}</text>
   </g>
   <path class="fl-path" d={arc} fill="none" stroke="none"/>
   <g class="fl-plane">
