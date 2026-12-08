@@ -1,0 +1,65 @@
+---
+/**
+ * Everything search engines and social networks read in <head>:
+ * title, description, canonical, hreflang, robots, Open Graph, Twitter, JSON-LD.
+ * Brand-specific bits (fonts, theme color, icons) are passed by each variant.
+ */
+import JsonLd from './JsonLd.astro';
+import { BRAND, NOINDEX } from '../config/site.ts';
+import { LOCALES, type Locale } from '../i18n/locales.ts';
+import { alternates, absoluteUrl, localePath, routeLocales, type RouteKey } from '../i18n/routes.ts';
+
+interface OgImage { src: string; width: number; height: number; alt: string; type?: string }
+interface Props {
+  locale: Locale;
+  route: RouteKey;
+  title: string;
+  description: string;
+  ogImage: OgImage;
+  themeColor: string;
+  jsonLd?: unknown;
+  /** absolute or root-relative path of the icon set (per brand) */
+  icons?: { svg?: string; ico?: string; apple?: string; manifest?: string; maskColor?: string };
+}
+
+const { locale, route, title, description, ogImage, themeColor, jsonLd, icons = {} } = Astro.props;
+const canonical = absoluteUrl(localePath(route, locale));
+const alts = alternates(route);
+const ogImageUrl = ogImage.src.startsWith('http') ? ogImage.src : absoluteUrl(ogImage.src);
+const otherLocales = routeLocales(route).filter((l) => l !== locale);
+---
+<title>{title}</title>
+<meta name="description" content={description} />
+<link rel="canonical" href={canonical} />
+{NOINDEX
+  ? <meta name="robots" content="noindex, nofollow" />
+  : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
+{alts.length > 1 && alts.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+<meta name="theme-color" content={themeColor} />
+<meta name="format-detection" content="telephone=no" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={BRAND.name} />
+<meta property="og:locale" content={LOCALES[locale].ogLocale} />
+{otherLocales.map((l) => <meta property="og:locale:alternate" content={LOCALES[l].ogLocale} />)}
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:secure_url" content={ogImageUrl} />
+<meta property="og:image:type" content={ogImage.type ?? 'image/jpeg'} />
+<meta property="og:image:width" content={String(ogImage.width)} />
+<meta property="og:image:height" content={String(ogImage.height)} />
+<meta property="og:image:alt" content={ogImage.alt} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+<meta name="twitter:image:alt" content={ogImage.alt} />
+
+{icons.svg && <link rel="icon" href={icons.svg} type="image/svg+xml" />}
+{icons.ico && <link rel="icon" href={icons.ico} sizes="32x32" />}
+{icons.apple && <link rel="apple-touch-icon" href={icons.apple} />}
+{icons.manifest && <link rel="manifest" href={icons.manifest} />}
+<link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+{jsonLd && <JsonLd data={jsonLd} />}

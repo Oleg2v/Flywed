@@ -1,0 +1,17 @@
+{
+  "name": "flywed",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev:a": "pnpm --filter @flywed/variant-a dev",
+    "dev:b": "pnpm --filter @flywed/variant-b dev",
+    "build:a": "pnpm --filter @flywed/variant-a build",
+    "build:b": "pnpm --filter @flywed/variant-b build",
+    "build": "pnpm -r --filter './apps/*' build",
+    "check": "pnpm -r --filter './apps/*' check"
+  }
+}

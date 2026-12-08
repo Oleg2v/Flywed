@@ -1,0 +1,21 @@
+{
+  "name": "@flywed/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Shared FlyWed foundation: config, contacts, i18n, content, SEO/JSON-LD, endpoints, motion helpers",
+  "exports": {
+    "./config": "./src/config/site.ts",
+    "./contacts": "./src/config/contacts.ts",
+    "./i18n": "./src/i18n/index.ts",
+    "./seo": "./src/seo/index.ts",
+    "./content": "./src/content/index.ts",
+    "./endpoints": "./src/seo/endpoints.ts",
+    "./motion": "./src/lib/motion/index.ts",
+    "./components/*": "./src/components/*",
+    "./photos/*": "./src/photos/*"
+  },
+  "peerDependencies": {
+    "astro": ">=7.0.0"
+  }
+}
