@@ -146,7 +146,7 @@ export function serviceNode(s: ServiceInput): Json {
         description,
         price: pkg.priceEur,
         priceCurrency: 'EUR',
-        url: `${s.url}#package-${pkg.id}`,
+        url: `${s.url}#packages`,
         availability: 'https://schema.org/InStock',
         ...(s.priceValidUntil ? { priceValidUntil: s.priceValidUntil } : {}),
         seller: { '@id': ids.organization },
