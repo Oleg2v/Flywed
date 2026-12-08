@@ -1,0 +1,54 @@
+---
+/* Chapter 7 — the documents: marriage certificate + apostille, and the flight back east. */
+import { STORY_HE } from '../../content/story.he.ts';
+const A = STORY_HE.apostilleForm;
+const C = STORY_HE.certificate;
+---
+<svg class="scene scene--apostille" data-scene="apostille" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ap-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe2e4"/><stop offset="1" stop-color="#efe3d2"/></linearGradient>
+    <filter id="ap-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="16" stdDeviation="16" flood-color="#2a2140" flood-opacity="0.25"/></filter>
+  </defs>
+  <rect width="800" height="640" fill="url(#ap-bg)"/>
+  <!-- flight home: west (left) to east (right) -->
+  <path class="ap-route" d="M120 120 Q400 40 690 110" fill="none" stroke="#1e1b2e" stroke-opacity="0.35" stroke-width="2.5" stroke-dasharray="3 9" stroke-linecap="round"/>
+  <g class="svg-ui" font-size="16" font-weight="700" fill="#1e1b2e">
+    <text x="120" y="150" text-anchor="middle" direction="rtl">{STORY_HE.places.paphos}</text>
+    <text x="690" y="140" text-anchor="middle" direction="rtl">{STORY_HE.places.tlv}</text>
+  </g>
+  <circle cx="120" cy="120" r="6" fill="#1e1b2e"/><circle cx="690" cy="110" r="7" fill="#b0441f" stroke="#fff" stroke-width="2.5"/>
+  <path class="ap-path" d="M120 120 Q400 40 690 110" fill="none" stroke="none"/>
+  <g class="ap-plane"><g transform="translate(-20 -20) scale(1.7)"><path fill="#1e1b2e" d="M21.5 11.1 14 9.2 10.3 2.4a.9.9 0 0 0-.8-.4H8.6l1.8 7.1-4.6-.1-1.6-2.4H2.8l1 4.4-1 4.4h1.4l1.6-2.4 4.6-.1-1.8 7.1h.9c.33 0 .64-.16.8-.4L14 13.8l7.5-1.9c.6-.15.6-.65 0-.8Z"/></g></g>
+
+  <!-- certificate -->
+  <g class="ap-cert"><g filter="url(#ap-sh)" transform="translate(170 190) rotate(-5)">
+    <rect width="300" height="390" rx="6" fill="#fffaf0"/>
+    <rect x="14" y="14" width="272" height="362" fill="none" stroke="#d9a45b" stroke-width="2"/>
+    <rect x="20" y="20" width="260" height="350" fill="none" stroke="#d9a45b" stroke-width="0.8"/>
+    <text x="150" y="70" text-anchor="middle" class="svg-display" font-size="25" font-weight="700" fill="#1e1b2e" direction="rtl">{C.title}</text>
+    <text x="150" y="94" text-anchor="middle" class="svg-ui" font-size="12" fill="#625a70" letter-spacing="2">MARRIAGE CERTIFICATE</text>
+    <g fill="#1e1b2e" opacity="0.16"><rect x="50" y="130" width="200" height="6" rx="3"/><rect x="70" y="146" width="160" height="6" rx="3"/><rect x="50" y="186" width="200" height="6" rx="3"/><rect x="60" y="202" width="180" height="6" rx="3"/><rect x="50" y="242" width="200" height="6" rx="3"/></g>
+    <path d="M60 330h80M170 330h80" stroke="#1e1b2e" stroke-opacity="0.3"/>
+    <circle cx="150" cy="300" r="22" fill="#d9a45b" opacity="0.9"/><circle cx="150" cy="300" r="15" fill="none" stroke="#fffaf0" stroke-width="1.5"/>
+  </g></g>
+  <!-- apostille, stapled on top -->
+  <g class="ap-form"><g filter="url(#ap-sh)" transform="translate(380 220) rotate(4)">
+    <rect width="270" height="330" rx="4" fill="#ffffff"/>
+    <text x="135" y="44" text-anchor="middle" class="svg-ui" font-size="22" font-weight="700" fill="#1e1b2e" letter-spacing="4">{A.title}</text>
+    <text x="135" y="62" text-anchor="middle" class="svg-ui" font-size="8.5" fill="#625a70">{A.convention}</text>
+    <g class="svg-ui" font-size="9.5" fill="#1e1b2e" opacity="0.75">
+      {A.fields.map((f, i) => (
+        <g>
+          <text x="24" y={92 + i * 21}>{i + 1}. {f}</text>
+          <path d={`M${110 + (i > 4 ? 0 : 20)} ${94 + i * 21}h136`} stroke="#1e1b2e" stroke-opacity="0.18" />
+        </g>
+      ))}
+    </g>
+    <g class="ap-seal" transform="translate(200 284) rotate(-12)">
+      <circle r="30" fill="none" stroke="#22305a" stroke-width="3"/>
+      <circle r="22" fill="none" stroke="#22305a" stroke-width="1.2"/>
+      <text y="4" text-anchor="middle" class="svg-ui" font-size="9" font-weight="700" fill="#22305a" letter-spacing="1">CYPRUS</text>
+    </g>
+    <path d="M118 -12v40a10 10 0 0 0 20 0V-6a6 6 0 0 0-12 0v32" fill="none" stroke="#8b8f99" stroke-width="3" stroke-linecap="round"/>
+  </g></g>
+</svg>

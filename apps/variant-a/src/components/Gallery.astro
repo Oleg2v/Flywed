@@ -1,0 +1,60 @@
+---
+import { Picture } from 'astro:assets';
+import { getHome, PHOTOS } from '@flywed/core/content';
+const h = getHome('he');
+const keys = [
+  'chalk-cliff-dip-kiss-panorama', 'sea-arch-foreheads-closeup', 'municipality-plaza-walk', 'walk-to-sea-hillside',
+  'signing-register-champagne', 'white-cliff-embrace-veil', 'bride-hydrangea-arch-rocks', 'stone-arches-champagne-kiss',
+  'cliff-arch-colour-flowers', 'hall-ceremony-officiant', 'rings-seashell-sand', 'peach-arch-sunglasses-joy',
+] as const;
+const photos = keys.map((k) => PHOTOS[k]);
+---
+<section class="gal section" id={h.gallery.id} aria-labelledby="gal-title" data-gallery>
+  <div class="wrap gal__head">
+    <header class="section-head">
+      <p class="eyebrow">אלבום</p>
+      <h2 id="gal-title">{h.gallery.h2}</h2>
+      <p class="lead">{h.gallery.intro}</p>
+    </header>
+  </div>
+  <div class="gal__viewport" data-gallery-viewport>
+    <ul class="gal__track" role="list" data-gallery-track>
+      {photos.map((p, i) => (
+        <li class:list={['gal__item', `is-${p.orientation}`]} style={`--r:${[-1.6, 1.2, -0.8, 1.8, -1.2, 0.9][i % 6]}deg`}>
+          <figure>
+            <Picture
+              src={p.src}
+              alt={p.alt.he}
+              formats={['avif', 'webp']}
+              widths={p.orientation === 'portrait' ? [360, 540, 720, 960] : [560, 840, 1120, 1500]}
+              sizes={p.orientation === 'portrait' ? '(max-width: 760px) 72vw, 34vh' : '(max-width: 760px) 88vw, 72vh'}
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="wrap gal__note">התמונות מחתונות שארגנו בקפריסין.</p>
+</section>
+<style>
+  .gal { background: var(--ink); color: var(--paper); overflow: clip; }
+  .gal :global(.eyebrow) { color: var(--gold-light); }
+  .gal .lead { color: color-mix(in oklab, var(--paper) 80%, transparent); }
+  .gal__viewport { position: relative; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: var(--gold) transparent; padding-block: 1rem 2rem; }
+  .gal__track { display: flex; gap: clamp(1rem, 0.6rem + 1.5vw, 2.2rem); padding-inline: var(--gutter); inline-size: max-content; align-items: center; }
+  .gal__item { flex: none; scroll-snap-align: center; rotate: var(--r); transition: rotate 0.6s var(--ease-out); }
+  .gal__item:hover { rotate: 0deg; }
+  .gal__item figure { margin: 0; padding: 10px 10px 34px; background: #fbf6ee; border-radius: 6px; box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.7); }
+  .gal__item :global(img) { display: block; block-size: clamp(300px, 58vh, 620px); inline-size: auto; object-fit: cover; border-radius: 2px; }
+  .gal__item.is-portrait :global(img) { aspect-ratio: 3 / 4; }
+  .gal__item.is-landscape :global(img) { aspect-ratio: 3 / 2; }
+  .gal__note { margin-block-start: 1rem; font-size: var(--fs-sm); color: color-mix(in oklab, var(--paper) 65%, transparent); }
+  .has-pin .gal__viewport { overflow: visible; scroll-snap-type: none; }
+  @media (max-width: 760px) {
+    .gal__item :global(img) { block-size: auto; }
+    .gal__item.is-portrait :global(img) { inline-size: 72vw; }
+    .gal__item.is-landscape :global(img) { inline-size: 86vw; }
+  }
+</style>

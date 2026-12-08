@@ -13,7 +13,8 @@
     "./endpoints": "./src/seo/endpoints.ts",
     "./motion": "./src/lib/motion/index.ts",
     "./components/*": "./src/components/*",
-    "./photos/*": "./src/photos/*"
+    "./photos/*": "./src/photos/*",
+    "./motion/env": "./src/lib/motion/env.ts"
   },
   "peerDependencies": {
     "astro": ">=7.0.0"

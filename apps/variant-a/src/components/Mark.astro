@@ -1,0 +1,12 @@
+---
+import raw from '../../public/brand/mark-dark.svg?raw';
+/** The rings-and-contrail mark, coloured by `currentColor`. Decorative. */
+interface Props { class?: string }
+const svg = raw
+  .replaceAll('#1E1B2E', 'currentColor')
+  .replace(/ role="img"/, ' aria-hidden="true" focusable="false"')
+  .replace(/ aria-label="FlyWed"/, '')
+  .replace(/<title>FlyWed<\/title>/, '')
+  .replace('<svg ', `<svg class="${Astro.props.class ?? ''}" `);
+---
+<Fragment set:html={svg} />

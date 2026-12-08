@@ -1,0 +1,77 @@
+---
+/* Chapter 1 — before the flight: chat, documents, checklist, passport. */
+---
+<svg class="scene scene--prep is-active" data-scene="prep" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="pr-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4e6d1"/><stop offset="1" stop-color="#e7cfae"/></linearGradient>
+    <linearGradient id="pr-phone" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2741"/><stop offset="1" stop-color="#15132a"/></linearGradient>
+    <filter id="pr-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#5a3a1c" flood-opacity="0.22"/></filter>
+  </defs>
+  <rect width="800" height="640" fill="url(#pr-bg)"/>
+  <g opacity="0.35" stroke="#c9a77c" stroke-width="1"><path d="M0 120h800M0 260h800M0 400h800M0 540h800" stroke-dasharray="2 10"/></g>
+
+  <!-- folder with documents -->
+  <g class="pr-folder"><g filter="url(#pr-sh)" transform="translate(150 150) rotate(-6)">
+    <rect x="0" y="16" width="300" height="360" rx="14" fill="#c98f52"/>
+    <path d="M0 30a14 14 0 0 1 14-14h86l20 -16h70a12 12 0 0 1 12 12v18H0Z" fill="#b97c40"/>
+    <g class="pr-doc">
+      <rect x="24" y="-10" width="252" height="330" rx="6" fill="#fffaf2"/>
+      <rect x="48" y="20" width="120" height="10" rx="5" fill="#1e1b2e" opacity="0.8"/>
+      <g fill="#1e1b2e" opacity="0.18"><rect x="48" y="50" width="200" height="6" rx="3"/><rect x="48" y="66" width="180" height="6" rx="3"/><rect x="48" y="82" width="190" height="6" rx="3"/><rect x="48" y="118" width="200" height="6" rx="3"/><rect x="48" y="134" width="150" height="6" rx="3"/><rect x="48" y="150" width="170" height="6" rx="3"/></g>
+      <circle cx="226" cy="262" r="30" fill="none" stroke="#b0441f" stroke-width="3" opacity="0.75"/>
+      <text x="226" y="267" text-anchor="middle" class="svg-ui" font-size="13" font-weight="700" fill="#b0441f" opacity="0.8" letter-spacing="1">APOSTILLE</text>
+    </g>
+    <rect x="0" y="120" width="300" height="256" rx="14" fill="#d9a066"/>
+    <rect x="22" y="146" width="140" height="10" rx="5" fill="#fff" opacity="0.5"/>
+  </g></g>
+
+  <!-- passport -->
+  <g class="pr-passport"><g filter="url(#pr-sh)" transform="translate(118 420) rotate(10)">
+    <rect width="150" height="200" rx="12" fill="#22305a"/>
+    <circle cx="75" cy="84" r="26" fill="none" stroke="#d9a45b" stroke-width="2.5"/>
+    <circle cx="75" cy="84" r="14" fill="none" stroke="#d9a45b" stroke-width="1.5"/>
+    <text x="75" y="150" text-anchor="middle" class="svg-ui" font-size="15" font-weight="600" fill="#d9a45b" letter-spacing="3">PASSPORT</text>
+  </g></g>
+
+  <!-- phone with chat -->
+  <g class="pr-phone"><g filter="url(#pr-sh)" transform="translate(480 70) rotate(4)">
+    <rect width="230" height="430" rx="34" fill="url(#pr-phone)"/>
+    <rect x="12" y="14" width="206" height="402" rx="24" fill="#efe7dc"/>
+    <rect x="12" y="14" width="206" height="62" rx="24" fill="#17505c"/>
+    <rect x="12" y="50" width="206" height="26" fill="#17505c"/>
+    <circle cx="190" cy="46" r="14" fill="#f2c47e"/>
+    <text x="168" y="51" text-anchor="end" direction="rtl" class="svg-ui" font-size="14" font-weight="600" fill="#fff">FlyWed</text>
+    <g class="pr-bubble pr-bubble--1">
+      <rect x="62" y="98" width="146" height="58" rx="14" fill="#d8f2c9"/>
+      <text x="198" y="122" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">רוצים להתחתן</text>
+      <text x="198" y="142" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">בקפריסין!</text>
+    </g>
+    <g class="pr-bubble pr-bubble--2">
+      <rect x="22" y="170" width="160" height="78" rx="14" fill="#fff"/>
+      <text x="172" y="194" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">מזל טוב מראש!</text>
+      <text x="172" y="214" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">שולחים לכם רשימת</text>
+      <text x="172" y="234" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">מסמכים</text>
+    </g>
+    <g class="pr-bubble pr-bubble--3">
+      <rect x="22" y="262" width="160" height="58" rx="14" fill="#fff"/>
+      <text x="172" y="286" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">התאריך בעירייה</text>
+      <text x="172" y="306" text-anchor="end" direction="rtl" class="svg-ui" font-size="12.5" fill="#1e1b2e">סגור. נתראה בפאפוס</text>
+    </g>
+  </g></g>
+
+  <!-- checklist -->
+  <g class="pr-check"><g filter="url(#pr-sh)" transform="translate(360 430) rotate(-3)">
+    <rect width="300" height="170" rx="16" fill="#fffaf2"/>
+    <g class="svg-ui" font-size="17" fill="#1e1b2e" text-anchor="end" direction="rtl">
+      <text x="250" y="48">כותבים לנו</text>
+      <text x="250" y="96">מסמכים ואפוסטיל</text>
+      <text x="250" y="144">תאריך בעירייה</text>
+    </g>
+    <g fill="none" stroke="#1e1b2e" stroke-width="2" opacity="0.35"><rect x="260" y="30" width="24" height="24" rx="6"/><rect x="260" y="78" width="24" height="24" rx="6"/><rect x="260" y="126" width="24" height="24" rx="6"/></g>
+    <g fill="none" stroke="#b0441f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+      <path class="pr-tick" d="M264 43l7 7 14-17"/>
+      <path class="pr-tick" d="M264 91l7 7 14-17"/>
+      <path class="pr-tick" d="M264 139l7 7 14-17"/>
+    </g>
+  </g></g>
+</svg>

@@ -1,0 +1,42 @@
+---
+import { getHome } from '@flywed/core/content';
+import { whatsappUrl, INSTAGRAM } from '@flywed/core/contacts';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+const h = getHome('he');
+---
+<section class="cta" id={h.cta.id} aria-labelledby="cta-title" data-dock-hide>
+  <div class="cta__sky" aria-hidden="true"><div class="cta__sun"></div></div>
+  <div class="wrap cta__inner">
+    <Mark class="cta__mark" />
+    <h2 id="cta-title" class="cta__title">{h.cta.h2}</h2>
+    <p class="cta__text">{h.cta.text}</p>
+    <div class="cta__actions">
+      <a class="btn btn--light" href={whatsappUrl('he', h.hero.whatsappMessage)} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
+        <span data-magnetic-inner><Icon name="whatsapp" />{h.cta.button}</span><span class="sr-only">{h.a11y.newTab}</span>
+      </a>
+      <a class="btn btn--ghost" href={whatsappUrl('ru', h.cta.russianMessage)} target="_blank" rel="noopener" lang="ru" data-magnetic>
+        <span data-magnetic-inner><Icon name="whatsapp" />{h.cta.russian}</span><span class="sr-only" lang="he">{h.a11y.newTab}</span>
+      </a>
+    </div>
+    <a class="cta__ig" href={INSTAGRAM.url} target="_blank" rel="noopener"><Icon name="instagram" size={20} />{h.cta.instagram} <span class="cta__handle" lang="en" dir="ltr">@{INSTAGRAM.handle}</span><span class="sr-only">{h.a11y.newTab}</span></a>
+  </div>
+</section>
+<style>
+  .cta {
+    position: relative; isolation: isolate; overflow: clip; color: var(--paper); text-align: center;
+    padding-block: clamp(6rem, 4rem + 8vw, 12rem);
+    background: linear-gradient(180deg, #3b2a5a 0%, #9b4f73 48%, #ec8f63 80%, #ffc98a 100%);
+  }
+  .cta__sky { position: absolute; inset: 0; z-index: -1; }
+  .cta__sun { position: absolute; left: 50%; bottom: -22vw; translate: -50% 0; inline-size: 56vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff3d6 0%, #ffd59a 40%, rgb(255 176 112 / 0) 70%); }
+  .cta__handle { white-space: nowrap; }
+  .cta__inner { display: grid; justify-items: center; gap: 1.4rem; }
+  .cta :global(.cta__mark) { inline-size: 84px; block-size: auto; color: var(--gold-light); }
+  .cta__title { font-size: var(--fs-3xl); max-inline-size: 16ch; }
+  .cta__text { font-size: var(--fs-lg); max-inline-size: 38rem; color: color-mix(in oklab, var(--paper) 92%, transparent); }
+  .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-block-start: 0.6rem; }
+  .cta .btn--ghost { --btn-bg: rgb(30 27 46 / 0.78); --btn-fg: var(--paper); box-shadow: none; backdrop-filter: blur(6px); }
+  .cta .btn--ghost:hover { --btn-bg: var(--ink); }
+  .cta__ig { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; font-weight: 500; text-underline-offset: 4px; color: var(--ink); margin-block-start: 0.6rem; }
+</style>

@@ -1,0 +1,15 @@
+---
+import raw from '../assets/logo-inline.svg?raw';
+/** Header/footer lockup. Colours via CSS: `color` for the word, --logo-mark for the rings. */
+interface Props { class?: string }
+const svg = raw
+  .replace(/ role="img"/, ' aria-hidden="true" focusable="false"')
+  .replace(/ aria-label="FlyWed"/, '')
+  .replace(/<title>FlyWed<\/title>/, '');
+---
+<span class:list={['logo', Astro.props.class]} set:html={svg} />
+<style>
+  .logo { display: inline-flex; color: currentColor; }
+  .logo :global(svg) { block-size: 100%; inline-size: auto; overflow: visible; }
+  .logo :global(.logo-mark) { color: var(--logo-mark, var(--gold)); }
+</style>

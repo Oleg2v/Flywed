@@ -1,0 +1,117 @@
+---
+import { getHome } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import BoardingPass from './BoardingPass.astro';
+import Icon from './Icon.astro';
+const h = getHome('he');
+const wa = whatsappUrl('he', h.hero.whatsappMessage);
+
+// Tel Aviv skyline at dawn (deterministic). Azrieli trio near the centre.
+let s = 11;
+const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const far: string[] = [];
+const near: string[] = [];
+for (let x = -20; x < 1620; ) {
+  const w = 18 + rnd() * 46;
+  const hgt = 26 + rnd() * rnd() * 120;
+  far.push(`M${x.toFixed(1)} 220V${(196 - hgt * 0.7).toFixed(1)}h${w.toFixed(1)}V220Z`);
+  x += w + rnd() * 6;
+}
+for (let x = -10; x < 1620; ) {
+  const w = 22 + rnd() * 54;
+  const tall = x > 520 && x < 1100 ? 1.6 : 1;
+  const hgt = (18 + rnd() * rnd() * 90) * tall;
+  near.push(`M${x.toFixed(1)} 220V${(210 - hgt).toFixed(1)}h${w.toFixed(1)}V220Z`);
+  x += w + 3 + rnd() * 14;
+}
+// Azrieli: round, triangular, square towers.
+const azrieli = [
+  'M858 220V54a20 7 0 0 1 40 0V220Z',
+  'M912 220V64l34-8V220Z',
+  'M960 220V76h36V220Z',
+];
+const stars = Array.from({ length: 70 }, () => ({ x: rnd() * 1600, y: rnd() * 520, r: 0.6 + rnd() * 1.3, o: 0.25 + rnd() * 0.7, d: (rnd() * 6).toFixed(2) }));
+---
+<section class="hero" aria-labelledby="hero-title" data-hero>
+  <div class="hero__sky" aria-hidden="true">
+    <svg class="hero__stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+      {stars.map((st) => <circle cx={st.x.toFixed(1)} cy={st.y.toFixed(1)} r={st.r.toFixed(2)} fill="#fff" opacity={st.o.toFixed(2)} style={`animation-delay:-${st.d}s`} />)}
+    </svg>
+    <div class="hero__sun"></div>
+    <svg class="hero__city" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="hero-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2140"/><stop offset="1" stop-color="#15132a"/></linearGradient>
+      </defs>
+      <path d={far.join('')} fill="#4b3456" opacity="0.75" />
+      <path d={near.join('') + azrieli.join('')} fill="#2c2142" />
+      <g fill="#f2c47e" opacity="0.9">
+        {Array.from({ length: 46 }, (_, i) => <rect x={(40 + i * 34.3 + (i % 3) * 5).toFixed(1)} y={(150 + (i * 37) % 52).toFixed(1)} width="3" height="3" rx="0.6" opacity={((i * 13) % 10) / 14 + 0.2} />)}
+      </g>
+      <rect y="206" width="1600" height="14" fill="url(#hero-sea)" />
+    </svg>
+  </div>
+
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow hero__eyebrow">{h.hero.eyebrow}</p>
+      <h1 id="hero-title" class="hero__title"><span class="hero__title-a">חתונה בקפריסין</span> <span class="hero__title-b">לזוגות מישראל</span></h1>
+      <p class="lead hero__lead">{h.hero.lead}</p>
+      <div class="hero__ctas">
+        <a class="btn" href={wa} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
+          <span data-magnetic-inner><Icon name="whatsapp" />{h.hero.ctaPrimary}</span><span class="sr-only">{h.a11y.newTab}</span>
+        </a>
+        <a class="btn btn--ghost" href="#packages" data-magnetic><span data-magnetic-inner>{h.hero.ctaSecondary}<Icon name="arrow" /></span></a>
+      </div>
+    </div>
+    <div class="hero__pass">
+      <BoardingPass />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative; isolation: isolate; color: var(--paper); overflow: clip;
+    min-block-size: min(100svh, 1000px);
+    padding-block: calc(var(--header-h) + clamp(2rem, 1rem + 5vh, 5rem)) clamp(7rem, 5rem + 10vh, 11rem);
+    background:
+      radial-gradient(120% 60% at 30% 108%, #f2b66d 0%, #e0875f 22%, transparent 55%),
+      linear-gradient(180deg, #15132a 0%, #241d45 38%, #4a2f5c 62%, #a5566a 82%, #e48a62 100%);
+    display: grid; align-items: center;
+  }
+  .hero__sky { position: absolute; inset: 0; z-index: -1; }
+  .hero__stars { position: absolute; inset: 0; inline-size: 100%; block-size: 70%; }
+  .hero__stars circle { animation: twinkle 5s ease-in-out infinite alternate; }
+  @keyframes twinkle { to { opacity: 0.12; } }
+  .hero__sun {
+    position: absolute; inset-inline-start: 18%; inset-block-end: 5%; inline-size: clamp(180px, 24vw, 380px); aspect-ratio: 1;
+    border-radius: 50%; background: radial-gradient(circle, #ffe3b0 0%, #f6b56c 45%, rgb(242 182 109 / 0) 70%);
+    filter: blur(2px); opacity: 0.85; animation: sunrise 2.4s var(--ease-out) both;
+  }
+  [dir="rtl"] .hero__sun { inset-inline-start: auto; inset-inline-end: 22%; }
+  @keyframes sunrise { from { transform: translateY(40%); opacity: 0; } }
+  .hero__city { position: absolute; inset-inline: 0; inset-block-end: 0; inline-size: 100%; block-size: clamp(110px, 18vh, 200px); }
+  .hero__grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; }
+  .hero__copy { display: grid; gap: 1.4rem; }
+  .hero__eyebrow { color: var(--gold-light); }
+  .hero__title { font-size: var(--fs-3xl); line-height: 1.02; letter-spacing: -0.015em; }
+  .hero__title-a, .hero__title-b { display: block; }
+  .hero__title-b { color: var(--gold-light); }
+  .hero__lead { color: color-mix(in oklab, var(--paper) 88%, transparent); max-inline-size: 36rem; }
+  .hero__ctas { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-block-start: 0.4rem; }
+  .hero__ctas .btn--ghost { --btn-fg: var(--paper); }
+  .hero__ctas .btn--ghost:hover { --btn-bg: var(--paper); --btn-fg: var(--ink); }
+  .hero__ctas .btn--ghost svg { transform: none; }
+  .hero__pass { animation: passIn 1.3s 0.2s var(--ease-out) both; }
+  @keyframes passIn { from { opacity: 0; transform: translateY(40px); } }
+  .hero__pass > :global(.pass) { rotate: -2.2deg; }
+  @media (max-width: 960px) {
+    .hero { min-block-size: auto; }
+    .hero__grid { grid-template-columns: 1fr; }
+    .hero__pass { animation-name: passInM; }
+    @keyframes passInM { from { opacity: 0; transform: translateY(30px); } }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hero__pass { animation: none; }
+  }
+</style>

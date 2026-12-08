@@ -1,0 +1,67 @@
+---
+/* Chapter 5 — the town hall: neoclassical facade, the register, two signatures and the stamp. */
+const cols = [0, 1, 2, 3, 4, 5].map((i) => 236 + i * 66);
+---
+<svg class="scene scene--townhall" data-scene="townhall" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="th-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc6d2"/><stop offset="1" stop-color="#f3e2c6"/></linearGradient>
+    <linearGradient id="th-col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf1e0"/><stop offset="0.6" stop-color="#efdfc4"/><stop offset="1" stop-color="#d9c29d"/></linearGradient>
+    <linearGradient id="th-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2a"/><stop offset="1" stop-color="#5a341b"/></linearGradient>
+    <filter id="th-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#3a2410" flood-opacity="0.3"/></filter>
+  </defs>
+  <rect width="800" height="640" fill="url(#th-sky)"/>
+  <!-- palms -->
+  <g fill="#3f6b53"><path d="M150 330c-2-60 6-130 18-170l6 2c-10 44-14 110-12 168Z" fill="#7a5a3a"/><path d="M170 160c-40-14-80-4-104 20 34-10 70-12 100-2Z"/><path d="M172 160c10-36 40-60 76-62-30 16-52 38-66 66Z"/><path d="M170 162c-20-30-56-42-90-36 32 6 62 22 82 42Z"/><path d="M174 162c32-10 70-4 94 20-32-8-64-10-90-12Z"/></g>
+  <g fill="#3f6b53" transform="translate(500 -10)"><path d="M150 330c-2-60 6-130 18-170l6 2c-10 44-14 110-12 168Z" fill="#7a5a3a"/><path d="M170 160c-40-14-80-4-104 20 34-10 70-12 100-2Z"/><path d="M172 160c10-36 40-60 76-62-30 16-52 38-66 66Z"/><path d="M174 162c32-10 70-4 94 20-32-8-64-10-90-12Z"/></g>
+  <!-- facade -->
+  <g class="th-building">
+    <path d="M200 176 L400 104 L600 176Z" fill="#f6e8d2"/>
+    <path d="M232 168 L400 112 L568 168Z" fill="#ead6b6"/>
+    <circle cx="400" cy="148" r="16" fill="none" stroke="#c9ab80" stroke-width="3"/>
+    <rect x="190" y="176" width="420" height="22" fill="#fbf1e0"/>
+    <rect x="190" y="198" width="420" height="8" fill="#d9c29d"/>
+    {cols.map((x) => (
+      <g>
+        <rect x={x - 3} y="206" width="30" height="10" fill="#f6e8d2" />
+        <rect x={x} y="216" width="24" height="150" fill="url(#th-col)" />
+        <rect x={x - 4} y="366" width="32" height="10" fill="#f6e8d2" />
+      </g>
+    ))}
+    <rect x="208" y="216" width="384" height="150" fill="#c9ab80" opacity="0.35"/>
+    {cols.slice(0, 5).map((x) => <rect x={x + 30} y="232" width="30" height="40" rx="14" fill="#2f4f5a" opacity="0.55" />)}
+    <path d="M376 366v-74a24 24 0 0 1 48 0v74Z" fill="#5a341b"/>
+    <rect x="170" y="376" width="460" height="12" fill="#efdfc4"/>
+    <rect x="150" y="388" width="500" height="12" fill="#e2cba7"/>
+    <!-- bougainvillea -->
+    <g fill="#d7537a" opacity="0.9"><circle cx="210" cy="300" r="22"/><circle cx="228" cy="322" r="18"/><circle cx="196" cy="330" r="16"/><circle cx="592" cy="296" r="20"/><circle cx="574" cy="320" r="17"/><circle cx="606" cy="328" r="15"/></g>
+  </g>
+  <!-- table + register -->
+  <rect y="430" width="800" height="210" fill="url(#th-table)"/>
+  <rect y="430" width="800" height="8" fill="#93613a"/>
+  <g class="th-book" filter="url(#th-sh)">
+    <path d="M150 600 L172 462 L400 476 L628 462 L650 600 L400 590Z" fill="#fffaf2"/>
+    <path d="M400 476V590" stroke="#d9c7a7" stroke-width="2"/>
+    <g fill="#1e1b2e" opacity="0.16">
+      <rect x="196" y="488" width="170" height="5" rx="2.5"/><rect x="194" y="502" width="150" height="5" rx="2.5"/><rect x="192" y="516" width="160" height="5" rx="2.5"/>
+      <rect x="432" y="488" width="170" height="5" rx="2.5"/><rect x="434" y="502" width="140" height="5" rx="2.5"/><rect x="436" y="516" width="160" height="5" rx="2.5"/>
+    </g>
+    <path d="M190 566h170M436 566h170" stroke="#1e1b2e" stroke-opacity="0.35" stroke-width="1.5"/>
+    <path class="th-sign th-sign--1" d="M200 560c10-20 18-26 22-10s-6 22 4 8 16-30 22-14 4 18 14 6 14-16 20-6 10 10 24 2c10-6 16-8 26-6" fill="none" stroke="#22305a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <path class="th-sign th-sign--2" d="M446 556c8-12 20-18 22-4s-12 18-2 10 20-24 24-10-6 14 6 6 18-18 24-6 6 8 16 0c8-6 22-10 40-4" fill="none" stroke="#22305a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- stamp impression -->
+  <g class="th-imprint" transform="translate(560 520) rotate(-14)" opacity="0">
+    <circle r="44" fill="none" stroke="#b0441f" stroke-width="3.5"/>
+    <circle r="34" fill="none" stroke="#b0441f" stroke-width="1.5"/>
+    <path id="th-arc" d="M-38 0a38 38 0 1 1 76 0" fill="none"/>
+    <text class="svg-ui" font-size="10.5" font-weight="700" fill="#b0441f" letter-spacing="2"><textPath href="#th-arc" startOffset="50%" text-anchor="middle">MARRIAGE · CYPRUS</textPath></text>
+    <text y="10" text-anchor="middle" class="svg-display" font-size="26" font-weight="700" fill="#b0441f">רשמי</text>
+  </g>
+  <!-- stamp -->
+  <g class="th-stamp"><g transform="translate(560 520)">
+    <rect x="-16" y="-110" width="32" height="80" rx="14" fill="#3a2a1d"/>
+    <circle cy="-118" r="26" fill="#4a3424"/>
+    <rect x="-50" y="-34" width="100" height="26" rx="6" fill="#5a341b"/>
+    <rect x="-46" y="-10" width="92" height="12" rx="3" fill="#b0441f"/>
+  </g></g>
+</svg>

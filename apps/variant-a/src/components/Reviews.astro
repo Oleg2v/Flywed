@@ -1,0 +1,61 @@
+---
+import { getHome, getReviews } from '@flywed/core/content';
+import Mark from './Mark.astro';
+const h = getHome('he');
+const reviews = getReviews('he');
+---
+<section class="rv section" id={h.reviews.id} aria-labelledby="rv-title">
+  <div class="wrap">
+    <div class="rv__top">
+      <header class="section-head">
+        <p class="eyebrow">גלויות מהזוגות</p>
+        <h2 id="rv-title">{h.reviews.h2}</h2>
+        <p class="lead">{h.reviews.intro}</p>
+      </header>
+      <dl class="rv__stats">
+        {h.stats.map((s) => <div><dt>{s.label}</dt><dd class="num">{s.value}</dd></div>)}
+      </dl>
+    </div>
+    <ul class="rv__grid" role="list">
+      {reviews.map((r, i) => (
+        <li class="rv__card" data-reveal style={`--r:${[-1.2, 0.8, -0.5, 1.1, -0.9, 0.6][i % 6]}deg`}>
+          <figure>
+            <div class="rv__stamp" aria-hidden="true"><Mark class="rv__stamp-mark" /><span lang="en">CYPRUS</span></div>
+            <blockquote class="rv__quote">
+              {r.text.split('\n').map((line) => <p>{line}</p>)}
+            </blockquote>
+            <figcaption class="rv__cap">זוג שהתחתן איתנו בקפריסין</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .rv { background: var(--paper); }
+  .rv__top { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-block-end: clamp(2rem, 1rem + 3vw, 4rem); }
+  .rv__top .section-head { margin-block-end: 0; }
+  .rv__stats { display: flex; gap: clamp(1.5rem, 1rem + 3vw, 4rem); margin: 0; }
+  .rv__stats div { display: flex; flex-direction: column-reverse; gap: 0.2rem; max-inline-size: 12rem; }
+  .rv__stats dd { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-3xl); line-height: 0.9; color: var(--terra); }
+  .rv__stats dt { font-size: var(--fs-sm); color: var(--muted); }
+  .rv__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 0.6rem + 1.5vw, 2rem); align-items: start; }
+  .rv__card { rotate: var(--r); }
+  .rv__card:nth-child(3n + 2) { margin-block-start: 2.5rem; }
+  .rv__card figure {
+    margin: 0; position: relative; background: #fffaf2; padding: 1.8rem 1.6rem 1.4rem; border-radius: 6px;
+    box-shadow: var(--shadow-1); background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgb(30 27 46 / 0.06) 31px 32px);
+    background-position: 0 58px;
+  }
+  .rv__stamp {
+    position: absolute; inset-block-start: 1rem; inset-inline-end: 1rem; inline-size: 64px; block-size: 76px; display: grid; place-items: center; align-content: center; gap: 2px;
+    border: 2px dashed color-mix(in oklab, var(--terra) 55%, transparent); border-radius: 4px; color: var(--terra); font: 600 0.58rem/1 var(--font-ui); letter-spacing: 0.14em; rotate: 6deg;
+  }
+  .rv__stamp :global(.rv__stamp-mark) { inline-size: 38px; block-size: auto; }
+  .rv__quote { margin: 0; padding-inline-end: 4.6rem; font-family: var(--font-display); font-size: var(--fs-md); line-height: 1.6; color: var(--ink); display: grid; gap: 0.2rem; }
+  .rv__quote p:first-child::before { content: "״"; color: var(--gold); }
+  .rv__quote p:last-child::after { content: "״"; color: var(--gold); }
+  .rv__cap { margin-block-start: 1.1rem; font-size: var(--fs-xs); color: var(--muted); font-weight: 500; }
+  @media (max-width: 960px) { .rv__grid { grid-template-columns: repeat(2, 1fr); } .rv__card:nth-child(3n + 2) { margin-block-start: 0; } .rv__card:nth-child(2n) { margin-block-start: 2rem; } }
+  @media (max-width: 620px) { .rv__grid { grid-template-columns: 1fr; } .rv__card:nth-child(2n) { margin-block-start: 0; } .rv__quote { padding-inline-end: 0; padding-block-start: 3.4rem; } }
+</style>

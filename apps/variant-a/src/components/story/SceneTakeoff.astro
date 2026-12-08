@@ -1,0 +1,54 @@
+---
+/* Chapter 2 — Ben Gurion at sunrise: skyline, runway, the plane lifts off (flying west = left). */
+let s = 5;
+const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const city: string[] = [];
+for (let x = 0; x < 820; ) {
+  const w = 14 + rnd() * 30;
+  const h = 14 + rnd() * rnd() * 70;
+  city.push(`M${x.toFixed(1)} 400V${(392 - h).toFixed(1)}h${w.toFixed(1)}V400Z`);
+  x += w + 2 + rnd() * 6;
+}
+---
+<svg class="scene scene--takeoff" data-scene="takeoff" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="to-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b3166"/><stop offset="0.45" stop-color="#9d5a78"/><stop offset="0.75" stop-color="#ee9a6a"/><stop offset="1" stop-color="#f8cf8d"/>
+    </linearGradient>
+    <radialGradient id="to-sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff1cf"/><stop offset="0.5" stop-color="#ffd08a"/><stop offset="1" stop-color="#ffd08a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="to-ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4766"/><stop offset="1" stop-color="#2a2140"/></linearGradient>
+    <linearGradient id="to-trail" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.85"/></linearGradient>
+  </defs>
+  <rect class="to-skyrect" width="800" height="640" fill="url(#to-sky)"/>
+  <circle class="to-sun" cx="560" cy="400" r="150" fill="url(#to-sun)"/>
+  <circle class="to-sun-core" cx="560" cy="400" r="46" fill="#fff4d8"/>
+  <g class="to-clouds" fill="#fff" opacity="0.5">
+    <ellipse cx="160" cy="170" rx="90" ry="14"/><ellipse cx="210" cy="160" rx="50" ry="12"/>
+    <ellipse cx="620" cy="120" rx="110" ry="12"/><ellipse cx="560" cy="112" rx="50" ry="9"/>
+  </g>
+  <path d={city.join('')} fill="#6b4a6c" opacity="0.8"/>
+  <!-- Azrieli trio -->
+  <g fill="#5b3f62"><path d="M300 400V250a16 6 0 0 1 32 0V400Z"/><path d="M342 400V262l28-7V400Z"/><path d="M380 400V272h30V400Z"/></g>
+  <path d="M0 400h800v240H0Z" fill="url(#to-ground)"/>
+  <!-- runway in perspective -->
+  <path d="M250 640 L388 404 h24 L550 640Z" fill="#3a2d4a"/>
+  <path d="M400 410v12m0 18v16m0 22v20m0 28v26m0 34v34m0 44v46" stroke="#f6eee3" stroke-width="3" opacity="0.7"/>
+  <g class="to-lights" fill="#ffd08a">
+    <circle cx="383" cy="412" r="2"/><circle cx="373" cy="430" r="2.2"/><circle cx="360" cy="452" r="2.6"/><circle cx="343" cy="481" r="3"/><circle cx="320" cy="520" r="3.4"/><circle cx="290" cy="571" r="4"/><circle cx="256" cy="630" r="4.6"/>
+    <circle cx="417" cy="412" r="2"/><circle cx="427" cy="430" r="2.2"/><circle cx="440" cy="452" r="2.6"/><circle cx="457" cy="481" r="3"/><circle cx="480" cy="520" r="3.4"/><circle cx="510" cy="571" r="4"/><circle cx="544" cy="630" r="4.6"/>
+  </g>
+  <path class="to-path" d="M640 560 C520 540 400 470 300 360 S120 150 40 90" fill="none" stroke="none"/>
+  <path class="to-trail" d="M640 560 C520 540 400 470 300 360 S120 150 40 90" fill="none" stroke="url(#to-trail)" stroke-width="4" stroke-linecap="round"/>
+  <!-- airliner, side view, nose to the left -->
+  <g class="to-plane">
+    <g transform="translate(-70 -26)">
+      <path d="M8 26c0-8 9-14 22-14h92c7 0 12-3 16-10l6-2c1 6-1 13-4 18l-4 6c3 2 4 4 4 6 0 4-5 6-12 6H26C15 36 8 32 8 26Z" fill="#fbf6ee"/>
+      <path d="M8 26c0-8 9-14 22-14h10c-8 2-14 7-14 14Z" fill="#1e1b2e" opacity="0.85"/>
+      <path d="M118 12l18-12h10l-10 18Z" fill="#b0441f"/>
+      <path d="M60 30l38 16h14l-22-16Z" fill="#d6cbbd"/>
+      <ellipse cx="78" cy="38" rx="13" ry="5" fill="#c2b5a5"/>
+      <g fill="#1e1b2e" opacity="0.55">{Array.from({ length: 11 }, (_, i) => <rect x={36 + i * 7.5} y="18" width="4" height="4" rx="1.2" />)}</g>
+      <path d="M26 30h96" stroke="#d9a45b" stroke-width="2"/>
+    </g>
+  </g>
+</svg>

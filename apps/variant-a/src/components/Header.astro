@@ -1,0 +1,101 @@
+---
+import { getHome } from '@flywed/core/content';
+import { whatsappUrl, WHATSAPP_NUMBERS, formatPhone } from '@flywed/core/contacts';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const h = getHome('he');
+const wa = whatsappUrl('he', h.hero.whatsappMessage);
+const waRu = whatsappUrl('ru', h.cta.russianMessage);
+---
+<header class="site-header" data-header data-theme="night">
+  <div class="wrap site-header__inner">
+    <a class="site-header__logo" href="/" aria-label={h.a11y.home}><Logo /></a>
+    <nav class="site-header__nav" aria-label={h.a11y.navLabel}>
+      <ul role="list">
+        {h.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="site-header__actions">
+      <a class="btn btn--sm site-header__wa" href={wa} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
+        <span data-magnetic-inner><Icon name="whatsapp" /><span class="site-header__wa-label">{h.hero.ctaPrimary}</span></span>
+        <span class="sr-only">{h.a11y.newTab}</span>
+      </a>
+      <button class="site-header__menu" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-toggle>
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+        <span class="sr-only" data-menu-label data-open={h.a11y.menuOpen} data-close={h.a11y.menuClose}>{h.a11y.menuOpen}</span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" data-mobile-nav hidden>
+    <div class="wrap">
+      <ul role="list" class="mobile-nav__list">
+        {h.nav.map((n, i) => <li style={`--i:${i}`}><a href={n.href} data-menu-link>{n.label}</a></li>)}
+      </ul>
+      <div class="mobile-nav__contacts">
+        <a class="btn" href={wa} target="_blank" rel="noopener" data-wa><Icon name="whatsapp" />{h.footer.whatsappHe}<span class="sr-only">{h.a11y.newTab}</span></a>
+        <a class="btn btn--ghost" href={waRu} target="_blank" rel="noopener" lang="ru"><Icon name="whatsapp" />{h.cta.russian}<span class="sr-only" lang="he">{h.a11y.newTab}</span></a>
+        <p class="mobile-nav__phone"><span class="num">{formatPhone(WHATSAPP_NUMBERS.he)}</span></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 100;
+    color: var(--paper); --logo-mark: var(--gold-light);
+    transition: background-color 0.4s, color 0.4s, box-shadow 0.4s, transform 0.5s var(--ease-out);
+  }
+  .site-header.is-solid {
+    background: color-mix(in oklab, var(--paper) 88%, transparent);
+    backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    color: var(--ink); --logo-mark: var(--gold); box-shadow: 0 1px 0 var(--line);
+  }
+  .site-header.is-hidden { transform: translateY(-105%); }
+  .site-header__inner { display: flex; align-items: center; gap: 1.5rem; block-size: var(--header-h); }
+  .site-header__logo { display: inline-flex; block-size: 34px; text-decoration: none; flex: none; }
+  .site-header__nav { margin-inline-start: auto; }
+  .site-header__nav ul { display: flex; gap: clamp(0.8rem, 1.6vw, 1.8rem); }
+  .site-header__nav a {
+    font-size: var(--fs-sm); font-weight: 500; text-decoration: none; position: relative; padding-block: 0.4rem;
+  }
+  .site-header__nav a::after {
+    content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 1.5px; background: currentColor;
+    transform: scaleX(0); transform-origin: right; transition: transform 0.35s var(--ease-out);
+  }
+  .site-header__nav a:hover::after, .site-header__nav a[aria-current="true"]::after { transform: scaleX(1); }
+  .site-header__actions { display: flex; align-items: center; gap: 0.6rem; }
+  .site-header__menu {
+    display: none; inline-size: 48px; block-size: 48px; border-radius: 50%; border: 0;
+    background: color-mix(in oklab, currentColor 12%, transparent); align-items: center; justify-content: center;
+  }
+  .site-header__menu :global(.i-close) { display: none; }
+  .site-header__menu[aria-expanded="true"] :global(.i-open) { display: none; }
+  .site-header__menu[aria-expanded="true"] :global(.i-close) { display: block; }
+
+  .mobile-nav {
+    position: fixed; inset: var(--header-h) 0 0 0; background: var(--night); color: var(--paper);
+    padding-block: 2rem 3rem; overflow-y: auto;
+  }
+  .mobile-nav[hidden] { display: none; }
+  .mobile-nav__list { display: grid; gap: 0.3rem; margin-block-end: 2.2rem; }
+  .mobile-nav__list a {
+    display: block; padding-block: 0.55rem; font-family: var(--font-display); font-size: var(--fs-xl); text-decoration: none;
+    animation: navIn 0.6s var(--ease-out) both; animation-delay: calc(var(--i) * 45ms);
+  }
+  @keyframes navIn { from { opacity: 0; transform: translateY(14px); } }
+  .mobile-nav__contacts { display: grid; gap: 0.8rem; }
+  .mobile-nav__contacts .btn--ghost { --btn-fg: var(--paper); }
+  .mobile-nav__phone { opacity: 0.75; font-size: var(--fs-sm); }
+
+  @media (max-width: 1080px) {
+    .site-header__nav { display: none; }
+    .site-header__actions { margin-inline-start: auto; }
+    .site-header__menu { display: inline-flex; }
+  }
+  @media (max-width: 560px) {
+    .site-header__wa-label { display: none; }
+    .site-header__wa { padding: 0; inline-size: 48px; min-block-size: 48px; }
+    .site-header__logo { block-size: 30px; }
+  }
+</style>

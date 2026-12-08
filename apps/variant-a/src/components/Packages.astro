@@ -1,0 +1,177 @@
+---
+import { getHome, PACKAGES, COMPARE_ROWS, EXTRA_SERVICES, formatPrice, t } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import Icon from './Icon.astro';
+const h = getHome('he');
+const L = h.packages.labels;
+const min = PACKAGES[0].priceEur;
+const max = PACKAGES[PACKAGES.length - 1].priceEur;
+const pos = (p: number) => ((p - min) / (max - min)) * 100;
+const DEFAULT = PACKAGES.findIndex((p) => p.id === 'aphrodite-gardens');
+---
+<section class="pk section" id={h.packages.id} aria-labelledby="pk-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">מחירון</p>
+      <h2 id="pk-title">{h.packages.h2}</h2>
+      <p class="lead">{h.packages.intro}</p>
+    </header>
+
+    <div class="pk__tabs" data-tabs style={`--pos:${pos(PACKAGES[DEFAULT].priceEur)}`}>
+      <div class="pk__route" role="tablist" aria-label={L.compareTitle}>
+        <div class="pk__line" aria-hidden="true"><span class="pk__line-fill"></span><span class="pk__plane"><Icon name="plane" size={28} /></span></div>
+        {PACKAGES.map((p, i) => (
+          <button
+            class="pk__stop" role="tab" type="button" id={`tab-${p.id}`} aria-controls={`panel-${p.id}`}
+            aria-selected={i === DEFAULT ? 'true' : 'false'} tabindex={i === DEFAULT ? 0 : -1}
+            data-pos={pos(p.priceEur)} style={`--x:${pos(p.priceEur)}`}
+          >
+            <span class="pk__stop-dot" aria-hidden="true"></span>
+            <span class="pk__stop-price num">{formatPrice(p.priceEur, 'he')} €</span>
+            <span class="pk__stop-name">{t(p.name, 'he')}</span>
+          </button>
+        ))}
+      </div>
+
+      {PACKAGES.map((p, i) => (
+        <div class="pk__panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} tabindex="0" hidden={i !== DEFAULT}>
+          <div class="pk__panel-main">
+            <p class="pk__venue">{t(p.venue, 'he')}</p>
+            <h3 class="pk__name">{t(p.name, 'he')}</h3>
+            <p class="pk__tagline">{t(p.tagline, 'he')}</p>
+            <p class="pk__price"><span class="num">{formatPrice(p.priceEur, 'he')}</span><span class="pk__cur">€</span><span class="pk__per">{L.perCouple}</span></p>
+            {p.apostille && <p class="pk__apostille"><Icon name="check" size={18} />תעודת נישואין עם אפוסטיל — כלולה</p>}
+            <a class="btn" href={whatsappUrl('he', t(p.whatsapp, 'he'))} target="_blank" rel="noopener" data-magnetic data-cursor="WhatsApp">
+              <span data-magnetic-inner><Icon name="whatsapp" />{L.ask}</span><span class="sr-only">{h.a11y.newTab}</span>
+            </a>
+          </div>
+          <div class="pk__panel-list">
+            <p class="pk__list-title">{L.whatsIncluded}</p>
+            <ul role="list">
+              {t(p.items, 'he').map((it) => <li class:list={[{ 'is-key': it.key === 'apostille' }]}><Icon name="check" size={18} />{it.text}</li>)}
+            </ul>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="pk__compare">
+      <h3 class="pk__compare-title">{L.compareTitle}</h3>
+      <div class="pk__table-wrap" tabindex="0" role="region" aria-labelledby="pk-caption">
+        <table class="pk__table">
+          <caption id="pk-caption" class="sr-only">{L.compareCaption}</caption>
+          <thead>
+            <tr>
+              <td></td>
+              {PACKAGES.map((p) => <th scope="col"><span class="pk__th-name">{t(p.name, 'he')}</span><span class="pk__th-price num">{formatPrice(p.priceEur, 'he')} €</span></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {COMPARE_ROWS.map((r) => (
+              <tr>
+                <th scope="row">{r.label.he}</th>
+                {PACKAGES.map((p) => {
+                  const v = r.values[p.id];
+                  return (
+                    <td>
+                      {v === true && <><Icon name="check" size={20} class="pk__yes" /><span class="sr-only">{L.included}</span></>}
+                      {v === false && <><span class="pk__no" aria-hidden="true">—</span><span class="sr-only">{L.notIncluded}</span></>}
+                      {typeof v === 'object' && <span class="pk__detail">{v.he}</span>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="pk__foot">
+        <p><strong>{EXTRA_SERVICES.title.he}:</strong> {EXTRA_SERVICES.items.he.join(' · ')}</p>
+        <p class="pk__note">{h.packages.note} {h.packages.updated}.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pk { background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); }
+  .pk__tabs { --pos: 50; }
+  .pk__route { position: relative; display: block; block-size: 150px; margin-inline: clamp(2.5rem, 5vw, 5rem); margin-block-end: 2.5rem; }
+  .pk__line { position: absolute; inset-inline: 0; top: 46px; block-size: 2px; background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--ink) 35%, transparent) 0 6px, transparent 6px 12px); }
+  .pk__line-fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--pos) * 1%); background: var(--terra); transition: inline-size 0.8s var(--ease-out); }
+  .pk__plane {
+    position: absolute; top: 50%; inset-inline-start: calc(var(--pos) * 1%); translate: 50% -50%; color: var(--terra);
+    transition: inset-inline-start 0.8s var(--ease-out); display: grid; place-items: center;
+    inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--paper); box-shadow: var(--shadow-1);
+  }
+  [dir="rtl"] .pk__plane :global(svg) { transform: scaleX(-1); }
+  .pk__stop {
+    position: absolute; top: 0; inset-inline-start: calc(var(--x) * 1%); translate: 50% 0; background: none; border: 0; padding: 0;
+    display: grid; justify-items: center; gap: 0.35rem; inline-size: 9.5rem; text-align: center; color: var(--ink);
+  }
+  [dir="ltr"] .pk__stop { translate: -50% 0; }
+  [dir="ltr"] .pk__plane { translate: -50% -50%; }
+  .pk__stop-price { order: -1; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1; block-size: 30px; }
+  .pk__stop-dot { inline-size: 18px; block-size: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); margin-block: 3px 6px; transition: transform 0.3s var(--ease-out), background-color 0.3s; }
+  .pk__stop-name { font-size: var(--fs-sm); color: var(--muted); font-weight: 500; line-height: 1.3; }
+  .pk__stop[aria-selected="true"] .pk__stop-dot { background: var(--terra); border-color: var(--terra); transform: scale(1.35); }
+  .pk__stop[aria-selected="true"] .pk__stop-name { color: var(--ink); font-weight: 600; }
+  .pk__stop:hover .pk__stop-dot { transform: scale(1.2); }
+  .pk__stop[aria-selected="true"] .pk__stop-dot { opacity: 0; }
+
+  .pk__panel {
+    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 1rem + 3vw, 4rem);
+    background: #fffaf2; border-radius: 26px; padding: clamp(1.4rem, 1rem + 2.5vw, 3.2rem); box-shadow: var(--shadow-2);
+    animation: panelIn 0.6s var(--ease-out);
+  }
+  @keyframes panelIn { from { opacity: 0; transform: translateY(14px); } }
+  .pk__panel[hidden] { display: none; }
+  .pk__panel-main { display: grid; gap: 0.9rem; align-content: start; justify-items: start; }
+  .pk__venue { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--terra); }
+  .pk__name { font-size: var(--fs-2xl); }
+  .pk__tagline { color: var(--ink-2); font-size: var(--fs-md); max-inline-size: 30rem; }
+  .pk__price { display: flex; align-items: baseline; gap: 0.35rem; margin-block: 0.4rem; }
+  .pk__price .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 4vw, 5.2rem); line-height: 0.9; }
+  .pk__cur { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700; }
+  .pk__per { color: var(--muted); font-size: var(--fs-sm); margin-inline-start: 0.4rem; }
+  .pk__apostille { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.9rem; border-radius: 999px; background: color-mix(in oklab, var(--gold) 20%, transparent); font-weight: 600; font-size: var(--fs-sm); }
+  .pk__apostille :global(svg) { color: var(--terra); }
+  .pk__panel-list { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1.2rem, 1rem + 2vw, 3rem); }
+  .pk__list-title { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--muted); margin-block-end: 0.9rem; }
+  .pk__panel-list ul { display: grid; gap: 0.75rem; }
+  .pk__panel-list li { display: grid; grid-template-columns: 22px 1fr; gap: 0.7rem; align-items: start; line-height: 1.45; }
+  .pk__panel-list li :global(svg) { color: var(--sea); margin-block-start: 2px; }
+  .pk__panel-list li.is-key { font-weight: 600; }
+  .pk__panel-list li.is-key :global(svg) { color: var(--terra); }
+
+  .pk__compare { margin-block-start: clamp(3rem, 2rem + 4vw, 6rem); }
+  .pk__compare-title { font-size: var(--fs-xl); margin-block-end: 1.2rem; }
+  .pk__table-wrap { position: relative; overflow-x: auto; border-radius: 18px; background: #fffaf2; box-shadow: var(--shadow-1); }
+  .pk__table { inline-size: 100%; min-inline-size: 760px; border-collapse: collapse; font-size: var(--fs-sm); }
+  .pk__table th, .pk__table td { padding: 0.95rem 1rem; text-align: center; border-block-end: 1px solid var(--line); vertical-align: middle; }
+  .pk__table tbody th { text-align: start; font-weight: 500; color: var(--ink-2); position: sticky; inset-inline-start: 0; background: #fffaf2; }
+  .pk__table thead th { vertical-align: bottom; }
+  .pk__table tbody tr:last-child > * { border-block-end: 0; }
+  .pk__th-name { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-md); line-height: 1.2; }
+  .pk__th-price { display: inline-block; margin-block-start: 0.3rem; color: var(--terra); font-weight: 700; }
+  .pk__table :global(.pk__yes) { color: var(--sea); margin-inline: auto; }
+  .pk__no { color: color-mix(in oklab, var(--ink) 30%, transparent); }
+  .pk__detail { font-weight: 500; }
+  .pk__table td:nth-child(4), .pk__table th:nth-child(4) { background: color-mix(in oklab, var(--gold) 8%, transparent); }
+  .pk__foot { display: grid; gap: 0.5rem; margin-block-start: 1.4rem; color: var(--ink-2); font-size: var(--fs-sm); }
+  .pk__note { color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .pk__route { block-size: auto; margin-inline: 0; display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 0.4rem 1rem; scroll-snap-type: x mandatory; }
+    .pk__line { display: none; }
+    .pk__stop {
+      position: static; translate: none; inline-size: auto; min-inline-size: 8.5rem; flex: none; scroll-snap-align: start;
+      padding: 0.8rem 1rem; border-radius: 16px; background: #fffaf2; box-shadow: var(--shadow-1); border: 1.5px solid transparent;
+    }
+    [dir="ltr"] .pk__stop { translate: none; }
+    .pk__stop[aria-selected="true"] { border-color: var(--terra); }
+    .pk__stop-dot { display: none; }
+    .pk__panel { grid-template-columns: 1fr; }
+    .pk__panel-list { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: 1.2rem; }
+  }
+</style>

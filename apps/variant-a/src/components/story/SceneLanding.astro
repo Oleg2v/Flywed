@@ -1,0 +1,55 @@
+---
+/* Chapter 4 — Cyprus close-up: pins for Paphos, Limassol, Larnaca, Nicosia; the plane lands at Paphos. */
+import { GEO } from '../../content/geo.ts';
+import { STORY_HE } from '../../content/story.he.ts';
+const nums = GEO.cyprus.match(/-?\d+(\.\d+)?/g)!.map(Number);
+const xs = nums.filter((_, i) => i % 2 === 0);
+const ys = nums.filter((_, i) => i % 2 === 1);
+const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+const k = 560 / (x1 - x0);
+const ox = 400 - ((x0 + x1) / 2) * k;
+const oy = 300 - ((y0 + y1) / 2) * k;
+const T = `matrix(${k.toFixed(4)} 0 0 ${k.toFixed(4)} ${ox.toFixed(2)} ${oy.toFixed(2)})`;
+const at = (pt: readonly [number, number]) => [pt[0] * k + ox, pt[1] * k + oy] as const;
+const P = STORY_HE.places;
+const pins = [
+  { key: 'paphos', pt: at(GEO.poi.paphos), label: P.paphos, main: true, dx: 0, dy: 34 },
+  { key: 'limassol', pt: at(GEO.poi.limassol), label: P.limassol, main: false, dx: 0, dy: 32 },
+  { key: 'larnaca', pt: at(GEO.poi.larnaca), label: P.larnaca, main: false, dx: 0, dy: 32 },
+  { key: 'nicosia', pt: at(GEO.poi.nicosia), label: P.nicosia, main: false, dx: 0, dy: -18 },
+];
+const pfo = at(GEO.poi.pfo);
+const approach = `M${(pfo[0] + 380).toFixed(1)} ${(pfo[1] + 230).toFixed(1)} C${(pfo[0] + 220).toFixed(1)} ${(pfo[1] + 200).toFixed(1)} ${(pfo[0] + 60).toFixed(1)} ${(pfo[1] + 90).toFixed(1)} ${pfo[0].toFixed(1)} ${pfo[1].toFixed(1)}`;
+---
+<svg class="scene scene--landing" data-scene="landing" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="la-sea" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#3a95a0"/><stop offset="1" stop-color="#17505c"/></radialGradient>
+    <linearGradient id="la-land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a3"/><stop offset="1" stop-color="#e9bd78"/></linearGradient>
+    <filter id="la-sh"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0b2a31" flood-opacity="0.45"/></filter>
+    <pattern id="la-waves" width="40" height="18" patternUnits="userSpaceOnUse"><path d="M0 10c5-4 10-4 15 0s10 4 15 0" fill="none" stroke="#e8f6f4" stroke-opacity="0.14" stroke-width="1.3"/></pattern>
+  </defs>
+  <rect width="800" height="640" fill="url(#la-sea)"/>
+  <rect width="800" height="640" fill="url(#la-waves)"/>
+  <circle class="la-sun" cx="650" cy="110" r="54" fill="#ffe2a6" opacity="0.9"/>
+  <g class="la-island" filter="url(#la-sh)">
+    <path transform={T} d={GEO.cyprus} fill="url(#la-land)" stroke="#fff7e8" stroke-width={(2 / k).toFixed(3)}/>
+  </g>
+  <g class="la-hills" fill="#d9a066" opacity="0.35">
+    <ellipse cx={(pins[0].pt[0] + 130).toFixed(1)} cy={(pins[0].pt[1] - 40).toFixed(1)} rx="70" ry="18"/>
+    <ellipse cx={(pins[1].pt[0] - 10).toFixed(1)} cy={(pins[1].pt[1] - 60).toFixed(1)} rx="60" ry="14"/>
+  </g>
+  <path class="la-approach" d={approach} fill="none" stroke="#fff" stroke-opacity="0.85" stroke-width="2.5" stroke-dasharray="3 8" stroke-linecap="round"/>
+  {pins.map((p) => (
+    <g class={`la-pin ${p.main ? 'la-pin--main' : ''}`} transform={`translate(${p.pt[0].toFixed(1)} ${p.pt[1].toFixed(1)})`}>
+      {p.main && <circle r="22" fill="#b0441f" opacity="0.22" class="la-pulse" />}
+      <circle r={p.main ? 9 : 6} fill={p.main ? '#b0441f' : '#1e1b2e'} stroke="#fff" stroke-width="2.5" />
+      <text x={p.dx} y={p.dy} text-anchor="middle" class="svg-ui" font-size={p.main ? 22 : 17} font-weight="700" fill="#1e1b2e" direction="rtl">{p.label}</text>
+    </g>
+  ))}
+  <path class="la-path" d={approach} fill="none" stroke="none"/>
+  <g class="la-plane">
+    <g transform="translate(-26 -26) scale(2.2)">
+      <path fill="#fbf6ee" d="M21.5 11.1 14 9.2 10.3 2.4a.9.9 0 0 0-.8-.4H8.6l1.8 7.1-4.6-.1-1.6-2.4H2.8l1 4.4-1 4.4h1.4l1.6-2.4 4.6-.1-1.8 7.1h.9c.33 0 .64-.16.8-.4L14 13.8l7.5-1.9c.6-.15.6-.65 0-.8Z"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+---
+/* Chapter 8 — "You are married": certificate with the couple's names (typed in the boarding pass). */
+import { STORY_HE } from '../../content/story.he.ts';
+const C = STORY_HE.certificate;
+const B = STORY_HE.boarding;
+let s = 9;
+const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const confetti = Array.from({ length: 60 }, () => ({
+  x: rnd() * 800, y: rnd() * 640, w: 5 + rnd() * 8, h: 3 + rnd() * 5, r: rnd() * 180,
+  c: ['#f2c47e', '#d9a45b', '#fffaf2', '#e8a39a'][Math.floor(rnd() * 4)],
+}));
+---
+<svg class="scene scene--married" data-scene="married" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="ma-bg" cx="0.5" cy="0.4" r="0.8"><stop offset="0" stop-color="#4a2f5c"/><stop offset="1" stop-color="#15132a"/></radialGradient>
+    <filter id="ma-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#000" flood-opacity="0.4"/></filter>
+    <linearGradient id="ma-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c8"/><stop offset="1" stop-color="#d9a45b"/></linearGradient>
+  </defs>
+  <rect width="800" height="640" fill="url(#ma-bg)"/>
+  <g class="ma-confetti">
+    {confetti.map((c) => <rect x={c.x.toFixed(1)} y={c.y.toFixed(1)} width={c.w.toFixed(1)} height={c.h.toFixed(1)} rx="1" fill={c.c} transform={`rotate(${c.r.toFixed(0)} ${c.x.toFixed(1)} ${c.y.toFixed(1)})`} opacity="0.9" />)}
+  </g>
+  <g class="ma-cert" filter="url(#ma-sh)">
+    <rect x="190" y="100" width="420" height="460" rx="8" fill="#fffaf0"/>
+    <rect x="208" y="118" width="384" height="424" fill="none" stroke="#d9a45b" stroke-width="2.4"/>
+    <rect x="216" y="126" width="368" height="408" fill="none" stroke="#d9a45b" stroke-width="0.9"/>
+    <g class="ma-mark" transform="translate(400 182)">
+      <g transform="translate(-34 -26) scale(1.07)" fill="none" stroke="url(#ma-gold)" stroke-width="3.6" stroke-linecap="round">
+        <circle cx="24" cy="26" r="15"/><circle cx="42" cy="26" r="15"/>
+      </g>
+    </g>
+    <text x="400" y="252" text-anchor="middle" class="svg-display" font-size="32" font-weight="700" fill="#1e1b2e" direction="rtl">{C.title}</text>
+    <text x="400" y="276" text-anchor="middle" class="svg-ui" font-size="12" fill="#625a70" letter-spacing="3">MARRIAGE CERTIFICATE</text>
+    <text x="400" y="352" text-anchor="middle" class="svg-display ma-names" font-size="40" font-weight="700" fill="#b0441f" direction="rtl"><tspan data-name="1">{B.default1}</tspan> &amp; <tspan data-name="2">{B.default2}</tspan></text>
+    <text x="400" y="392" text-anchor="middle" class="svg-ui" font-size="17" fill="#39344e" direction="rtl">{C.line}</text>
+    <path d="M260 470h110M430 470h110" stroke="#1e1b2e" stroke-opacity="0.3"/>
+    <g transform="translate(400 470)"><circle r="30" fill="#d9a45b"/><circle r="22" fill="none" stroke="#fffaf0" stroke-width="1.5"/><text y="5" text-anchor="middle" class="svg-ui" font-size="9.5" font-weight="700" fill="#fffaf0" direction="rtl">{C.apostille}</text></g>
+    <text x="400" y="526" text-anchor="middle" class="svg-ui" font-size="11" fill="#625a70" direction="rtl">{C.note}</text>
+  </g>
+</svg>

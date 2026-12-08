@@ -1,0 +1,56 @@
+---
+/* Chapter 6 — sunset ceremony by the sea: arch with flowers, the two rings come together. */
+let s = 3;
+const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+const glints = Array.from({ length: 34 }, (_, i) => {
+  const y = 372 + i * 7 + rnd() * 3;
+  const w = 20 + (i * 6) + rnd() * 40;
+  return { x: 400 - w / 2 + (rnd() - 0.5) * 30, y, w, o: 0.2 + rnd() * 0.6 };
+});
+const flowers = Array.from({ length: 26 }, () => ({ a: rnd(), r: 7 + rnd() * 9, c: ['#f4c9d0', '#fffaf2', '#e8a39a', '#f2c47e'][Math.floor(rnd() * 4)] }));
+---
+<svg class="scene scene--sea" data-scene="sea" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="se-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3b2a5a"/><stop offset="0.38" stop-color="#9b4f73"/><stop offset="0.66" stop-color="#ec8f63"/><stop offset="0.82" stop-color="#ffc98a"/>
+    </linearGradient>
+    <linearGradient id="se-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f6e"/><stop offset="1" stop-color="#2b2145"/></linearGradient>
+    <linearGradient id="se-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c995"/><stop offset="1" stop-color="#d9a066"/></linearGradient>
+    <radialGradient id="se-sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff3d6"/><stop offset="0.55" stop-color="#ffd59a"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
+    <clipPath id="se-above"><rect width="800" height="372"/></clipPath>
+    <linearGradient id="se-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c8"/><stop offset="0.5" stop-color="#f2c47e"/><stop offset="1" stop-color="#c98a2e"/></linearGradient>
+  </defs>
+  <rect width="800" height="640" fill="url(#se-sky)"/>
+  <g clip-path="url(#se-above)">
+    <circle class="se-sun-glow" cx="400" cy="372" r="210" fill="url(#se-sun)"/>
+    <circle class="se-sun" cx="400" cy="380" r="74" fill="#fff1d2"/>
+  </g>
+  <rect y="372" width="800" height="268" fill="url(#se-sea)"/>
+  <g class="se-glints" fill="#ffe2b0">
+    {glints.map((g) => <rect x={g.x.toFixed(1)} y={g.y.toFixed(1)} width={g.w.toFixed(1)} height="2.2" rx="1.1" opacity={g.o.toFixed(2)} />)}
+  </g>
+  <path d="M0 540 C160 510 300 530 420 548 S680 560 800 530 V640 H0Z" fill="url(#se-sand)"/>
+  <path d="M0 540 C160 510 300 530 420 548 S680 560 800 530" fill="none" stroke="#fffaf2" stroke-opacity="0.7" stroke-width="3"/>
+  <!-- arch -->
+  <g class="se-arch">
+    <path d="M560 600V330a90 90 0 0 1 180 0v270" fill="none" stroke="#fbf6ee" stroke-width="10" stroke-linecap="round"/>
+    <path d="M560 330a90 90 0 0 1 180 0" fill="none" stroke="#e9dccb" stroke-width="4" transform="translate(0 6)"/>
+    <g>
+      {flowers.map((f) => {
+        const ang = Math.PI * (1 - f.a * 0.65);
+        const x = 650 + Math.cos(ang) * 92;
+        const y = 330 - Math.sin(ang) * 92;
+        return <circle cx={x.toFixed(1)} cy={y.toFixed(1)} r={f.r.toFixed(1)} fill={f.c} />;
+      })}
+      <ellipse cx="572" cy="300" rx="22" ry="10" fill="#6f8f6a" transform="rotate(-50 572 300)"/>
+      <ellipse cx="610" cy="250" rx="20" ry="8" fill="#6f8f6a" transform="rotate(-20 610 250)"/>
+    </g>
+    <path d="M300 600h80M310 600v-40h60v40" fill="none" stroke="#fbf6ee" stroke-width="5" opacity="0.0"/>
+  </g>
+  <!-- the rings, from the logo -->
+  <g class="se-rings" transform="translate(400 210)">
+    <g class="se-ring se-ring--a"><circle r="58" fill="none" stroke="url(#se-ring)" stroke-width="11"/></g>
+    <g class="se-ring se-ring--b"><circle r="58" fill="none" stroke="url(#se-ring)" stroke-width="11"/></g>
+    <circle class="se-spark" r="4" cx="0" cy="-58" fill="#fff"/>
+  </g>
+</svg>
