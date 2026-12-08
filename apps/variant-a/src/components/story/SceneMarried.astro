@@ -33,8 +33,9 @@ const confetti = Array.from({ length: 60 }, () => ({
     <text x="400" y="276" text-anchor="middle" class="svg-ui" font-size="12" fill="#625a70" letter-spacing="3">MARRIAGE CERTIFICATE</text>
     <text x="400" y="352" text-anchor="middle" class="svg-display ma-names" font-size="40" font-weight="700" fill="#b0441f" direction="rtl"><tspan data-name="1">{B.default1}</tspan> &amp; <tspan data-name="2">{B.default2}</tspan></text>
     <text x="400" y="392" text-anchor="middle" class="svg-ui" font-size="17" fill="#39344e" direction="rtl">{C.line}</text>
-    <path d="M260 470h110M430 470h110" stroke="#1e1b2e" stroke-opacity="0.3"/>
-    <g transform="translate(400 470)"><circle r="30" fill="#d9a45b"/><circle r="22" fill="none" stroke="#fffaf0" stroke-width="1.5"/><text y="5" text-anchor="middle" class="svg-ui" font-size="9.5" font-weight="700" fill="#fffaf0" direction="rtl">{C.apostille}</text></g>
+    <path d="M260 470h106M434 470h106" stroke="#1e1b2e" stroke-opacity="0.3"/>
+    <!-- seal: dark ink on the gold disc (light text on #d9a45b was about 2:1), with the inner ring wide enough to hold it -->
+    <g transform="translate(400 470)"><circle r="34" fill="#d9a45b"/><circle r="26" fill="none" stroke="#fffaf0" stroke-width="1.5"/><text y="4" text-anchor="middle" class="svg-ui" font-size="9" font-weight="700" fill="#1e1b2e" direction="rtl">{C.apostille}</text></g>
     <text x="400" y="526" text-anchor="middle" class="svg-ui" font-size="11" fill="#625a70" direction="rtl">{C.note}</text>
   </g>
 </svg>
