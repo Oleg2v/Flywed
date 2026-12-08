@@ -1,0 +1,160 @@
+/* FlyWed — Variant B «שני דרכונים. תעודה אחת.»
+   Crisp paper, black type, air-mail red and blue. One grotesque in two widths. */
+
+:root {
+  --paper: #fafaf7;
+  --paper-2: #f0efe9;
+  --white: #ffffff;
+  --ink: #111114;
+  --ink-2: #34343a;
+  --muted: #5f5f66;
+  --line: rgb(17 17 20 / 0.13);
+  --line-strong: rgb(17 17 20 / 0.32);
+  --red: #d42a20;
+  --red-ink: #c4241b;
+  --blue: #1e3a8a;
+  --blue-2: #2a4db0;
+  --marker: #f2e27d;
+  --wa: #25d366;
+  --night: #111114;
+  --on-night-muted: #b9b9c0;
+
+  --sans: var(--font-sans), var(--font-cyr), Arial, sans-serif;
+  --mono: var(--font-mono), var(--font-sans), ui-monospace, monospace;
+
+  --fs-xs: clamp(0.76rem, 0.74rem + 0.1vw, 0.82rem);
+  --fs-sm: clamp(0.88rem, 0.85rem + 0.15vw, 0.96rem);
+  --fs-md: clamp(1.02rem, 0.98rem + 0.2vw, 1.12rem);
+  --fs-lg: clamp(1.18rem, 1.08rem + 0.45vw, 1.45rem);
+  --fs-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2.3rem);
+  --fs-2xl: clamp(2.1rem, 1.4rem + 2.8vw, 4rem);
+  --fs-3xl: clamp(2.8rem, 1.6rem + 5vw, 6.4rem);
+  --fs-display: clamp(3.4rem, 1.2rem + 9.2vw, 11rem);
+
+  --gutter: clamp(1.15rem, 0.6rem + 2.6vw, 3rem);
+  --maxw: 1360px;
+  --header-h: 64px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+
+  /* Air-mail border: red / paper / blue / paper, 45deg */
+  --airmail: repeating-linear-gradient(-45deg, var(--red) 0 9px, transparent 9px 18px, var(--blue) 18px 27px, transparent 27px 36px);
+
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--fs-md);
+  line-height: 1.62;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-variant-numeric: lining-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+img, svg, video { display: block; max-inline-size: 100%; }
+img { block-size: auto; }
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+input, select { font: inherit; color: inherit; }
+ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
+p, h1, h2, h3, h4, dl, dd, figure, blockquote { margin: 0; }
+h1, h2, h3, h4 { font-weight: 800; line-height: 0.98; letter-spacing: -0.012em; text-wrap: balance; font-stretch: 72%; }
+p { text-wrap: pretty; }
+[lang="ru"] { font-family: var(--font-cyr), var(--font-sans), Arial, sans-serif; }
+
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
+.on-night :focus-visible { outline-color: var(--marker); }
+
+.sr-only {
+  position: absolute !important; inline-size: 1px; block-size: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; inset-inline-start: 1rem; top: 1rem; z-index: 1000; padding: 0.7rem 1.1rem;
+  background: var(--ink); color: var(--paper); border-radius: 999px; font-weight: 600;
+  transform: translateY(-180%); transition: transform 0.2s var(--ease-out); text-decoration: none;
+}
+.skip-link:focus { transform: none; }
+
+.wrap { inline-size: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto; }
+.label {
+  font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--muted);
+}
+.kicker { display: inline-flex; align-items: center; gap: 0.7rem; font-size: var(--fs-sm); font-weight: 600; color: var(--red-ink); }
+.kicker::before { content: ""; inline-size: 2.2rem; block-size: 6px; background: var(--airmail); background-size: 36px 36px; }
+.lead { font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-2); max-inline-size: 40rem; }
+.num { font-variant-numeric: tabular-nums lining-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; }
+.mark { background: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%); padding-inline: 0.06em; }
+.js .mark[data-mark] { background-size: 0% 100%; background-repeat: no-repeat; background-position: right; transition: background-size 1.1s var(--ease-out) 0.2s; background-image: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%); background-color: transparent; }
+.js .mark[data-mark].is-in { background-size: 100% 100%; }
+
+/* Buttons */
+.btn {
+  --btn-bg: var(--ink); --btn-fg: var(--paper);
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
+  min-block-size: 54px; padding: 0.85rem 1.55rem; border: 0; border-radius: 999px;
+  background: var(--btn-bg); color: var(--btn-fg); font-weight: 650; font-size: var(--fs-md); line-height: 1.1;
+  text-decoration: none; white-space: nowrap; transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ease-out);
+}
+.btn > span { display: inline-flex; align-items: center; gap: 0.6em; }
+.btn:hover { --btn-bg: #000; }
+.btn:active { transform: scale(0.98); }
+.btn .wa-dot { inline-size: 26px; block-size: 26px; border-radius: 50%; background: var(--wa); color: var(--ink); display: grid; place-items: center; }
+.btn .wa-dot svg { inline-size: 16px; block-size: 16px; }
+.btn--line { --btn-bg: transparent; --btn-fg: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line-strong); }
+.btn--line:hover { --btn-bg: var(--ink); --btn-fg: var(--paper); }
+.btn--paper { --btn-bg: var(--paper); --btn-fg: var(--ink); }
+.btn--paper:hover { --btn-bg: var(--white); }
+.btn--red { --btn-bg: var(--red-ink); --btn-fg: var(--white); }
+.btn--red:hover { --btn-bg: #a91d15; }
+.btn--sm { min-block-size: 44px; padding: 0.55rem 1.05rem; font-size: var(--fs-sm); }
+
+.section { padding-block: clamp(4.5rem, 3rem + 6vw, 9rem); position: relative; }
+.section-head { display: grid; gap: 1.2rem; margin-block-end: clamp(2.2rem, 1.5rem + 3vw, 4.5rem); }
+.section-head h2 { font-size: var(--fs-3xl); }
+
+/* Air-mail band, used as the seam and as separators */
+.airmail { background: var(--airmail); background-size: 36px 36px; }
+
+/* Reveal (JS adds .is-in). Without JS everything is visible. */
+.js [data-reveal] { opacity: 0; transform: translateY(26px); transition: opacity 0.8s var(--ease-out), transform 0.9s var(--ease-out); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js [data-reveal="clip"] { opacity: 1; transform: none; clip-path: inset(0 0 100% 0); transition: clip-path 1.1s var(--ease-io); }
+.js [data-reveal="clip"].is-in { clip-path: inset(0 0 0 0); }
+
+/* Line reveal for display headings (spans created by JS, text stays in HTML) */
+.split-line { display: block; overflow: clip; padding-block-end: 0.06em; margin-block-end: -0.06em; }
+.split-line > span { display: block; }
+
+/* Custom cursor (desktop, fine pointer). Native cursor stays visible. */
+.fw-cursor {
+  position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; display: grid; place-items: center;
+  inline-size: 16px; block-size: 16px; opacity: 0; transition: opacity 0.3s, inline-size 0.35s var(--ease-out), block-size 0.35s var(--ease-out);
+}
+.fw-cursor.is-visible { opacity: 1; }
+.fw-cursor__dot { position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid var(--ink); mix-blend-mode: difference; border-color: #fff; transition: background-color 0.3s, transform 0.3s var(--ease-out); }
+.fw-cursor.is-hover { inline-size: 46px; block-size: 46px; }
+.fw-cursor.is-hover .fw-cursor__dot { background: rgb(255 255 255 / 1); }
+.fw-cursor.has-label { inline-size: auto; block-size: auto; }
+.fw-cursor__label { position: relative; font-size: 0.8rem; font-weight: 700; color: var(--paper); background: var(--red-ink); border-radius: 999px; padding: 0; white-space: nowrap; max-inline-size: 0; overflow: hidden; transition: padding 0.3s var(--ease-out), max-inline-size 0.3s var(--ease-out); }
+.fw-cursor.has-label .fw-cursor__dot { opacity: 0; }
+.fw-cursor.has-label .fw-cursor__label { padding: 0.5rem 0.9rem; max-inline-size: 14rem; }
+.fw-cursor.is-down .fw-cursor__dot { transform: scale(0.8); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js [data-reveal], .js [data-reveal="clip"] { opacity: 1; transform: none; clip-path: none; }
+  .js .mark[data-mark] { background-size: 100% 100%; }
+}

@@ -1,0 +1,66 @@
+---
+import { Picture } from 'astro:assets';
+import { getHome, PHOTOS, type PhotoKey } from '@flywed/core/content';
+import { B_HE } from '../content/b.he';
+const h = getHome('he');
+const pairs: { a: PhotoKey; b: PhotoKey; cap: string; place: string }[] = [
+  { a: 'sea-arch-foreheads-closeup', b: 'white-cliff-embrace-veil', cap: 'מול הים', place: 'PAPHOS' },
+  { a: 'municipality-plaza-walk', b: 'signing-register-champagne', cap: 'בעירייה, ואחרי החתימה', place: 'MUNICIPALITY' },
+  { a: 'chalk-cliffs-lift-laugh', b: 'stone-arches-champagne-kiss', cap: 'צוקי הגיר וחצרות האבן', place: 'CYPRUS' },
+  { a: 'rose-arch-certificate-kiss', b: 'cliff-arch-colour-flowers', cap: 'עם התעודה ביד', place: 'CERTIFICATE' },
+  { a: 'walk-to-sea-hillside', b: 'hall-ceremony-officiant', cap: 'לפני הטקס ובזמן הטקס', place: 'CEREMONY' },
+];
+---
+<section class="gal section" id={h.gallery.id} aria-labelledby="gal-title">
+  <div class="wrap">
+    <header class="section-head gal__head">
+      <p class="kicker">{B_HE.gallery.kicker}</p>
+      <h2 id="gal-title" data-split>{h.gallery.h2}</h2>
+      <p class="lead">{h.gallery.intro}</p>
+    </header>
+    <ul class="gal__list" role="list">
+      {pairs.map((pr, i) => {
+        const A = PHOTOS[pr.a];
+        const B = PHOTOS[pr.b];
+        const land = A.orientation === 'landscape';
+        return (
+          <li class:list={['dip', land ? 'dip--land' : 'dip--port', `dip--${i % 2 ? 'r' : 'l'}`]} data-dip>
+            <figure>
+              <div class="dip__pair">
+                <div class="dip__half dip__half--a" data-dip-a>
+                  <Picture src={A.src} alt={A.alt.he} formats={['avif', 'webp']} widths={land ? [480, 720, 960, 1280] : [360, 540, 720, 900]} sizes={land ? '(max-width: 760px) 50vw, 42vw' : '(max-width: 760px) 50vw, 30vw'} loading="lazy" decoding="async" />
+                </div>
+                <div class="dip__half dip__half--b" data-dip-b>
+                  <Picture src={B.src} alt={B.alt.he} formats={['avif', 'webp']} widths={land ? [480, 720, 960, 1280] : [360, 540, 720, 900]} sizes={land ? '(max-width: 760px) 50vw, 42vw' : '(max-width: 760px) 50vw, 30vw'} loading="lazy" decoding="async" />
+                </div>
+              </div>
+              <figcaption class="dip__cap"><span class="num">{String(i + 1).padStart(2, '0')} / {String(pairs.length).padStart(2, '0')}</span><span>{pr.cap}</span><span class="dip__place" lang="en">{pr.place}</span></figcaption>
+            </figure>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .gal { overflow: clip; }
+  .gal__list { display: grid; gap: clamp(3rem, 2rem + 5vw, 7rem); }
+  .dip figure { display: grid; gap: 0.9rem; }
+  .dip--port figure { inline-size: min(100%, 64rem); }
+  .dip--land figure { inline-size: min(100%, 84rem); }
+  .dip--r figure { margin-inline-start: auto; }
+  .dip__pair { display: grid; grid-template-columns: 1fr 1fr; column-gap: 4px; }
+  .dip__half { position: relative; overflow: hidden; background: var(--paper-2); will-change: transform; }
+  .dip--port .dip__half { aspect-ratio: 4 / 5; }
+  .dip--land .dip__half { aspect-ratio: 4 / 3; }
+  .dip__half :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .dip__cap { display: flex; gap: 1.2rem; align-items: baseline; justify-content: space-between; border-block-start: 1px solid var(--line-strong); padding-block-start: 0.7rem; font-size: var(--fs-sm); }
+  .dip__cap .num { font-family: var(--mono); font-size: var(--fs-xs); color: var(--red-ink); }
+  .dip__cap > span:nth-child(2) { margin-inline-end: auto; font-weight: 600; }
+  .dip__place { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.18em; color: var(--muted); }
+  @media (max-width: 760px) {
+    .dip__cap { flex-wrap: wrap; gap: 0.3rem 1rem; }
+    .dip__place { display: none; }
+  }
+</style>

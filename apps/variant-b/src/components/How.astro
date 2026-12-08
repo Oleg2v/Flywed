@@ -1,0 +1,83 @@
+---
+import { getHome } from '@flywed/core/content';
+import { B_HE } from '../content/b.he';
+const h = getHome('he');
+const T = B_HE.timeline;
+---
+<section class="how section" id={h.how.id} aria-labelledby="how-title">
+  <div class="wrap">
+    <header class="section-head how__head">
+      <p class="kicker">איך זה עובד</p>
+      <h2 id="how-title" data-split>{h.how.h2}</h2>
+      <p class="lead">{h.how.intro}</p>
+    </header>
+
+    <ol class="how__steps" role="list" data-how>
+      <li class="how__rail" aria-hidden="true"><span class="how__rail-fill airmail" data-how-fill></span></li>
+      {h.how.steps.map((s, i) => (
+        <li class="how__step" data-reveal style={`transition-delay:${i * 90}ms`}>
+          <span class="how__dot" aria-hidden="true"></span>
+          <span class="how__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="how__t">{s.title}</h3>
+          <p class="how__p">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="how__bottom">
+      <div class="how__plan">
+        <h3 class="how__plan-title"><span class="label">{T.kicker}</span>כמה זמן זה לוקח, באמת</h3>
+        <table class="how__table">
+          <caption class="sr-only">{T.kicker}</caption>
+          <tbody>
+            {T.days.map((d) => (
+              <tr><th scope="row">{d.when}</th><td>{d.what}</td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="how__honest">{T.honest}</p>
+      </div>
+      <aside class="how__after" aria-labelledby="how-after">
+        <p class="label how__after-k">TLV · ISRAEL</p>
+        <h3 id="how-after" class="how__after-t">{h.how.after.title}</h3>
+        <p>{h.how.after.text}</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<style>
+  .how { background: var(--paper-2); }
+  .how__steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.2rem, 2.4vw, 2.8rem); padding-block-start: 2.6rem; }
+  .how__rail { position: absolute; inset-inline: 0; inset-block-start: 0.55rem; block-size: 2px; background: var(--line-strong); }
+  .how__rail-fill { position: absolute; inset: -2px 0; transform-origin: right; transform: scaleX(var(--p, 1)); }
+  :global(.mo) .how__rail-fill { --p: 0; }
+  .how__step { position: relative; display: grid; gap: 0.6rem; align-content: start; }
+  .how__dot { position: absolute; inset-block-start: calc(-2.6rem + 0.1rem); inset-inline-start: 0; inline-size: 1rem; block-size: 1rem; border-radius: 50%; background: var(--paper-2); border: 2px solid var(--ink); }
+  .how__n { font-family: var(--mono); font-size: var(--fs-sm); color: var(--red-ink); }
+  .how__t { font-size: var(--fs-xl); font-stretch: 72%; }
+  .how__p { color: var(--ink-2); font-size: var(--fs-md); }
+
+  .how__bottom { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.5rem, 3vw, 3rem); margin-block-start: clamp(3rem, 2rem + 4vw, 6rem); }
+  .how__plan { background: var(--white); padding: clamp(1.4rem, 1rem + 2vw, 2.6rem); box-shadow: 0 0 0 1px var(--line); }
+  .how__plan-title { display: grid; gap: 0.6rem; font-size: var(--fs-xl); font-stretch: 72%; margin-block-end: 1.2rem; }
+  .how__plan-title .label { font-weight: 500; letter-spacing: 0.14em; color: var(--red-ink); }
+  .how__table { inline-size: 100%; border-collapse: collapse; }
+  .how__table th, .how__table td { text-align: start; padding: 0.8rem 0; border-block-start: 1px solid var(--line); vertical-align: baseline; }
+  .how__table th { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; color: var(--muted); inline-size: 34%; padding-inline-end: 1rem; text-transform: none; letter-spacing: 0.02em; }
+  .how__table td { font-weight: 600; }
+  .how__honest { margin-block-start: 1.1rem; padding: 0.9rem 1rem; background: var(--paper-2); font-size: var(--fs-sm); border-inline-start: 4px solid var(--red-ink); }
+  .how__after { background: var(--blue); color: var(--white); padding: clamp(1.4rem, 1rem + 2vw, 2.6rem); display: grid; gap: 0.9rem; align-content: start; position: relative; overflow: hidden; }
+  .how__after::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 10px; background: repeating-linear-gradient(-45deg, var(--red) 0 9px, var(--white) 9px 18px, var(--blue) 18px 27px, var(--white) 27px 36px); }
+  .how__after-k { color: rgb(255 255 255 / 0.75); letter-spacing: 0.2em; margin-block-start: 0.6rem; }
+  .how__after-t { font-size: var(--fs-2xl); font-stretch: 68%; }
+  .how__after p:last-child { font-size: var(--fs-md); line-height: 1.6; }
+
+  @media (max-width: 980px) {
+    .how__steps { grid-template-columns: 1fr; padding-block-start: 0; padding-inline-start: 2.2rem; gap: 2rem; }
+    .how__rail { inset-block: 0.5rem 0; inset-inline: 0.45rem auto; inline-size: 2px; block-size: auto; }
+    .how__rail-fill { inset: 0 -2px; transform-origin: top; transform: scaleY(var(--p, 1)); background-size: 36px 36px; }
+    .how__dot { inset-block-start: 0.25rem; inset-inline-start: -2.2rem; }
+    .how__bottom { grid-template-columns: 1fr; }
+  }
+</style>

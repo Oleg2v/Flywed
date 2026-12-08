@@ -1,0 +1,56 @@
+---
+import { getHome } from '@flywed/core/content';
+import { whatsappUrl, WHATSAPP_NUMBERS, INSTAGRAM, formatPhone } from '@flywed/core/contacts';
+import Logo from './Logo.astro';
+import KikkeyCredit from '@flywed/core/components/KikkeyCredit.astro';
+const h = getHome('he');
+const F = h.footer;
+---
+<footer class="ft on-night" data-dock-hide>
+  <div class="wrap">
+    <div class="ft__top">
+      <div class="ft__brand">
+        <a href="/" class="ft__logo" aria-label={h.a11y.home}><Logo /></a>
+        <p class="ft__tag">{F.tagline}</p>
+      </div>
+      <nav class="ft__col" aria-labelledby="ft-nav">
+        <h2 id="ft-nav" class="label">{F.navTitle}</h2>
+        <ul role="list">
+          {h.nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+          <li><a href="#documents">מסמכים לחתונה</a></li>
+        </ul>
+      </nav>
+      <div class="ft__col">
+        <h2 class="label">{F.contactTitle}</h2>
+        <ul role="list">
+          <li><a href={whatsappUrl('he')} target="_blank" rel="noopener">{F.whatsappHe} <span class="num">{formatPhone(WHATSAPP_NUMBERS.he)}</span><span class="sr-only">{h.a11y.newTab}</span></a></li>
+          <li><a href={whatsappUrl('ru')} target="_blank" rel="noopener">{F.whatsappRu} <span class="num">{formatPhone(WHATSAPP_NUMBERS.ru)}</span><span class="sr-only">{h.a11y.newTab}</span></a></li>
+          <li><a href={INSTAGRAM.url} target="_blank" rel="noopener">{F.instagram} <span lang="en" dir="ltr">@{INSTAGRAM.handle}</span><span class="sr-only">{h.a11y.newTab}</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="ft__disc">{F.disclaimer}</p>
+    <div class="ft__bottom">
+      <div class="ft__meta"><p>{F.copyright}</p><KikkeyCredit newTab={h.a11y.newTab} /></div>
+      <p class="ft__route label" aria-hidden="true">TLV — PFO — TLV</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ft { background: var(--night); color: var(--paper); padding-block: clamp(3rem, 2rem + 3vw, 5rem) calc(2rem + env(safe-area-inset-bottom)); border-block-start: 1px solid rgb(255 255 255 / 0.14); --mk-line: var(--paper); --mk-gap: var(--night); --mk-b: var(--paper); }
+  .ft__top { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: 2.5rem; }
+  .ft__logo { display: inline-flex; block-size: 46px; }
+  .ft__tag { margin-block-start: 1rem; color: var(--on-night-muted); max-inline-size: 26rem; }
+  .ft__col .label { color: var(--on-night-muted); margin-block-end: 0.9rem; font-weight: 500; }
+  .ft__col ul { display: grid; gap: 0.2rem; }
+  .ft__col a { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; align-items: baseline; padding-block: 0.4rem; text-decoration: none; }
+  .ft__col a:hover { text-decoration: underline; }
+  .ft__col .num { color: var(--on-night-muted); font-size: var(--fs-sm); }
+  .ft__disc { margin-block-start: 2.5rem; font-size: var(--fs-xs); color: var(--on-night-muted); max-inline-size: 60rem; }
+  .ft__bottom { display: flex; justify-content: space-between; gap: 1rem; margin-block-start: 1.5rem; padding-block-start: 1.2rem; border-block-start: 1px solid rgb(255 255 255 / 0.14); font-size: var(--fs-sm); color: var(--on-night-muted); }
+  .ft__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.4rem; }
+  .ft__bottom { align-items: center; flex-wrap: wrap; }
+  .ft__route { color: var(--on-night-muted); letter-spacing: 0.2em; }
+  @media (max-width: 860px) { .ft__top { grid-template-columns: 1fr; } }
+</style>

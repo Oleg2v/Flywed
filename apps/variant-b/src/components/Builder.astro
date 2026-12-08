@@ -1,0 +1,125 @@
+---
+import { getHome } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import Icon from './Icon.astro';
+import { B_HE } from '../content/b.he';
+const h = getHome('he');
+const D = B_HE.builder;
+const L = D.labels;
+const DEF = { c: 'il', s: 'single' } as const;
+const describe = (c: string, s: string) => `${L[c as keyof typeof L]}, ${L[s as keyof typeof L]}`;
+const defMsg = D.message(describe(DEF.c, DEF.s), describe(DEF.c, DEF.s));
+const match = (it: (typeof D.items)[number], c: string, s: string) => (it.c === 'any' || it.c === c) && (it.s === 'any' || it.s === s);
+const defCount = D.items.filter((it) => match(it, DEF.c, DEF.s)).length;
+---
+<section class="doc section" id={D.id} aria-labelledby="doc-title" data-builder data-labels={JSON.stringify(L)} data-tpl={D.message('{a}', '{b}')} data-names={JSON.stringify(D.passport)}>
+  <div class="wrap">
+    <header class="section-head doc__head">
+      <p class="kicker">{D.kicker}</p>
+      <h2 id="doc-title" data-split>{D.h2}</h2>
+      <p class="lead">{D.intro}</p>
+    </header>
+
+    <div class="doc__grid">
+      {D.passport.map((name, p) => (
+        <fieldset class:list={['doc__pp', p === 0 ? 'doc__pp--a' : 'doc__pp--b']} data-pp-form={p}>
+          <legend class="doc__legend"><span class="doc__code num">{`P<0${p + 1}`}</span><span>{name}</span></legend>
+          <div class="doc__qs">
+            <fieldset class="doc__q">
+              <legend class="label">{D.q.citizenship}</legend>
+              <div class="doc__chips">
+                {D.citizenship.map((o) => (
+                  <label class="chip"><input type="radio" name={`p${p}-c`} value={o.v} checked={o.v === DEF.c} data-q="c" /><span>{o.l}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <fieldset class="doc__q">
+              <legend class="label">{D.q.status}</legend>
+              <div class="doc__chips">
+                {D.status.map((o) => (
+                  <label class="chip"><input type="radio" name={`p${p}-s`} value={o.v} checked={o.v === DEF.s} data-q="s" /><span>{o.l}</span></label>
+                ))}
+              </div>
+            </fieldset>
+          </div>
+          <div class="doc__list">
+            <p class="doc__list-t"><span>{D.listTitle}</span><span class="doc__count"><span class="num" data-count>{String(defCount).padStart(2, '0')}</span> מסמכים</span></p>
+            <p class="doc__nojs">{D.noJs}</p>
+            <ul role="list">
+              {D.items.map((it) => {
+                const tags = [it.c !== 'any' ? L[it.c] : null, it.s !== 'any' ? L[it.s] : null].filter(Boolean);
+                return (
+                  <li class="doc__item" data-c={it.c} data-s={it.s}>
+                    <span class="doc__box" aria-hidden="true"><Icon name="check" size={16} /></span>
+                    <span class="doc__txt">{it.t}{tags.length > 0 && <span class="doc__tag">{tags.join(' · ')}</span>}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </fieldset>
+      ))}
+      <div class="doc__seam airmail" aria-hidden="true"></div>
+    </div>
+
+    <div class="doc__foot">
+      <div class="doc__notes">
+        <p class="doc__other" data-other hidden>{D.otherNote}</p>
+        <p class="doc__validity">{D.validity}</p>
+      </div>
+      <a class="btn" href={whatsappUrl('he', defMsg)} target="_blank" rel="noopener" data-builder-send data-magnetic data-cursor="WhatsApp">
+        <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>{D.send}</span><span class="sr-only">{h.a11y.newTab}</span>
+      </a>
+    </div>
+    <p class="sr-only" aria-live="polite" data-doc-live></p>
+  </div>
+</section>
+
+<style>
+  .doc__grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 5vw, 5rem); }
+  .doc__seam { position: absolute; inset-block: 0; inset-inline-start: calc(50% - 3px); inline-size: 6px; }
+  fieldset { border: 0; margin: 0; padding: 0; min-inline-size: 0; }
+  .doc__pp { display: grid; gap: 1.6rem; align-content: start; background: var(--white); box-shadow: 0 0 0 1px var(--line); padding: 0 clamp(1.1rem, 0.6rem + 2vw, 2.2rem) clamp(1.4rem, 1rem + 2vw, 2.4rem); }
+  .doc__legend {
+    float: inline-start; inline-size: calc(100% + 2 * clamp(1.1rem, 0.6rem + 2vw, 2.2rem)); margin-inline: calc(-1 * clamp(1.1rem, 0.6rem + 2vw, 2.2rem));
+    display: flex; align-items: baseline; gap: 0.9rem; padding: 1.1rem clamp(1.1rem, 0.6rem + 2vw, 2.2rem); color: var(--white);
+    font-weight: 800; font-stretch: 72%; font-size: var(--fs-xl); line-height: 1;
+  }
+  .doc__legend + * { clear: both; }
+  .doc__pp--a .doc__legend { background: var(--blue); }
+  .doc__pp--b .doc__legend { background: #7c1d1a; }
+  .doc__code { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.16em; opacity: 0.8; }
+  .doc__qs { display: grid; gap: 1.1rem; }
+  .doc__q legend { margin-block-end: 0.55rem; padding: 0; }
+  .doc__chips { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .chip { position: relative; display: inline-flex; }
+  .chip input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+  .chip span { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 1.05rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--line-strong); font-weight: 600; font-size: var(--fs-sm); transition: background-color 0.2s, color 0.2s, box-shadow 0.2s; }
+  .chip:hover span { box-shadow: inset 0 0 0 1.5px var(--ink); }
+  .chip input:checked + span { background: var(--ink); color: var(--paper); box-shadow: none; }
+  .chip input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 3px; }
+
+  .doc__list { border-block-start: 2px solid var(--ink); padding-block-start: 0.9rem; }
+  .doc__list-t { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-weight: 700; margin-block-end: 0.4rem; }
+  .doc__count { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; color: var(--muted); }
+  .doc__nojs { font-size: var(--fs-sm); color: var(--muted); }
+  :global(.js) .doc__nojs { display: none; }
+  .doc__item { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0.8rem; padding-block: 0.75rem; border-block-end: 1px solid var(--line); align-items: start; }
+  .doc__item[hidden] { display: none; }
+  :global(.js) .doc__item.is-new { animation: doc-in 0.55s var(--ease-out); }
+  @keyframes doc-in { from { opacity: 0; transform: translateY(-6px); background: var(--marker); } }
+  .doc__box { inline-size: 1.5rem; block-size: 1.5rem; border: 1.5px solid var(--ink); display: grid; place-items: center; margin-block-start: 0.12rem; }
+  .doc__txt { display: grid; gap: 0.2rem; line-height: 1.45; }
+  .doc__tag { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.04em; color: var(--red-ink); }
+
+  .doc__foot { display: flex; justify-content: space-between; align-items: end; gap: 1.5rem 3rem; flex-wrap: wrap; margin-block-start: clamp(1.8rem, 1rem + 2vw, 3rem); }
+  .doc__notes { display: grid; gap: 0.7rem; max-inline-size: 46rem; }
+  .doc__other { font-weight: 600; padding-inline-start: 0.9rem; border-inline-start: 4px solid var(--red-ink); }
+  .doc__validity { font-size: var(--fs-sm); color: var(--muted); }
+
+  @media (max-width: 860px) {
+    .doc__grid { grid-template-columns: 1fr; gap: 1.4rem; }
+    .doc__seam { display: none; }
+    .doc__foot .btn { inline-size: 100%; white-space: normal; }
+  }
+</style>

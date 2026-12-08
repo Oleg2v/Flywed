@@ -1,12 +1,35 @@
 ---
-import SeoHead from '@flywed/core/components/SeoHead.astro';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Facts from '../components/Facts.astro';
+import Why from '../components/Why.astro';
+import How from '../components/How.astro';
+import Builder from '../components/Builder.astro';
+import Packages from '../components/Packages.astro';
+import Gallery from '../components/Gallery.astro';
+import Reviews from '../components/Reviews.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Footer from '../components/Footer.astro';
+import Dock from '../components/Dock.astro';
 ---
-<!doctype html>
-<html lang="he" dir="rtl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <SeoHead locale="he" route="home" title="FlyWed" description="placeholder" themeColor="#000" ogImage={{ src: '/og.jpg', width: 1200, height: 630, alt: 'FlyWed' }} />
-  </head>
-  <body><h1>FlyWed</h1></body>
-</html>
+<Base ogImage={{ src: '/og.jpg', width: 1200, height: 630 }}>
+  <Header slot="header" />
+  <Hero />
+  <Facts />
+  <Why />
+  <How />
+  <Builder />
+  <Packages />
+  <Gallery />
+  <Reviews />
+  <Faq />
+  <FinalCta />
+  <Footer slot="footer" />
+  <Dock slot="footer" />
+</Base>
+
+<script>
+  import '../scripts/main.ts';
+</script>

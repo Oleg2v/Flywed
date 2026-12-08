@@ -1,0 +1,32 @@
+---
+import { getHome, PACKAGES, formatPrice } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import Icon from './Icon.astro';
+const h = getHome('he');
+const fromLabel = `מ-${formatPrice(PACKAGES[0].priceEur, 'he')} €`;
+---
+<div class="dock" data-dock>
+  <a class="dock__prices" href="#packages" data-dock-pk data-default-name={h.nav[2].label} data-default-price={fromLabel}>
+    <span data-dock-name>{h.nav[2].label}</span><span class="dock__from num" data-dock-price>{fromLabel}</span>
+  </a>
+  <a class="dock__wa" href={whatsappUrl('he', h.hero.whatsappMessage)} target="_blank" rel="noopener" data-dock-wa data-cursor="WhatsApp">
+    <span class="wa-dot"><Icon name="whatsapp" /></span><span>WhatsApp</span><span class="sr-only">{h.a11y.newTab}</span>
+  </a>
+</div>
+<style>
+  .dock {
+    position: fixed; z-index: 90; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; translate: -50% 0;
+    display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--ink); color: var(--paper);
+    box-shadow: 0 18px 40px -14px rgb(0 0 0 / 0.5), 0 0 0 1px rgb(255 255 255 / 0.08); transition: transform 0.5s var(--ease-out), opacity 0.4s;
+    max-inline-size: calc(100vw - 24px);
+  }
+  .dock:not(.is-on) { transform: translateY(140%); opacity: 0; pointer-events: none; }
+  .dock a { display: inline-flex; align-items: center; gap: 0.55rem; min-block-size: 48px; padding-inline: 1.1rem; border-radius: 999px; text-decoration: none; font-weight: 650; font-size: var(--fs-sm); white-space: nowrap; }
+  .dock__prices { min-inline-size: 0; }
+  .dock__prices > span:first-child { overflow: hidden; text-overflow: ellipsis; }
+  .dock__from { font-family: var(--mono); font-weight: 500; font-size: 0.8rem; color: var(--marker); }
+  .dock__wa { background: var(--paper); color: var(--ink); padding-inline: 0.5rem 1.1rem !important; }
+  .dock .wa-dot { inline-size: 32px; block-size: 32px; border-radius: 50%; background: var(--wa); color: var(--ink); display: grid; place-items: center; }
+  .dock .wa-dot :global(svg) { inline-size: 18px; block-size: 18px; }
+  html:not(.js) .dock { transform: none; opacity: 1; pointer-events: auto; }
+</style>

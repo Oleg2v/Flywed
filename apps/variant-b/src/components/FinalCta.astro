@@ -1,0 +1,52 @@
+---
+import { getHome } from '@flywed/core/content';
+import { whatsappUrl, INSTAGRAM } from '@flywed/core/contacts';
+import Icon from './Icon.astro';
+import { B_HE } from '../content/b.he';
+const h = getHome('he');
+---
+<section class="cta on-night" id={h.cta.id} aria-labelledby="cta-title" data-dock-hide>
+  <div class="cta__band airmail" aria-hidden="true"></div>
+  <div class="wrap cta__in">
+    <h2 id="cta-title" class="cta__h2">{h.cta.h2}</h2>
+    <p class="cta__display" aria-hidden="true">
+      {B_HE.cta.lines.map((l, i) => <span class:list={['cta__line', { 'is-last': i === B_HE.cta.lines.length - 1 }]} data-cta-line>{l}</span>)}
+    </p>
+    <div class="cta__row">
+      <p class="cta__text">{h.cta.text}</p>
+      <div class="cta__btns">
+        <a class="btn btn--paper" href={whatsappUrl('he', h.hero.whatsappMessage)} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
+          <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>{h.cta.button}</span><span class="sr-only">{h.a11y.newTab}</span>
+        </a>
+        <a class="btn cta__ru" href={whatsappUrl('ru', h.cta.russianMessage)} target="_blank" rel="noopener" lang="ru" data-magnetic>
+          <span data-magnetic-inner>{h.cta.russian}</span><span class="sr-only" lang="he">{h.a11y.newTab}</span>
+        </a>
+      </div>
+      <a class="cta__ig" href={INSTAGRAM.url} target="_blank" rel="noopener">
+        <Icon name="instagram" size={20} /><span>{h.cta.instagram}</span><span class="cta__handle" lang="en" dir="ltr">@{INSTAGRAM.handle}</span><span class="sr-only">{h.a11y.newTab}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta { position: relative; background: var(--night); color: var(--paper); padding-block: 0 clamp(4rem, 3rem + 5vw, 8rem); overflow: clip; }
+  .cta__band { block-size: 14px; }
+  .cta__in { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 3rem); padding-block-start: clamp(4rem, 3rem + 5vw, 8rem); }
+  .cta__h2 { font-size: var(--fs-xl); font-stretch: 80%; font-weight: 700; color: var(--on-night-muted); letter-spacing: 0; }
+  .cta__display { display: grid; font-weight: 850; font-stretch: 62%; font-size: var(--fs-display); line-height: 0.86; letter-spacing: -0.02em; }
+  .cta__line { display: block; }
+  .cta__line.is-last { color: var(--marker); }
+  .cta__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.2rem 3rem; align-items: center; border-block-start: 1px solid rgb(255 255 255 / 0.22); padding-block-start: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
+  .cta__text { font-size: var(--fs-lg); color: var(--on-night-muted); max-inline-size: 36rem; }
+  .cta__btns { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+  .cta__ru { --btn-bg: transparent; --btn-fg: var(--paper); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5); }
+  .cta__ru:hover { --btn-bg: var(--paper); --btn-fg: var(--ink); }
+  .cta__ig { grid-column: 1 / -1; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.7rem; justify-self: start; text-decoration: none; color: var(--paper); min-block-size: 44px; }
+  .cta__ig:hover span:first-of-type { text-decoration: underline; }
+  .cta__handle { font-family: var(--mono); font-size: var(--fs-sm); color: var(--on-night-muted); }
+  @media (max-width: 860px) {
+    .cta__row { grid-template-columns: 1fr; }
+    .cta__btns .btn { flex: 1 1 100%; }
+  }
+</style>

@@ -1,0 +1,176 @@
+---
+import { getHome, PACKAGES, COMPARE_ROWS, EXTRA_SERVICES, formatPrice, t } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import Icon from './Icon.astro';
+import { B_HE } from '../content/b.he';
+const h = getHome('he');
+const L = h.packages.labels;
+const P = B_HE.packages;
+const DEFAULT = PACKAGES.findIndex((p) => p.id === 'aphrodite-gardens');
+const ROWS = COMPARE_ROWS.length;
+---
+<section class="pk section" id={h.packages.id} aria-labelledby="pk-title">
+  <div class="wrap">
+    <header class="section-head pk__head">
+      <p class="kicker">{P.kicker}</p>
+      <h2 id="pk-title" data-split>{h.packages.h2}</h2>
+      <p class="lead">{h.packages.intro}</p>
+    </header>
+
+    <div class="pk__m" data-pk style={`--rows:${ROWS}`}>
+      <div class="pk__seg" role="radiogroup" aria-label={P.pick} data-pk-seg>
+        {PACKAGES.map((p, i) => (
+          <button type="button" role="radio" class="pk__seg-b" aria-checked={i === DEFAULT ? 'true' : 'false'} tabindex={i === DEFAULT ? 0 : -1} aria-controls={`pk-${p.id}`} data-pk-pick={i}>
+            <span class="num">{formatPrice(p.priceEur, 'he')}</span><span class="pk__seg-cur">€</span>
+            <span class="sr-only">{t(p.name, 'he')}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="pk__legend" aria-hidden="true">
+        <span class="pk__legend-head label">{L.compareCaption}</span>
+        {COMPARE_ROWS.map((r) => <span class:list={['pk__legend-row', { 'is-key': r.id === 'apostille' }]}>{r.label.he}</span>)}
+        <span class="pk__legend-foot"></span>
+      </div>
+
+      {PACKAGES.map((p, i) => (
+        <article class:list={['pk__col', { 'is-on': i === DEFAULT }]} id={`pk-${p.id}`} aria-labelledby={`pk-n-${p.id}`} data-pk-col={i}>
+          <header class="pk__ch">
+            <p class="pk__idx label"><span class="num">{String(i + 1).padStart(2, '0')}</span><span>{t(p.venue, 'he')}</span></p>
+            <h3 class="pk__name" id={`pk-n-${p.id}`}>{t(p.name, 'he')}</h3>
+            <p class="pk__price"><span class="num">{formatPrice(p.priceEur, 'he')}</span><span class="pk__cur">€</span></p>
+            <p class="pk__per">{L.perCouple}</p>
+            <p class="pk__tag">{t(p.tagline, 'he')}</p>
+          </header>
+          <dl class="pk__rows">
+            {COMPARE_ROWS.map((r) => {
+              const v = r.values[p.id];
+              return (
+                <div class:list={['pk__row', { 'is-key': r.id === 'apostille', 'is-no': v === false }]}>
+                  <dt>{r.label.he}</dt>
+                  <dd>
+                    {v === true && <><Icon name="check" size={20} class="pk__yes" /><span class="sr-only">{L.included}</span></>}
+                    {v === false && <><span class="pk__no" aria-hidden="true">—</span><span class="sr-only">{L.notIncluded}</span></>}
+                    {typeof v === 'object' && <span>{v.he}</span>}
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+          <div class="pk__cta">
+            <a class="btn btn--sm" href={whatsappUrl('he', t(p.whatsapp, 'he'))} target="_blank" rel="noopener" data-cursor="WhatsApp">
+              <span class="wa-dot"><Icon name="whatsapp" /></span>{L.ask}<span class="sr-only"> — {t(p.name, 'he')} {h.a11y.newTab}</span>
+            </a>
+          </div>
+        </article>
+      ))}
+      <span class="pk__frame airmail" aria-hidden="true"></span>
+    </div>
+
+    <div class="pk__after">
+      <div class="pk__not">
+        <h3 class="pk__after-t">{P.notIncluded.title}</h3>
+        <ul role="list">{P.notIncluded.items.map((x) => <li><span class="pk__x" aria-hidden="true"></span>{x}</li>)}</ul>
+      </div>
+      <div class="pk__extra">
+        <h3 class="pk__after-t">{EXTRA_SERVICES.title.he}</h3>
+        <ul role="list" class="pk__extra-l">{EXTRA_SERVICES.items.he.map((x) => <li>{x}</li>)}</ul>
+      </div>
+      <p class="pk__note"><span>{h.packages.note}</span> <span>{h.packages.updated}.</span></p>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Desktop: one comparison grid; each package is a column (subgrid rows line up across columns) */
+  .pk__m {
+    --label-w: minmax(9.5rem, 1.05fr);
+    position: relative; display: grid; grid-template-columns: var(--label-w) repeat(5, minmax(0, 1fr));
+    grid-template-rows: auto repeat(var(--rows), auto) auto; column-gap: 0; border-block-start: 2px solid var(--ink);
+  }
+  .pk__seg { display: none; }
+  .pk__legend, .pk__col { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
+  .pk__legend { grid-column: 1; }
+  .pk__legend > span { display: flex; align-items: center; padding: 0.85rem 0.9rem 0.85rem 0; border-block-end: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; }
+  .pk__legend-head { align-items: end !important; padding-block-end: 1.3rem !important; color: var(--muted); }
+  .pk__legend-foot { border-block-end: 0 !important; }
+  .pk__legend .is-key, .pk__row.is-key dd { background: linear-gradient(transparent 0 0); }
+  .pk__legend .is-key { color: var(--ink); }
+  .pk__legend .is-key::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; background: var(--red-ink); margin-inline-end: 0.5rem; border-radius: 50%; flex: none; }
+
+  .pk__col { position: relative; grid-row: 1 / -1; border-inline-start: 1px solid var(--line); cursor: default; transition: background-color 0.35s; }
+  .pk__col:hover { background: color-mix(in oklab, var(--paper-2) 70%, transparent); }
+  .pk__ch { display: grid; align-content: start; gap: 0.35rem; padding: 1.2rem 1rem 1.3rem; border-block-end: 1px solid var(--line); }
+  .pk__idx { display: flex; gap: 0.5rem; font-size: 0.68rem; letter-spacing: 0.04em; text-transform: none; }
+  .pk__idx .num { color: var(--red-ink); }
+  .pk__name { font-size: var(--fs-lg); font-stretch: 74%; font-weight: 800; line-height: 1.05; min-block-size: 2.1em; }
+  .pk__price { display: flex; align-items: baseline; gap: 0.15rem; margin-block-start: 0.4rem; font-weight: 850; font-stretch: 62%; line-height: 0.86; }
+  .pk__price .num { font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4.6rem); letter-spacing: -0.02em; }
+  .pk__cur { font-size: var(--fs-xl); }
+  .pk__per { font-family: var(--mono); font-size: 0.68rem; color: var(--muted); }
+  .pk__tag { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.45; margin-block-start: 0.4rem; }
+  .pk__rows { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; margin: 0; }
+  .pk__row { display: flex; align-items: center; padding: 0.85rem 1rem; border-block-end: 1px solid var(--line); font-size: var(--fs-sm); line-height: 1.3; }
+  .pk__row dt { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .pk__row dd { margin: 0; }
+  .pk__row.is-key { font-weight: 700; }
+  .pk__row :global(.pk__yes) { color: var(--ink); }
+  .pk__row.is-key :global(.pk__yes) { color: var(--red-ink); }
+  .pk__no { color: var(--line-strong); font-weight: 600; }
+  .pk__cta { padding: 1.1rem 1rem 0.4rem; }
+  .pk__cta .btn { inline-size: 100%; white-space: normal; text-align: center; padding-inline: 0.7rem; gap: 0.45rem; font-size: 0.86rem; }
+
+  /* Selected column: an air-mail frame that travels between columns */
+  .pk__frame {
+    --i: var(--sel, 2);
+    position: absolute; inset-block: -2px 0; pointer-events: none; z-index: 2;
+    inline-size: calc((100% - var(--lw, 0px)) / 5);
+    inset-inline-start: calc(var(--lw, 0px) + var(--i) * (100% - var(--lw, 0px)) / 5);
+    padding: 5px; background-size: 36px 36px;
+    -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    transition: inset-inline-start 0.6s var(--ease-out);
+  }
+  html:not(.js) .pk__frame { display: none; }
+  .pk__col.is-on .pk__name { color: var(--blue); }
+
+  .pk__after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 4vw, 4rem); margin-block-start: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+  .pk__after-t { font-size: var(--fs-lg); font-stretch: 76%; margin-block-end: 0.8rem; }
+  .pk__not ul { display: grid; gap: 0.45rem; }
+  .pk__not li { display: flex; gap: 0.7rem; align-items: baseline; }
+  .pk__x { inline-size: 0.8rem; block-size: 2px; background: var(--red-ink); flex: none; translate: 0 -0.3em; }
+  .pk__extra-l { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .pk__extra-l li { padding: 0.35rem 0.85rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); font-size: var(--fs-sm); }
+  .pk__note { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--muted); border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
+
+  /* Mobile: segmented price control + one package at a time */
+  @media (max-width: 980px) {
+    .pk__m { display: block; border-block-start: 0; }
+    .pk__legend, .pk__frame { display: none; }
+    .pk__seg {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; margin-block-end: 1.2rem;
+      position: sticky; inset-block-start: calc(var(--header-h) + 8px); z-index: 5; background: var(--paper); box-shadow: inset 0 0 0 1.5px var(--ink); border-radius: 999px; padding: 3px;
+    }
+    .pk__seg-b { display: inline-flex; justify-content: center; align-items: baseline; gap: 0.1rem; min-block-size: 44px; align-items: center; border: 0; background: transparent; border-radius: 999px; font-weight: 800; font-stretch: 70%; font-size: 1.05rem; transition: background-color 0.25s, color 0.25s; }
+    .pk__seg-b[aria-checked="true"] { background: var(--ink); color: var(--paper); }
+    .pk__seg-cur { font-size: 0.75em; }
+    .pk__col { display: block; border: 0; background: var(--white); box-shadow: 0 0 0 1px var(--line); }
+    .pk__col:hover { background: var(--white); }
+    :global(.js) .pk__col:not(.is-on) { display: none; }
+    html:not(.js) .pk__col + .pk__col { margin-block-start: 1rem; }
+    :global(.js) .pk__col.is-on { animation: pk-in 0.5s var(--ease-out); }
+    @keyframes pk-in { from { opacity: 0; transform: translateY(10px); } }
+    .pk__col::before { content: ""; display: block; block-size: 8px; background: var(--airmail); background-size: 36px 36px; }
+    .pk__ch { padding: 1.3rem 1.2rem; }
+    .pk__name { min-block-size: 0; font-size: var(--fs-xl); }
+    .pk__price .num { font-size: 4rem; }
+    .pk__tag { font-size: var(--fs-sm); }
+    .pk__rows { display: block; }
+    .pk__row { justify-content: space-between; gap: 1rem; padding-inline: 1.2rem; }
+    .pk__row dt { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; white-space: normal; color: var(--ink-2); font-weight: 500; }
+    .pk__row dd { text-align: end; font-weight: 600; }
+    .pk__cta { padding: 1.2rem; }
+    .pk__cta .btn { min-block-size: 54px; font-size: var(--fs-md); }
+    .pk__after { grid-template-columns: 1fr; }
+  }
+</style>

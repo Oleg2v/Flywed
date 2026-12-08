@@ -1,0 +1,72 @@
+---
+import { Picture } from 'astro:assets';
+import { getHome, PHOTOS } from '@flywed/core/content';
+const h = getHome('he');
+const keys = [
+  'walk-to-sea-hillside', 'municipality-plaza-walk', 'sea-foreheads-smile',
+  'rose-arch-certificate-kiss', 'peach-arch-sunglasses-joy', 'chalk-cliff-dip-kiss-panorama',
+] as const;
+const photos = keys.map((k) => PHOTOS[k]);
+---
+<section class="why section" id={h.why.id} aria-labelledby="why-title" data-why>
+  <div class="wrap">
+    <header class="section-head why__head">
+      <p class="kicker">למה קפריסין</p>
+      <h2 id="why-title" data-split>{h.why.h2}</h2>
+      <p class="lead">{h.why.intro}</p>
+    </header>
+    <div class="why__grid">
+      <ol class="why__list" role="list">
+        {h.why.points.map((p, i) => (
+          <li class:list={['why__item', { 'is-on': i === 0 }]} data-why-item={i}>
+            <span class="why__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3 class="why__t">{p.title}</h3>
+            <p class="why__p">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="why__media">
+        <div class="why__frame">
+          {photos.map((ph, i) => (
+            <Picture
+              src={ph.src} alt={ph.alt.he} formats={['avif', 'webp']} widths={[420, 640, 860]}
+              sizes="(max-width: 980px) 100vw, 34vw" loading="lazy" decoding="async"
+              class:list={['why__img', { 'is-on': i === 0 }]} data-why-img={i}
+            />
+          ))}
+          <span class="why__count label" aria-hidden="true"><span class="num" data-why-count>01</span> / <span class="num">06</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .why__grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: clamp(2rem, 5vw, 6rem); align-items: start; }
+  .why__list { counter-reset: why; border-block-start: 2px solid var(--ink); }
+  .why__item {
+    display: grid; grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: 1rem; row-gap: 0.5rem;
+    padding-block: clamp(1.4rem, 1rem + 1.4vw, 2.2rem); border-block-end: 1px solid var(--line); position: relative;
+  }
+  .why__n { grid-row: span 2; font-family: var(--mono); font-size: var(--fs-sm); color: var(--red-ink); padding-block-start: 0.5rem; }
+  .why__t { font-size: var(--fs-2xl); font-stretch: 68%; transition: color 0.4s; }
+  .why__p { color: var(--ink-2); max-inline-size: 36rem; }
+  .why__item::after { content: ""; position: absolute; inset-inline-start: 0; inset-block-end: -1px; block-size: 2px; inline-size: 100%; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform 0.7s var(--ease-out); }
+  :global(.js) .why__item.is-on::after { transform: scaleX(1); }
+  :global(.js) .why__item:not(.is-on) .why__t { color: color-mix(in oklab, var(--ink) 42%, var(--paper)); }
+
+  .why__media { position: sticky; inset-block-start: calc(var(--header-h) + 2rem); }
+  .why__frame { position: relative; aspect-ratio: 4 / 5; background: var(--paper-2); overflow: hidden; }
+  .why__frame :global(picture) { display: contents; }
+  .why__frame :global(.why__img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; scale: 1.06; transition: opacity 0.7s var(--ease-out), scale 1.2s var(--ease-out); }
+  .why__frame :global(.why__img.is-on) { opacity: 1; scale: 1; }
+  .why__count { position: absolute; inset-block-end: 0; inset-inline-start: 0; background: var(--paper); color: var(--ink); padding: 0.45rem 0.8rem; }
+  html:not(.js) .why__frame :global(picture:first-of-type .why__img) { opacity: 1; }
+
+  @media (max-width: 980px) {
+    .why__grid { grid-template-columns: 1fr; }
+    .why__media { display: none; }
+    .why__item { grid-template-columns: 2.6rem minmax(0, 1fr); }
+    :global(.js) .why__item:not(.is-on) .why__t { color: inherit; }
+  }
+</style>

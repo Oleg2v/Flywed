@@ -1,0 +1,20 @@
+---
+import raw from '../assets/logo-inline.svg?raw';
+/** Lockup. Colours via CSS custom properties: --mk-line, --mk-r, --mk-b, --mk-gap and `color` for the word. */
+interface Props { class?: string }
+const svg = raw
+  .replace(/ role="img"/, ' aria-hidden="true" focusable="false"')
+  .replace(/ aria-label="FlyWed"/, '')
+  .replace(/<title>FlyWed<\/title>/, '');
+---
+<span class:list={['logo', Astro.props.class]} set:html={svg} />
+<style>
+  .logo { display: inline-flex; color: currentColor; }
+  .logo :global(svg) { block-size: 100%; inline-size: auto; overflow: visible; }
+  .logo :global(.mk-r) { fill: var(--mk-r, var(--red)); }
+  .logo :global(.mk-b) { fill: var(--mk-b, var(--blue)); }
+  .logo :global(.mk-l) { stroke: var(--mk-line, currentColor); }
+  .logo :global(.mk-s) { fill: var(--mk-r, var(--red)); stroke: var(--mk-gap, var(--paper)); }
+  .logo :global(.mk-g) { stroke: var(--mk-gap, var(--paper)); }
+  .logo :global(.mk-w) { fill: currentColor; }
+</style>

@@ -15,6 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 from textpath import text_path  # noqa: E402
 import mark_a  # noqa: E402
+import mark_b  # noqa: E402
 
 
 def write(path, content):
@@ -97,6 +98,80 @@ def build_a():
     return {'lockup_ratio': (lock_w + 2) / (height + 2)}
 
 
+# ---------------------------------------------------------------- Variant B
+B = {
+    'ink': '#111114',
+    'paper': '#FAFAF7',
+    'red': '#D42A20',
+    'blue': '#1E3A8A',
+}
+# Mark geometry: ring centre (50, 62), outer radius 40, stone 19 tall.
+B_MARK = dict(cx=50, cy=62, r_out=40, r_in=25, n=18, gem=19, keyline=2.4)
+B_BOX = (8.2, 3.2, 83.6, 100.4)
+
+
+def build_b():
+    out = os.path.join(ROOT, 'apps/variant-b/public/brand')
+    bx, by, bw, bh = B_BOX
+
+    def mark_body(scheme, **over):
+        kw = dict(B_MARK, **over)
+        if scheme == 'dark':      # on light backgrounds
+            return ''.join(mark_b.ring_mark(B['red'], B['blue'], B['ink'], gap=B['paper'], **kw))
+        if scheme == 'light':     # on dark backgrounds
+            return ''.join(mark_b.ring_mark(B['red'], B['paper'], B['paper'], gap=B['ink'], **kw))
+        if scheme == 'mono-dark':
+            return ''.join(mark_b.ring_mark(B['ink'], B['ink'], B['ink'], gap=B['paper'], **kw))
+        if scheme == 'mono-light':
+            return ''.join(mark_b.ring_mark(B['paper'], B['paper'], B['paper'], gap=B['ink'], **kw))
+        if scheme == 'css':
+            return ''.join(mark_b.ring_mark(cls=True, **kw))
+
+    vb = f'{bx} {by} {bw} {bh}'
+    write(os.path.join(out, 'mark-dark.svg'), svg(vb, mark_body('dark'), 'FlyWed'))
+    write(os.path.join(out, 'mark-light.svg'), svg(vb, mark_body('light'), 'FlyWed'))
+    write(os.path.join(out, 'mark-mono-dark.svg'), svg(vb, mark_body('mono-dark'), 'FlyWed'))
+
+    font = os.path.join(HERE, 'fonts/noto-latin-c78-800.ttf')
+    size = 64
+    d, adv, met = text_path(font, 'FlyWed', size, x=0, y=0, tracking=-0.012)
+    cap = met['capHeight']
+    k = (cap * 1.85) / bh
+    gap = cap * 0.26
+    mark_w = bw * k
+    asc, desc = cap, -met['descender'] * 0.9
+    # optical centre: the ring (not the stone) aligns with the cap height
+    ring_c = (62 - by) * k
+    mark_y = -cap / 2 - ring_c + cap * 0.0
+    top = min(mark_y, -asc)
+    lock_w = mark_w + gap + adv
+    height = max(mark_y + bh * k, desc) - top
+
+    def lockup(scheme, word_color, name, word_cls=''):
+        body = (f'<g class="logo-mark" transform="translate(0 {mark_y:.2f}) scale({k:.4f}) translate({-bx} {-by})">'
+                f'{mark_body(scheme)}</g>'
+                f'<path {word_cls or f"fill=\"{word_color}\""} transform="translate({mark_w + gap:.2f} 0)" d="{d}"/>')
+        write(os.path.join(out, name), svg(f'-1 {top - 1:.2f} {lock_w + 2:.2f} {height + 2:.2f}', body, 'FlyWed'))
+
+    lockup('dark', B['ink'], 'logo-dark.svg')
+    lockup('light', B['paper'], 'logo-light.svg')
+    lockup('mono-dark', B['ink'], 'logo-mono-dark.svg')
+    lockup('mono-light', B['paper'], 'logo-mono-light.svg')
+    lockup('css', None, '../../src/assets/logo-inline.svg', word_cls='class="mk-w"')
+    write(os.path.join(out, 'wordmark-dark.svg'),
+          svg(f'-1 {-asc - 1:.2f} {adv + 2:.2f} {asc + desc + 2:.2f}', f'<path fill="{B["ink"]}" d="{d}"/>', 'FlyWed'))
+
+    # Favicon: paper tile, bolder ring with fewer, wider stripes for 16-32 px.
+    fav_mark = ''.join(mark_b.ring_mark(B['red'], B['blue'], B['ink'], gap=B['paper'], **dict(B_MARK, n=12, keyline=4.2, r_in=23, gem=22)))
+    fav = (f'<rect width="64" height="64" rx="15" fill="{B["paper"]}"/>'
+           f'<g transform="translate(32 35) scale(0.56) translate(-50 -58)">{fav_mark}</g>')
+    write(os.path.join(ROOT, 'apps/variant-b/public/favicon.svg'), svg('0 0 64 64', fav, 'FlyWed'))
+    app = (f'<rect width="64" height="64" fill="{B["paper"]}"/>'
+           f'<g transform="translate(32 34) scale(0.44) translate(-50 -58)">{fav_mark}</g>')
+    write(os.path.join(out, 'app-icon.svg'), svg('0 0 64 64', app, 'FlyWed'))
+    return {'lockup_ratio': (lock_w + 2) / (height + 2)}
+
+
 if __name__ == '__main__':
-    info = {'a': build_a()}
+    info = {'a': build_a(), 'b': build_b()}
     print(json.dumps(info))

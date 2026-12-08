@@ -2,6 +2,7 @@
 import { getHome } from '@flywed/core/content';
 import { whatsappUrl, WHATSAPP_NUMBERS, INSTAGRAM, formatPhone } from '@flywed/core/contacts';
 import Logo from './Logo.astro';
+import KikkeyCredit from '@flywed/core/components/KikkeyCredit.astro';
 const h = getHome('he');
 const F = h.footer;
 ---
@@ -26,7 +27,7 @@ const F = h.footer;
   </div>
   <div class="wrap ft__bottom">
     <p class="ft__disc">{F.disclaimer}</p>
-    <p>{F.copyright}</p>
+    <div class="ft__meta"><p>{F.copyright}</p><KikkeyCredit newTab={h.a11y.newTab} /></div>
   </div>
 </footer>
 <style>
@@ -40,5 +41,6 @@ const F = h.footer;
   .ft a:hover { color: var(--gold-light); text-decoration: underline; text-underline-offset: 4px; }
   .ft__bottom { margin-block-start: 3rem; padding-block-start: 1.6rem; border-block-start: 1px solid rgb(255 255 255 / 0.12); display: flex; justify-content: space-between; gap: 2rem; color: color-mix(in oklab, var(--paper) 62%, transparent); font-size: var(--fs-xs); }
   .ft__disc { max-inline-size: 52rem; }
+  .ft__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 1.4rem; flex: none; }
   @media (max-width: 820px) { .ft__grid { grid-template-columns: 1fr; } .ft__bottom { flex-direction: column; } }
 </style>

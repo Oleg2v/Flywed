@@ -1,0 +1,45 @@
+---
+import { Font } from 'astro:assets';
+import SeoHead from '@flywed/core/components/SeoHead.astro';
+import { getHome } from '@flywed/core/content';
+import { homeJsonLd } from '@flywed/core/seo';
+import { SITE_URL } from '@flywed/core/config';
+import '../styles/global.css';
+
+interface Props { ogImage: { src: string; width: number; height: number } }
+const { ogImage } = Astro.props;
+const h = getHome('he');
+const jsonLd = homeJsonLd('he', {
+  logoUrl: `${SITE_URL}/brand/icon-512.png`,
+  ogImage: { url: new URL(ogImage.src, SITE_URL).href, width: ogImage.width, height: ogImage.height },
+});
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <script is:inline>(function(d){d.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('mo');setTimeout(function(){if(!d.classList.contains('mo-live'))d.classList.remove('mo')},7000)})(document.documentElement)</script>
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-cyr" />
+    <Font cssVariable="--font-mono" />
+    <SeoHead
+      locale="he"
+      route="home"
+      title={h.meta.title}
+      description={h.meta.description}
+      themeColor="#fafaf7"
+      ogImage={{ src: ogImage.src, width: ogImage.width, height: ogImage.height, alt: h.meta.ogAlt, type: 'image/jpeg' }}
+      jsonLd={jsonLd}
+      icons={{ svg: '/favicon.svg', ico: '/favicon.ico', apple: '/apple-touch-icon.png', manifest: '/site.webmanifest' }}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{h.a11y.skip}</a>
+    <slot name="header" />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

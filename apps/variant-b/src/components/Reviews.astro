@@ -1,0 +1,89 @@
+---
+import { getHome, getReviews } from '@flywed/core/content';
+import Icon from './Icon.astro';
+import { B_HE } from '../content/b.he';
+const h = getHome('he');
+const R = B_HE.reviews;
+const reviews = getReviews('he');
+const n = reviews.length;
+const pad = (x: number) => String(x).padStart(2, '0');
+---
+<section class="rv section on-night" id={h.reviews.id} aria-labelledby="rv-title">
+  <div class="wrap">
+    <div class="rv__top">
+      <header class="section-head rv__head">
+        <p class="kicker">{R.kicker}</p>
+        <h2 id="rv-title" data-split>{h.reviews.h2}</h2>
+        <p class="lead">{h.reviews.intro}</p>
+      </header>
+      <dl class="rv__stats">
+        {h.stats.map((s) => <div><dt>{s.label}</dt><dd class="num">{s.value}</dd></div>)}
+      </dl>
+    </div>
+
+    <div class="rv__car" role="region" aria-roledescription="carousel" aria-label={h.reviews.h2} data-carousel>
+      <div class="rv__ctrl">
+        <p class="rv__pos label" aria-hidden="true"><span class="num" data-car-cur>01</span><span class="rv__of">/</span><span class="num">{pad(n)}</span></p>
+        <div class="rv__bar" aria-hidden="true"><span class="airmail" data-car-bar style={`--p:${1 / n}`}></span></div>
+        <div class="rv__btns">
+          <button type="button" class="rv__btn" data-car-prev aria-label={R.prev} hidden><Icon name="arrow" class="rv__ar rv__ar--prev" /></button>
+          <button type="button" class="rv__btn" data-car-next aria-label={R.next} hidden><Icon name="arrow" class="rv__ar" /></button>
+        </div>
+      </div>
+      <ul class="rv__list" role="list" data-car-list>
+        {reviews.map((r, i) => (
+          <li class="rv__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} ${R.of} ${n}`} data-car-slide={i}>
+            <figure>
+              <span class="rv__q" aria-hidden="true">״</span>
+              <blockquote class="rv__quote" lang="he">
+                {r.text.split('\n').map((line) => <p>{line}</p>)}
+              </blockquote>
+              <figcaption class="rv__cap"><span class="rv__dash" aria-hidden="true"></span>זוג שהתחתן איתנו בקפריסין</figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .rv { background: var(--night); color: var(--paper); }
+  .rv .lead { color: var(--on-night-muted); }
+  .rv .kicker { color: #ff8a80; }
+  .rv__top { display: flex; justify-content: space-between; align-items: end; gap: 2rem; flex-wrap: wrap; margin-block-end: clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+  .rv__top .section-head { margin-block-end: 0; max-inline-size: 52rem; }
+  .rv__stats { display: flex; gap: clamp(1.5rem, 1rem + 3vw, 4rem); margin: 0; }
+  .rv__stats div { display: flex; flex-direction: column-reverse; gap: 0.4rem; max-inline-size: 12rem; }
+  .rv__stats dt { font-size: var(--fs-sm); color: var(--on-night-muted); }
+  .rv__stats dd { margin: 0; font-weight: 850; font-stretch: 62%; font-size: var(--fs-3xl); line-height: 0.85; }
+
+  .rv__car { border-block-start: 1px solid rgb(255 255 255 / 0.22); padding-block-start: 1.4rem; }
+  .rv__ctrl { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1.5rem; margin-block-end: clamp(1.5rem, 1rem + 2vw, 3rem); }
+  .rv__pos { display: flex; gap: 0.5rem; align-items: baseline; color: var(--paper); font-size: var(--fs-sm); }
+  .rv__of { color: var(--on-night-muted); }
+  .rv__bar { block-size: 4px; background: rgb(255 255 255 / 0.15); position: relative; overflow: hidden; }
+  .rv__bar span { position: absolute; inset: 0; transform-origin: right; transform: scaleX(var(--p)); transition: transform 0.6s var(--ease-out); background-image: repeating-linear-gradient(-45deg, var(--red) 0 9px, var(--paper) 9px 18px, #6f8fe8 18px 27px, var(--paper) 27px 36px); }
+  .rv__btns { display: flex; gap: 0.5rem; }
+  .rv__btn { inline-size: 54px; block-size: 54px; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 0.4); background: transparent; color: var(--paper); display: grid; place-items: center; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
+  .rv__btn:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+  .rv__btn :global(.rv__ar--prev) { transform: scaleX(-1); }
+
+  .rv__list { display: grid; gap: 3rem; }
+  :global(.js) .rv__list { display: grid; grid-template-areas: "s"; gap: 0; }
+  :global(.js) .rv__slide { grid-area: s; }
+  :global(.js) .rv__slide[hidden] { display: block; visibility: hidden; opacity: 0; }
+  .rv__slide { transition: opacity 0.6s var(--ease-out), visibility 0.6s; }
+  .rv__slide figure { display: grid; grid-template-columns: clamp(3rem, 2rem + 5vw, 8rem) minmax(0, 1fr); gap: 0 clamp(1rem, 2vw, 2.5rem); }
+  .rv__q { font-weight: 900; font-stretch: 62%; font-size: clamp(6rem, 3rem + 10vw, 14rem); line-height: 0.7; color: var(--red); }
+  .rv__quote { display: grid; gap: 0.5em; font-size: clamp(1.35rem, 0.95rem + 1.6vw, 2.5rem); font-weight: 650; font-stretch: 82%; line-height: 1.22; letter-spacing: -0.005em; max-inline-size: 56rem; }
+  .rv__cap { grid-column: 2; display: flex; align-items: center; gap: 0.8rem; margin-block-start: 1.6rem; color: var(--on-night-muted); font-size: var(--fs-sm); }
+  .rv__dash { inline-size: 2rem; block-size: 2px; background: var(--on-night-muted); }
+  @media (max-width: 760px) {
+    .rv__slide figure { grid-template-columns: 1fr; }
+    .rv__q { font-size: 6rem; block-size: 3.6rem; }
+    .rv__cap { grid-column: 1; }
+    .rv__ctrl { grid-template-columns: auto minmax(0, 1fr); }
+    .rv__btns { grid-column: 1 / -1; justify-content: flex-end; }
+  }
+</style>

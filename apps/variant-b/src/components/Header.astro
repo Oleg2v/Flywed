@@ -1,0 +1,85 @@
+---
+import { getHome } from '@flywed/core/content';
+import { whatsappUrl, WHATSAPP_NUMBERS, formatPhone } from '@flywed/core/contacts';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+const h = getHome('he');
+const wa = whatsappUrl('he', h.hero.whatsappMessage);
+const waRu = whatsappUrl('ru', h.cta.russianMessage);
+---
+<header class="hd" data-header>
+  <div class="wrap hd__in">
+    <a class="hd__logo" href="/" aria-label={h.a11y.home}><Logo /></a>
+    <nav class="hd__nav" aria-label={h.a11y.navLabel}>
+      <ul role="list">
+        {h.nav.map((n, i) => <li><a href={n.href}><span class="hd__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{n.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="hd__act">
+      <a class="btn btn--sm hd__wa" href={wa} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
+        <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span><span class="hd__wa-l">WhatsApp</span></span>
+        <span class="sr-only">{h.a11y.whatsappLabel} {h.a11y.newTab}</span>
+      </a>
+      <button class="hd__menu" type="button" aria-expanded="false" aria-controls="mnav" data-menu-toggle>
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
+        <span class="sr-only" data-menu-label data-open={h.a11y.menuOpen} data-close={h.a11y.menuClose}>{h.a11y.menuOpen}</span>
+      </button>
+    </div>
+  </div>
+  <div class="hd__progress airmail" aria-hidden="true"></div>
+  <div class="mnav" id="mnav" data-mobile-nav hidden>
+    <div class="wrap">
+      <ul role="list" class="mnav__list">
+        {h.nav.map((n, i) => <li><a href={n.href} data-menu-link><span class="num">{String(i + 1).padStart(2, '0')}</span>{n.label}</a></li>)}
+      </ul>
+      <div class="mnav__c">
+        <a class="btn" href={wa} target="_blank" rel="noopener" data-wa><span class="wa-dot"><Icon name="whatsapp" /></span>{h.footer.whatsappHe}<span class="sr-only">{h.a11y.newTab}</span></a>
+        <a class="btn btn--line" href={waRu} target="_blank" rel="noopener" lang="ru">{h.cta.russian}<span class="sr-only" lang="he">{h.a11y.newTab}</span></a>
+        <p class="mnav__ph"><span class="num">{formatPhone(WHATSAPP_NUMBERS.he)}</span></p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hd {
+    position: fixed; inset-block-start: 0; inset-inline: 0; z-index: 100; color: var(--ink);
+    background: color-mix(in oklab, var(--paper) 90%, transparent);
+    backdrop-filter: blur(12px) saturate(1.2); -webkit-backdrop-filter: blur(12px) saturate(1.2);
+    border-block-end: 1px solid var(--line);
+  }
+  .hd__in { display: flex; align-items: center; gap: 1.5rem; block-size: var(--header-h); }
+  .hd__logo { display: inline-flex; block-size: 32px; flex: none; text-decoration: none; }
+  .hd__nav { margin-inline: auto; }
+  .hd__nav ul { display: flex; gap: clamp(0.9rem, 1.8vw, 2rem); }
+  .hd__nav a { display: inline-flex; align-items: baseline; gap: 0.35rem; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; padding-block: 0.5rem; }
+  .hd__n { font-family: var(--mono); font-size: 0.68rem; color: var(--red-ink); }
+  .hd__nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .hd__act { display: flex; align-items: center; gap: 0.5rem; }
+  .hd__menu {
+    display: none; inline-size: 44px; block-size: 44px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: transparent;
+    place-items: center; padding: 0;
+  }
+  .hd__menu :global(.i-close) { display: none; }
+  .hd__menu[aria-expanded="true"] :global(.i-close) { display: block; }
+  .hd__menu[aria-expanded="true"] :global(.i-open) { display: none; }
+  .hd__progress {
+    position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 3px; transform-origin: right; transform: scaleX(0);
+  }
+  @supports (animation-timeline: scroll()) {
+    .hd__progress { animation: prog linear both; animation-timeline: scroll(root); }
+    @keyframes prog { to { transform: scaleX(1); } }
+  }
+  .mnav { border-block-start: 1px solid var(--line); background: var(--paper); max-block-size: calc(100svh - var(--header-h)); overflow: auto; }
+  .mnav__list { padding-block: 1rem; }
+  .mnav__list a { display: flex; align-items: baseline; gap: 0.8rem; padding-block: 0.65rem; font-size: var(--fs-xl); font-weight: 800; font-stretch: 72%; text-decoration: none; border-block-end: 1px solid var(--line); }
+  .mnav__list .num { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; color: var(--red-ink); }
+  .mnav__c { display: grid; gap: 0.6rem; padding-block: 0.5rem 1.6rem; }
+  .mnav__ph { color: var(--muted); text-align: center; }
+  @media (max-width: 1080px) {
+    .hd__nav { display: none; }
+    .hd__menu { display: grid; }
+    .hd__act { margin-inline-start: auto; }
+  }
+  @media (max-width: 420px) { .hd__wa-l { display: none; } .hd__wa { padding-inline: 0.6rem; } }
+</style>

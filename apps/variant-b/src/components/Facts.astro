@@ -1,0 +1,41 @@
+---
+import { getHome } from '@flywed/core/content';
+const h = getHome('he');
+---
+<section class="facts" aria-labelledby="facts-title">
+  <div class="wrap">
+    <div class="facts__top">
+      <h2 id="facts-title" class="label">{h.facts.title}</h2>
+      <p class="facts__summary">{h.summary}</p>
+    </div>
+    <dl class="facts__list">
+      {h.facts.items.map((f, i) => (
+        <div class="facts__item" data-reveal style={`transition-delay:${i * 70}ms`}>
+          <dt class="facts__label"><span class="facts__k num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{f.label}</dt>
+          <dd class="facts__value">{f.value}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>
+
+<style>
+  .facts { padding-block: clamp(3rem, 2rem + 4vw, 6rem) clamp(2.5rem, 1.5rem + 3vw, 4.5rem); }
+  .facts__top { display: grid; grid-template-columns: minmax(8rem, 0.3fr) minmax(0, 1fr); gap: 1.5rem 3rem; align-items: baseline; margin-block-end: clamp(1.8rem, 1rem + 2vw, 3rem); }
+  .facts__top .label { font-weight: 500; letter-spacing: 0.2em; color: var(--red-ink); }
+  .facts__summary { font-size: var(--fs-lg); line-height: 1.5; max-inline-size: 58rem; }
+  .facts__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-block-start: 2px solid var(--ink); }
+  .facts__item { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 0.6rem; padding: 1.4rem 1.2rem 0.4rem; }
+  .facts__item + .facts__item { border-inline-start: 1px solid var(--line); }
+  .facts__value { margin: 0; font-weight: 850; font-stretch: 64%; font-size: clamp(2.2rem, 1.4rem + 2.6vw, 4.2rem); line-height: 0.92; letter-spacing: -0.01em; }
+  .facts__label { font-size: var(--fs-sm); color: var(--ink-2); display: flex; gap: 0.6rem; align-items: baseline; }
+  .facts__k { font-family: var(--mono); font-size: 0.7rem; color: var(--red-ink); }
+  @media (max-width: 860px) {
+    .facts__top { grid-template-columns: 1fr; }
+    .facts__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .facts__item:nth-child(3) { border-inline-start: 0; }
+    .facts__item:nth-child(n + 3) { border-block-start: 1px solid var(--line); }
+    .facts__item { padding-inline: 0.9rem; padding-block-end: 1.2rem; }
+    .facts__item:nth-child(odd) { padding-inline-start: 0; }
+  }
+</style>
