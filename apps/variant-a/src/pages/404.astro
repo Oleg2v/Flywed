@@ -1,0 +1,53 @@
+---
+/**
+ * Technical 404 (not a content page). Without it Cloudflare Pages answers every unknown
+ * URL with the homepage and status 200 (a "soft 404" that duplicates the homepage).
+ * noindex, not in the sitemap.
+ */
+import { Font } from 'astro:assets';
+import { getHome } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import Logo from '../components/Logo.astro';
+import '../styles/global.css';
+const h = getHome('he');
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>הדף לא נמצא — FlyWed</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1e1b2e" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <Font cssVariable="--font-display" preload={[{ subset: 'hebrew', weight: 700 }]} />
+    <Font cssVariable="--font-ui" preload={[{ subset: 'hebrew' }]} />
+  </head>
+  <body>
+    <main class="nf">
+      <div class="wrap nf__in">
+        <a class="nf__logo" href="/" aria-label={h.a11y.home}><Logo /></a>
+        <p class="eyebrow nf__eyebrow">404</p>
+        <h1 class="nf__title">הדף הזה לא נמצא</h1>
+        <p class="nf__text">ייתכן שהקישור השתנה. כל המידע על חתונה בקפריסין — חבילות, מסמכים ושאלות נפוצות — נמצא בדף הבית.</p>
+        <div class="nf__actions">
+          <a class="btn" href="/">לדף הבית</a>
+          <a class="btn btn--ghost" href={whatsappUrl('he')} target="_blank" rel="noopener">כתבו לנו ב-WhatsApp<span class="sr-only">{h.a11y.newTab}</span></a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
+<style>
+  .nf { min-block-size: 100svh; display: grid; align-items: center; background: linear-gradient(180deg, #15132a 0%, #241d45 60%, #3a2755 100%); color: var(--paper); }
+  .nf__in { display: grid; justify-items: start; gap: 1.4rem; padding-block: 4rem; }
+  .nf__logo { display: inline-flex; block-size: 40px; margin-block-end: 2rem; color: var(--paper); --logo-mark: var(--gold-light); }
+  .nf__logo :global(svg) { block-size: 100%; inline-size: auto; }
+  .nf__eyebrow { color: var(--gold-light); }
+  .nf__title { font-size: var(--fs-3xl); }
+  .nf__text { color: color-mix(in oklab, var(--paper) 92%, transparent); max-inline-size: 36rem; font-size: var(--fs-lg); }
+  .nf__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-block-start: 0.6rem; }
+  .nf .btn--ghost { --btn-fg: var(--paper); }
+  .nf .btn--ghost:hover { --btn-bg: var(--paper); --btn-fg: var(--ink); }
+</style>

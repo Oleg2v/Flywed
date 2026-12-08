@@ -30,9 +30,9 @@ const pad = (x: number) => String(x).padStart(2, '0');
           <button type="button" class="rv__btn" data-car-next aria-label={R.next} hidden><Icon name="arrow" class="rv__ar" /></button>
         </div>
       </div>
-      <ul class="rv__list" role="list" data-car-list>
+      <div class="rv__list" data-car-list>
         {reviews.map((r, i) => (
-          <li class="rv__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} ${R.of} ${n}`} data-car-slide={i}>
+          <div class="rv__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} ${R.of} ${n}`} data-car-slide={i}>
             <figure>
               <span class="rv__q" aria-hidden="true">״</span>
               <blockquote class="rv__quote" lang="he">
@@ -40,9 +40,9 @@ const pad = (x: number) => String(x).padStart(2, '0');
               </blockquote>
               <figcaption class="rv__cap"><span class="rv__dash" aria-hidden="true"></span>זוג שהתחתן איתנו בקפריסין</figcaption>
             </figure>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   </div>
 </section>

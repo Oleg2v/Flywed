@@ -1,0 +1,49 @@
+---
+/**
+ * Technical 404 (not a content page). Without it Cloudflare Pages answers every unknown
+ * URL with the homepage and status 200 (a "soft 404" that duplicates the homepage).
+ * noindex, not in the sitemap.
+ */
+import { Font } from 'astro:assets';
+import { getHome } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import Logo from '../components/Logo.astro';
+import '../styles/global.css';
+const h = getHome('he');
+---
+<!doctype html>
+<html lang="he" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>הדף לא נמצא — FlyWed</title>
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#fafaf7" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <Font cssVariable="--font-sans" preload />
+    <Font cssVariable="--font-cyr" />
+    <Font cssVariable="--font-mono" />
+  </head>
+  <body>
+    <main class="nf wrap">
+      <a class="nf__logo" href="/" aria-label={h.a11y.home}><Logo /></a>
+      <p class="nf__code label" aria-hidden="true">404 · TLV — ? — PFO</p>
+      <h1 class="nf__title">הדף הזה לא נמצא</h1>
+      <p class="nf__text">ייתכן שהקישור השתנה. כל המידע על חתונה בקפריסין — חבילות, מסמכים ושאלות נפוצות — נמצא בדף הבית.</p>
+      <div class="nf__actions">
+        <a class="btn" href="/"><span>לדף הבית</span></a>
+        <a class="btn btn--line" href={whatsappUrl('he')} target="_blank" rel="noopener"><span>כתבו לנו ב-WhatsApp</span><span class="sr-only">{h.a11y.newTab}</span></a>
+      </div>
+    </main>
+  </body>
+</html>
+<style>
+  .nf { min-block-size: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.4rem; padding-block: 4rem; }
+  .nf__logo { display: inline-flex; block-size: 40px; margin-block-end: 2rem; }
+  .nf__logo :global(svg) { block-size: 100%; inline-size: auto; }
+  .nf__code { color: var(--red-ink); }
+  .nf__title { font-size: var(--fs-xl); max-inline-size: 18ch; }
+  .nf__text { color: var(--muted); max-inline-size: 36rem; font-size: var(--fs-md); }
+  .nf__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-block-start: 0.6rem; }
+</style>

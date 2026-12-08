@@ -138,8 +138,10 @@ const h1b = h.hero.h1.slice(cut + 1);
   .steps__k { font-family: var(--mono); font-size: var(--fs-xs); color: var(--red-ink); }
   .steps__t { font-weight: 750; font-stretch: 80%; font-size: var(--fs-md); line-height: 1.15; }
   .steps__s { font-size: var(--fs-xs); color: var(--muted); line-height: 1.4; }
-  :global(.mo) .steps__i { opacity: 0.38; transition: opacity 0.5s; }
-  :global(.mo) .steps__i.is-on { opacity: 1; }
+  /* Inactive steps dim by colour, not opacity, so every state keeps AA contrast (muted on paper is 6:1) */
+  :global(.mo) .steps__k, :global(.mo) .steps__t { color: var(--muted); transition: color 0.5s; }
+  :global(.mo) .steps__i.is-on .steps__k { color: var(--red-ink); }
+  :global(.mo) .steps__i.is-on .steps__t { color: var(--ink); }
   :global(.mo) .steps__i::before { content: ""; position: absolute; inset-block-start: calc(-1rem - 1px); inset-inline: 0; block-size: 3px; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease-out); }
   :global(.mo) .steps__i.is-on::before { transform: scaleX(1); }
 

@@ -22,17 +22,30 @@ export function bootLite() {
   common();
 }
 
-export function boot() {
+/** Hand the main thread back between setup steps so no single task blocks input for long. */
+const yieldToMain = () =>
+  new Promise<void>((resolve) => {
+    const sch = (window as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+    if (sch && sch.yield) sch.yield().then(resolve);
+    else setTimeout(resolve, 0);
+  });
+
+export async function boot() {
   common();
   document.documentElement.classList.add('mo-live');
   if (env.reducedMotion()) return;
   gsap.registerPlugin(ScrollTrigger, SplitText);
 
+  // hero first: it is on screen; the rest is below the fold
   hero();
-  headings();
-  rail();
-  diptychs();
-  ctaLines();
+  for (const step of [rail, diptychs, ctaLines]) {
+    await yieldToMain();
+    step();
+  }
+  for (const el of $$('[data-split]')) {
+    await yieldToMain();
+    heading(el);
+  }
 
   // fonts can change line breaks; recalc once they are ready
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
@@ -91,19 +104,17 @@ function hero() {
 }
 
 /* ---------- Headings: line reveal ---------- */
-function headings() {
-  $$('[data-split]').forEach((el) => {
-    SplitText.create(el, {
-      type: 'lines',
-      mask: 'lines',
-      autoSplit: true,
-      onSplit(self) {
-        return gsap.from(self.lines, {
-          yPercent: 105, duration: 1.05, ease: 'expo.out', stagger: 0.09,
-          scrollTrigger: { trigger: el, start: 'top 86%', once: true },
-        });
-      },
-    });
+function heading(el: HTMLElement) {
+  SplitText.create(el, {
+    type: 'lines',
+    mask: 'lines',
+    autoSplit: true,
+    onSplit(self) {
+      return gsap.from(self.lines, {
+        yPercent: 105, duration: 1.05, ease: 'expo.out', stagger: 0.09,
+        scrollTrigger: { trigger: el, start: 'top 86%', once: true },
+      });
+    },
   });
 }
 

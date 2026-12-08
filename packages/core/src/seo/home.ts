@@ -64,12 +64,21 @@ export function homeLlmsTxt(locale: Locale, variantLabel: string): string {
       { title: 'חבילות ומחירים (Packages and prices)', body: `${h.packages.intro}\n\n${pk}\n\n${h.packages.note}` },
       { title: 'שאלות נפוצות (FAQ)', body: faq },
       {
+        title: 'עמודים (Pages)',
+        body: [
+          `- [${h.hero.h1}](${url}): ${h.meta.description}`,
+          `- [${h.packages.h2}](${url}#packages): 500–2,000 € per couple, municipality fees and apostilled certificate included`,
+          `- [${h.how.h2}](${url}#how): from the first WhatsApp message to registration at the Population Authority`,
+          `- [${h.faq.h2}](${url}#faq): recognition in Israel, documents, apostille, costs`,
+        ].join('\n'),
+      },
+      {
         title: 'יצירת קשר (Contact)',
         body: [
-          `- WhatsApp (עברית): ${formatPhone(WHATSAPP_NUMBERS.he)} — ${whatsappUrl('he')}`,
-          `- WhatsApp (Русский): ${formatPhone(WHATSAPP_NUMBERS.ru)} — ${whatsappUrl('ru')}`,
-          `- Instagram: ${INSTAGRAM.url}`,
-          `- Sitemap: ${SITE_URL}/sitemap.xml`,
+          `- [WhatsApp (עברית) ${formatPhone(WHATSAPP_NUMBERS.he)}](${whatsappUrl('he')}): Hebrew`,
+          `- [WhatsApp (Русский) ${formatPhone(WHATSAPP_NUMBERS.ru)}](${whatsappUrl('ru')}): Russian`,
+          `- [Instagram @${INSTAGRAM.handle}](${INSTAGRAM.url})`,
+          `- [Sitemap](${SITE_URL}/sitemap.xml)`,
         ].join('\n'),
       },
     ],

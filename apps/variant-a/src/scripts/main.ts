@@ -15,6 +15,11 @@ const dock = $('[data-dock]');
 let pastHero = false;
 let atEnd = false;
 const syncDock = () => dock?.classList.toggle('is-on', pastHero && !atEnd && !menuOpen);
+if (header) {
+  const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
 if (header && hero && 'IntersectionObserver' in window) {
   new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; header.classList.toggle('is-solid', pastHero || menuOpen); syncDock(); }, {
     rootMargin: `-${header.offsetHeight}px 0px 0px 0px`,

@@ -23,19 +23,33 @@ const h = getHome('he');
   </div>
 </section>
 <style>
+  /*
+   * Dusk above, sunset below — split at the buttons, not at a % of the section:
+   * light text (title, lead) always sits on the dark sky (7:1 and up), the dark Instagram
+   * link always on the warm horizon (5.5:1 and up), whatever the screen height.
+   */
   .cta {
     position: relative; isolation: isolate; overflow: clip; color: var(--paper); text-align: center;
     padding-block: clamp(6rem, 4rem + 8vw, 12rem);
-    background: linear-gradient(180deg, #3b2a5a 0%, #9b4f73 48%, #ec8f63 80%, #ffc98a 100%);
+    background: linear-gradient(180deg, #2f2350 0%, #4b3062 50%, #74436f 100%);
   }
   .cta__sky { position: absolute; inset: 0; z-index: -1; }
-  .cta__sun { position: absolute; left: 50%; bottom: -22vw; translate: -50% 0; inline-size: 56vw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff3d6 0%, #ffd59a 40%, rgb(255 176 112 / 0) 70%); }
+  .cta__sun {
+    --s: clamp(220px, 30vw, 460px);
+    position: absolute; left: 50%; bottom: calc(var(--s) * -0.5); translate: -50% 0; inline-size: var(--s); aspect-ratio: 1; border-radius: 50%;
+    background: radial-gradient(circle, #fff3d6 0%, #ffd59a 40%, rgb(255 176 112 / 0) 70%);
+  }
   .cta__handle { white-space: nowrap; }
   .cta__inner { display: grid; justify-items: center; gap: 1.4rem; }
   .cta :global(.cta__mark) { inline-size: 84px; block-size: auto; color: var(--gold-light); }
   .cta__title { font-size: var(--fs-3xl); max-inline-size: 16ch; }
   .cta__text { font-size: var(--fs-lg); max-inline-size: 38rem; color: color-mix(in oklab, var(--paper) 92%, transparent); }
-  .cta__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-block-start: 0.6rem; }
+  .cta__actions { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-block-start: 0.6rem; }
+  /* the horizon: starts under the last button and runs to the bottom of the section */
+  .cta__actions::before {
+    content: ""; position: absolute; z-index: -2; inset-inline: -100vw; inset-block-start: calc(100% - 2.6rem); block-size: 200vh; pointer-events: none;
+    background: linear-gradient(180deg, rgb(116 67 111 / 0) 0, #c4686a 2.6rem, #e0845f 4.4rem, #ec8f63 6.6rem, #ffc98a 15.6rem);
+  }
   .cta .btn--ghost { --btn-bg: rgb(30 27 46 / 0.78); --btn-fg: var(--paper); box-shadow: none; backdrop-filter: blur(6px); }
   .cta .btn--ghost:hover { --btn-bg: var(--ink); }
   .cta__ig { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; font-weight: 500; text-underline-offset: 4px; color: var(--ink); margin-block-start: 0.6rem; }

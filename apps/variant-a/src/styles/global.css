@@ -8,8 +8,9 @@
   --sand: #ead9bf;
   --gold: #d9a45b;
   --gold-light: #f2c47e;
+  --gold-deep: #a8742c; /* gold for text on paper: 3.4:1, large text only */
   --apricot: #f2b66d;
-  --terra: #b0441f;
+  --terra: #a9411d; /* text-safe: 4.8:1 on paper-2 */
   --terra-dark: #8f3516;
   --sea-deep: #17505c;
   --sea: #2f7f86;
