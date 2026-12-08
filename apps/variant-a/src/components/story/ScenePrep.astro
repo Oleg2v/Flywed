@@ -25,8 +25,8 @@
     <rect x="22" y="146" width="140" height="10" rx="5" fill="#fff" opacity="0.5"/>
   </g></g>
 
-  <!-- passport -->
-  <g class="pr-passport"><g filter="url(#pr-sh)" transform="translate(118 384) rotate(10)">
+  <!-- passport: raised so its lower corner stays clear of the stage's progress capsule (bottom-left on desktop) -->
+  <g class="pr-passport"><g filter="url(#pr-sh)" transform="translate(118 334) rotate(10)">
     <rect width="150" height="200" rx="12" fill="#22305a"/>
     <circle cx="75" cy="84" r="26" fill="none" stroke="#d9a45b" stroke-width="2.5"/>
     <circle cx="75" cy="84" r="14" fill="none" stroke="#d9a45b" stroke-width="1.5"/>
@@ -59,20 +59,21 @@
     </g>
   </g></g>
 
-  <!-- checklist: sits above the bottom-right corner where the stage's clock pill lives (all viewports) -->
-  <g class="pr-check"><g filter="url(#pr-sh)" transform="translate(290 402) rotate(2)">
-    <rect width="300" height="148" rx="16" fill="#fffaf2"/>
-    <!-- RTL rows: checkbox on the right (x 260..284), label anchored at its right end (start) and growing leftward -->
+  <!-- checklist: a 262-wide card kept clear of the passport on its left and of the stage's clock pill
+       (bottom-right corner) at every viewport crop -->
+  <g class="pr-check"><g filter="url(#pr-sh)" transform="translate(300 376) rotate(2)">
+    <rect width="262" height="148" rx="16" fill="#fffaf2"/>
+    <!-- RTL rows: checkbox on the right (x 222..246), label anchored at its right end (start) and growing leftward -->
     <g class="svg-ui" font-size="17" fill="#1e1b2e" text-anchor="start" direction="rtl">
-      <text x="246" y="42">כותבים לנו</text>
-      <text x="246" y="80">מסמכים ואפוסטיל</text>
-      <text x="246" y="118">תאריך בעירייה</text>
+      <text x="208" y="42">כותבים לנו</text>
+      <text x="208" y="80">מסמכים ואפוסטיל</text>
+      <text x="208" y="118">תאריך בעירייה</text>
     </g>
-    <g fill="none" stroke="#1e1b2e" stroke-width="2" opacity="0.35"><rect x="260" y="24" width="24" height="24" rx="6"/><rect x="260" y="62" width="24" height="24" rx="6"/><rect x="260" y="100" width="24" height="24" rx="6"/></g>
+    <g fill="none" stroke="#1e1b2e" stroke-width="2" opacity="0.35"><rect x="222" y="24" width="24" height="24" rx="6"/><rect x="222" y="62" width="24" height="24" rx="6"/><rect x="222" y="100" width="24" height="24" rx="6"/></g>
     <g fill="none" stroke="#b0441f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-      <path class="pr-tick" d="M265.5 36.5l4.5 4.5 8.5-10"/>
-      <path class="pr-tick" d="M265.5 74.5l4.5 4.5 8.5-10"/>
-      <path class="pr-tick" d="M265.5 112.5l4.5 4.5 8.5-10"/>
+      <path class="pr-tick" d="M227.5 36.5l4.5 4.5 8.5-10"/>
+      <path class="pr-tick" d="M227.5 74.5l4.5 4.5 8.5-10"/>
+      <path class="pr-tick" d="M227.5 112.5l4.5 4.5 8.5-10"/>
     </g>
   </g></g>
 </svg>

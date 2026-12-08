@@ -147,19 +147,36 @@ export function initStory(root: HTMLElement) {
   if (reduced) { built.get('prep')!.enter.progress(1); built.get('prep')!.scrub.progress(1); }
   else built.get('prep')!.enter.play(0);
 
+  // The current chapter is the last one whose start line has been crossed, read from the
+  // scroll position rather than from enter/leave toggles: a jump that skips a whole chapter
+  // (anchor link, scroll restoration, a big flick over a short final chapter) fires no
+  // onToggle for it, which used to leave the previous scene on stage.
+  let shown = 0;
+  let ready = false;
+  const triggers: ScrollTrigger[] = [];
+  const sync = () => {
+    if (!ready) return;
+    let idx = 0;
+    triggers.forEach((t, i) => { if (t.scroll() >= t.start) idx = i; });
+    if (idx !== shown) { shown = idx; activate(idx); }
+  };
+
   chapters.forEach((ch, i) => {
     const b = built.get(ch.dataset.scene!)!;
-    ScrollTrigger.create({
+    triggers.push(ScrollTrigger.create({
       trigger: ch,
       start: 'top 62%',
       end: 'bottom 62%',
-      onToggle: (self) => { if (self.isActive) activate(i); },
       onUpdate: (self) => {
+        sync();
         if (reduced) return;
         gsap.to(b.scrub, { progress: self.progress, duration: 0.5, ease: 'power2.out', overwrite: true });
       },
-    });
+    }));
   });
 
+  ready = true;
+  ScrollTrigger.addEventListener('refresh', sync);
   ScrollTrigger.refresh();
+  sync();
 }
