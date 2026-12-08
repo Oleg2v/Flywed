@@ -87,8 +87,9 @@ function build(name: Scene, svg: SVGSVGElement, timerEl: HTMLElement | null): Bu
     }
     case 'married':
       enter.from(q('.ma-cert'), { scale: 0.88, y: 30, autoAlpha: 0, transformOrigin: '50% 50%', duration: 1.1 })
-        .from(q('.ma-confetti rect'), { y: -320, autoAlpha: 0, stagger: { each: 0.012, from: 'random' }, duration: 1.4, ease: 'power2.out' }, 0.1);
-      scrub.to(q('.ma-confetti'), { y: 60 }).to(q('.ma-mark'), { rotate: 8, transformOrigin: '50% 50%' }, 0);
+        .from(q('.ma-confetti rect'), { y: -320, autoAlpha: 0, stagger: { each: 0.012, from: 'random' }, duration: 1.4, ease: 'power2.out' }, 0.1)
+        .from(q('.ma-confetti-side rect'), { y: -320, autoAlpha: 0, stagger: { each: 0.012, from: 'random' }, duration: 1.4, ease: 'power2.out' }, 0.1);
+      scrub.to(q('.ma-confetti, .ma-confetti-side'), { y: 60 }).to(q('.ma-mark'), { rotate: 8, transformOrigin: '50% 50%' }, 0);
       break;
   }
   return { enter, scrub };
@@ -107,6 +108,12 @@ export function initStory(root: HTMLElement) {
   const chapters = [...root.querySelectorAll<HTMLElement>('[data-chapter]')];
   const built = new Map<string, Built>();
   scenes.forEach((svg, name) => built.set(name, build(name as Scene, svg, timerValue)));
+  // Reduced motion has no entrances: revert them at once, so every element keeps its
+  // natural (final) state with no inline styles left. Jumping them to the end instead
+  // (progress(1)) is not safe: Safari can report a stale computed opacity of 0 for
+  // elements of a scene that was hidden a moment ago, and a from() tween then "ends"
+  // at that 0, leaving the scene's main subject invisible.
+  if (reduced) built.forEach((b) => b.enter.revert());
 
   let current = '';
   const activate = (i: number) => {
@@ -128,7 +135,6 @@ export function initStory(root: HTMLElement) {
       gsap.set(next, { autoAlpha: 1 });
       if (prev) gsap.set(prev, { autoAlpha: 0 });
       prev?.classList.remove('is-active');
-      b.enter.progress(1);
       b.scrub.progress(1);
       return;
     }
@@ -144,7 +150,7 @@ export function initStory(root: HTMLElement) {
   scenes.forEach((s, name) => { if (name !== 'prep') gsap.set(s, { autoAlpha: 0 }); });
   current = 'prep';
   dots[0]?.classList.add('is-active');
-  if (reduced) { built.get('prep')!.enter.progress(1); built.get('prep')!.scrub.progress(1); }
+  if (reduced) built.get('prep')!.scrub.progress(1);
   else built.get('prep')!.enter.play(0);
 
   // The current chapter is the last one whose start line has been crossed, read from the

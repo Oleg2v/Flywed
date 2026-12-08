@@ -72,8 +72,8 @@
 - `core/config/contacts.ts`: `WHATSAPP_NUMBERS`, `INSTAGRAM`, `whatsappUrl()`;
 - `core/seo/schema.ts`: `organizationNode` — `contactPoint`, `sameAs`;
 - `core/seo/home.ts`: `homeLlmsTxt` — раздел Contact;
-- вариант A, `apps/variant-a/src/components/`: Hero, Header, Dock, Packages, FinalCta, Footer, `story/Story.astro`;
-- вариант B, `apps/variant-b/src/components/`: Hero, Header, Dock, Packages, Builder, Faq, FinalCta, Footer;
+- вариант A, `apps/variant-a/src/components/`: Hero, Header, Packages, FinalCta, Footer, `story/Story.astro`;
+- вариант B, `apps/variant-b/src/components/`: Hero, Header, Packages, Builder, Faq, FinalCta, Footer;
 - `404.astro` в обоих вариантах.
 
 **Ресёрч**

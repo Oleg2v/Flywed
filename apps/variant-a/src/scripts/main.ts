@@ -11,27 +11,17 @@ const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document
 /* Header: solid after the hero */
 const header = $('[data-header]');
 const hero = $('[data-hero]');
-const dock = $('[data-dock]');
 let pastHero = false;
-let atEnd = false;
-const syncDock = () => dock?.classList.toggle('is-on', pastHero && !atEnd && !menuOpen);
 if (header) {
   const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
   window.addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 }
 if (header && hero && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; header.classList.toggle('is-solid', pastHero || menuOpen); syncDock(); }, {
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; header.classList.toggle('is-solid', pastHero || menuOpen); }, {
     rootMargin: `-${header.offsetHeight}px 0px 0px 0px`,
   }).observe(hero);
-  /* The dock steps aside where the final CTA already offers the same buttons */
-  const seen = new Set<Element>();
-  const endIO = new IntersectionObserver((es) => {
-    es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
-    atEnd = seen.size > 0; syncDock();
-  });
-  $$('[data-dock-hide]').forEach((el) => endIO.observe(el));
-} else dock?.classList.add('is-on');
+}
 
 /* Mobile menu */
 const toggle = $<HTMLButtonElement>('[data-menu-toggle]');
@@ -46,7 +36,6 @@ function setMenu(open: boolean) {
   header?.classList.toggle('is-solid', open || pastHero);
   if (label) label.textContent = open ? label.dataset.close! : label.dataset.open!;
   document.documentElement.classList.toggle('menu-open', open);
-  syncDock();
   if (open) $<HTMLAnchorElement>('a', nav)?.focus();
 }
 toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
