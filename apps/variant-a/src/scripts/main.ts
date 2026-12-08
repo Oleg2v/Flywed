@@ -5,6 +5,10 @@
  */
 import { env, onIdle, whenNear } from '@flywed/core/motion/env';
 
+/* Smooth CSS anchor scrolling waits for load, so a deep link lands on its target (see global.css) */
+const loaded = () => requestAnimationFrame(() => document.documentElement.classList.add('is-loaded'));
+if (document.readyState === 'complete') loaded(); else window.addEventListener('load', loaded, { once: true });
+
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 

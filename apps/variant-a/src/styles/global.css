@@ -41,8 +41,11 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
-html:not(.has-smooth-scroll) { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html:not(.has-smooth-scroll) { scroll-behavior: auto; } }
+/* Smooth native anchor scrolling only once the page has loaded (main.ts adds .is-loaded). A deep link
+   such as /#packages must jump straight to its target: a smooth load-time scroll was cut short partway
+   when the motion layer booted (its scroll refresh restores the position mid-animation). */
+html.is-loaded:not(.has-smooth-scroll) { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html.is-loaded:not(.has-smooth-scroll) { scroll-behavior: auto; } }
 html.lenis, html.lenis body { height: auto; }
 .lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
 .lenis [data-lenis-prevent] { overscroll-behavior: contain; }
