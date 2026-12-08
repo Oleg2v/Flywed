@@ -44,6 +44,7 @@ export function initBoard(board: HTMLElement) {
           title.textContent = text;
           title.style.removeProperty('block-size');
           title.style.removeProperty('overflow');
+          if (!title.getAttribute('style')) title.removeAttribute('style');
           title.removeAttribute('aria-label');
         },
       });

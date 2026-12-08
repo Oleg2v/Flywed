@@ -28,10 +28,11 @@ const P = STORY_HE.places;
     <path d={GEO.cyprus} fill="#f2c47e"/>
   </g>
   <!-- Country names sit on land, clear of the pins, the route and the stage overlays
-       (flight-time card top-right, clock pill bottom-right). -->
+       (flight-time card top-right, clock pill bottom-right). "Cyprus" sits on the island's west half,
+       above the Paphos label: on small phones (360 wide) the flight-time card reaches over the east half. -->
   <g class="svg-ui" font-weight="600" fill="#5a4a3a" text-anchor="middle" direction="rtl">
     <text x={(tlv[0] + 112).toFixed(0)} y={(tlv[1] - 30).toFixed(0)} font-size="22">{P.israel}</text>
-    <text x={(pfo[0] + 90).toFixed(0)} y={(pfo[1] - 36).toFixed(0)} font-size="22">{P.cyprus}</text>
+    <text x={(pfo[0] + 39).toFixed(0)} y={(pfo[1] - 34).toFixed(0)} font-size="22">{P.cyprus}</text>
   </g>
   <path class="fl-route-ghost" d={arc} fill="none" stroke="#f6eee3" stroke-opacity="0.55" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
   <path class="fl-route" d={arc} fill="none" stroke="#f2c47e" stroke-width="3.5" stroke-linecap="round"/>

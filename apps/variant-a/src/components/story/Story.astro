@@ -182,7 +182,9 @@ const wa = whatsappUrl('he', h.hero.whatsappMessage);
     .chapter:first-child { min-block-size: 0; padding-block-start: 5svh; }
     .chapter:last-child { padding-block-end: 0; }
     .chapter__title { font-size: var(--fs-xl); }
-    .stage__clock { inset-block-end: 4%; padding: 0.35rem 0.8rem; }
+    /* A slimmer pill (tight line-height) low in the corner: on a 360-wide phone it covers far fewer of
+       the scene's units, so the TLV pin, the town-hall stamp and the apostille seal stay clear of it. */
+    .stage__clock { inset-block-end: 4%; padding: 0.35rem 0.8rem; line-height: 1.2; }
     .stage__clock-time { font-size: 1rem; }
     .stage__rail { display: none; }
     .stage__timer { inset-block-start: 7%; }
