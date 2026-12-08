@@ -86,13 +86,15 @@ const ROWS = COMPARE_ROWS.length;
   .pk__m {
     --label-w: minmax(9.5rem, 1.05fr);
     position: relative; display: grid; grid-template-columns: var(--label-w) repeat(5, minmax(0, 1fr));
-    grid-template-rows: auto repeat(var(--rows), auto) auto; column-gap: 0; border-block-start: 2px solid var(--ink);
+    /* 5 header rows (kicker, name, price, per couple, tagline) shared by every column, so a kicker
+       that wraps in one column moves all names and prices together and the price row stays level */
+    grid-template-rows: repeat(5, auto) repeat(var(--rows), auto) auto; column-gap: 0; border-block-start: 2px solid var(--ink);
   }
   .pk__seg { display: none; }
   .pk__legend, .pk__col { display: grid; grid-row: 1 / -1; grid-template-rows: subgrid; }
   .pk__legend { grid-column: 1; }
   .pk__legend > span { display: flex; align-items: center; padding: 0.85rem 0.9rem 0.85rem 0; border-block-end: 1px solid var(--line); font-size: var(--fs-sm); font-weight: 600; }
-  .pk__legend-head { align-items: end !important; padding-block-end: 1.3rem !important; color: var(--muted); }
+  .pk__legend-head { grid-row: span 5; align-items: end !important; padding-block-end: 1.3rem !important; color: var(--muted); }
   .pk__legend-foot { border-block-end: 0 !important; }
   .pk__legend .is-key, .pk__row.is-key dd { background: linear-gradient(transparent 0 0); }
   .pk__legend .is-key { color: var(--ink); }
@@ -100,8 +102,9 @@ const ROWS = COMPARE_ROWS.length;
 
   .pk__col { position: relative; grid-row: 1 / -1; border-inline-start: 1px solid var(--line); cursor: default; transition: background-color 0.35s; }
   .pk__col:hover { background: color-mix(in oklab, var(--paper-2) 70%, transparent); }
-  .pk__ch { display: grid; align-content: start; gap: 0.35rem; padding: 1.2rem 1rem 1.3rem; border-block-end: 1px solid var(--line); }
-  .pk__idx { display: flex; gap: 0.5rem; align-items: baseline; }
+  .pk__ch { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; gap: 0.35rem; padding: 1.2rem 1rem 1.3rem; border-block-end: 1px solid var(--line); }
+  /* Hebrew venue kicker: Hebrew UI face, untracked; 12px keeps the longest venue on one line at 1280 */
+  .pk__idx { display: flex; gap: 0.5rem; align-items: baseline; font-size: 0.75rem; text-wrap: balance; }
   .pk__idx .num { font-size: 0.68rem; color: var(--red-ink); }
   .pk__name { font-size: var(--fs-lg); font-stretch: 74%; font-weight: 800; line-height: 1.05; min-block-size: 2.1em; }
   .pk__price { display: flex; align-items: baseline; gap: 0.15rem; margin-block-start: 0.4rem; font-weight: 850; font-stretch: 62%; line-height: 0.86; }
@@ -161,7 +164,8 @@ const ROWS = COMPARE_ROWS.length;
     :global(.js) .pk__col.is-on { animation: pk-in 0.5s var(--ease-out); }
     @keyframes pk-in { from { opacity: 0; transform: translateY(10px); } }
     .pk__col::before { content: ""; display: block; block-size: 8px; background: var(--airmail); background-size: 36px 36px; }
-    .pk__ch { padding: 1.3rem 1.2rem; }
+    .pk__ch { grid-row: auto; grid-template-rows: none; padding: 1.3rem 1.2rem; }
+    .pk__idx { font-size: var(--fs-xs); }
     .pk__name { min-block-size: 0; font-size: var(--fs-xl); }
     .pk__price .num { font-size: 4rem; }
     .pk__tag { font-size: var(--fs-sm); }
