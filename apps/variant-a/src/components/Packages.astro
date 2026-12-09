@@ -1,14 +1,71 @@
 ---
-import { getHome, PACKAGES, COMPARE_ROWS, EXTRA_SERVICES, formatPrice, t } from '@flywed/core/content';
+/**
+ * Packages as one boarding pass that changes fare along the route.
+ * The fare's "what's included" list always runs through every comparison row
+ * (COMPARE_ROWS) in the same order, evenly spaced in one list height shared by
+ * all fares, so switching fares is the comparison: text that is the same stays
+ * still (a line only glides if its place moves), new inclusions get stamped,
+ * dropped ones are voided. Each line's fine print carries the package's own
+ * wording (p.items), so nothing from either source is lost.
+ */
+import { getHome, PACKAGES, COMPARE_ROWS, EXTRA_SERVICES, formatPrice, t, type PackageItem } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import Icon from './Icon.astro';
 import Price from './Price.astro';
+import { STORY_HE } from '../content/story.he.ts';
 const h = getHome('he');
+const B = STORY_HE.boarding;
 const L = h.packages.labels;
 const min = PACKAGES[0].priceEur;
 const max = PACKAGES[PACKAGES.length - 1].priceEur;
 const pos = (p: number) => ((p - min) / (max - min)) * 100;
 const DEFAULT = PACKAGES.findIndex((p) => p.id === 'aphrodite-gardens');
+
+/** Package items that spell out each comparison row (shown as that row's fine print). */
+const ROW_ITEMS: Record<string, NonNullable<PackageItem['key']>[]> = {
+  fees: ['registration'],
+  apostille: ['apostille'],
+  coordinator: ['coordinator', 'documents'],
+  transfer: ['transfer'],
+  place: ['ceremony', 'other'],
+  photo: ['photo'],
+  decor: ['decor', 'flowers'],
+  beauty: ['makeup'],
+  treats: ['champagne', 'cake'],
+};
+const MAPPED = new Set<string>(Object.values(ROW_ITEMS).flat());
+
+/** Deterministic decorative barcode, different for every fare. */
+const barcode = (seed: number) => {
+  const bars: { x: number; w: number }[] = [];
+  for (let x = 0; x < 196; ) {
+    seed = (seed * 9301 + 49297) % 233280;
+    const w = 1 + (seed % 4);
+    bars.push({ x, w });
+    x += w + 1 + (seed % 3);
+  }
+  return bars;
+};
+
+const FARES = PACKAGES.map((p) => {
+  const items = t(p.items, 'he');
+  const rows = COMPARE_ROWS.map((r) => {
+    const v = r.values[p.id];
+    const on = v !== undefined && v !== false;
+    const value = typeof v === 'object' ? v.he : on ? L.included : L.notIncluded;
+    const keys: string[] = ROW_ITEMS[r.id] ?? [];
+    /* The package's own wording, unless it only repeats the row label word for word. */
+    const same = (a: string) => a.replace(/\s+/g, ' ').trim() === r.label.he;
+    const fine = on ? items.filter((it) => it.key && keys.includes(it.key) && !same(it.text)).map((it) => it.text).join(' · ') : '';
+    return { id: r.id, label: r.label.he, on, value, fine, key: r.id === 'apostille' };
+  });
+  /* Anything a package lists that no comparison row covers still gets its own line. */
+  const extra = items.filter((it) => !it.key || !MAPPED.has(it.key)).map((it) => it.text);
+  return { p, rows, extra, bars: barcode(p.priceEur) };
+});
+const ROWS = COMPARE_ROWS.length + Math.max(0, ...FARES.map((f) => f.extra.length));
+const ROWS2 = Math.ceil(ROWS / 2);
+const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section class="pk section" id={h.packages.id} aria-labelledby="pk-title">
   <div class="wrap">
@@ -18,7 +75,8 @@ const DEFAULT = PACKAGES.findIndex((p) => p.id === 'aphrodite-gardens');
       <p class="lead">{h.packages.intro}</p>
     </header>
 
-    <div class="pk__tabs" data-tabs style={`--pos:${pos(PACKAGES[DEFAULT].priceEur)}`}>
+    <div class="pk__fares" data-tabs style={`--pos:${pos(PACKAGES[DEFAULT].priceEur)};--idx:${DEFAULT};--n:${PACKAGES.length}`}>
+      <p class="pk__hint">{L.routeHint}</p>
       <div class="pk__route" role="tablist" aria-label={L.compareTitle} data-tablist>
         <div class="pk__line" aria-hidden="true"><span class="pk__line-fill"></span><span class="pk__plane"><Icon name="plane" size={28} /></span></div>
         {PACKAGES.map((p, i) => (
@@ -34,192 +92,384 @@ const DEFAULT = PACKAGES.findIndex((p) => p.id === 'aphrodite-gardens');
         ))}
       </div>
 
-      {PACKAGES.map((p, i) => (
-        <div class="pk__panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} tabindex="0" hidden={i !== DEFAULT}>
-          <div class="pk__panel-main">
-            <p class="pk__venue">{t(p.venue, 'he')}</p>
-            <h3 class="pk__name">{t(p.name, 'he')}</h3>
-            <p class="pk__tagline">{t(p.tagline, 'he')}</p>
-            <p class="pk__price"><span class="num">{formatPrice(p.priceEur, 'he')}</span><span class="pk__cur">€</span><span class="pk__per">{L.perCouple}</span></p>
-            {p.apostille && <p class="pk__apostille"><Icon name="check" size={18} />תעודת נישואין עם אפוסטיל — כלולה</p>}
-            <a class="btn" href={whatsappUrl('he', t(p.whatsapp, 'he'))} target="_blank" rel="noopener" data-magnetic data-cursor="WhatsApp">
-              <span data-magnetic-inner><Icon name="whatsapp" />{L.ask}</span><span class="sr-only">{h.a11y.newTab}</span>
-            </a>
-          </div>
-          <div class="pk__panel-list">
-            <p class="pk__list-title">{L.whatsIncluded}</p>
-            <ul role="list">
-              {t(p.items, 'he').map((it) => <li class:list={[{ 'is-key': it.key === 'apostille' }]}><Icon name="check" size={18} />{it.text}</li>)}
+      <div class="pk__deck" data-deck style={`--rows:${ROWS};--rows2:${ROWS2}`}>
+        {FARES.map(({ p, rows, extra, bars }, i) => (
+          <div
+            class="pk__ticket" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} tabindex="0"
+            data-current={i === DEFAULT ? '' : undefined}
+          >
+            <span class="pk__sheet pk__sheet--a" aria-hidden="true"></span>
+            <span class="pk__sheet pk__sheet--b" aria-hidden="true"></span>
+
+            <div class="pk__head">
+              <p class="pk__kicker">
+                <span class="pk__venue" data-diff>{t(p.venue, 'he')}</span>
+                <span class="pk__fare" aria-hidden="true" lang="en" data-diff>FARE {pad(i + 1)}/{pad(PACKAGES.length)}</span>
+              </p>
+              <h3 class="pk__name" data-diff>{t(p.name, 'he')}</h3>
+              <p class="pk__tagline" data-diff>{t(p.tagline, 'he')}</p>
+            </div>
+
+            <div class="pk__buy">
+              <p class="pk__price"><span class="num" data-price={p.priceEur}>{formatPrice(p.priceEur, 'he')}</span><span class="pk__cur">€</span><span class="pk__per">{L.perCouple}</span></p>
+              {p.apostille && <p class="pk__apostille"><Icon name="check" size={18} />תעודת נישואין עם אפוסטיל — כלולה</p>}
+              <a class="btn pk__cta" href={whatsappUrl('he', t(p.whatsapp, 'he'))} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
+                <span data-magnetic-inner><Icon name="whatsapp" />{L.ask}</span><span class="sr-only">{h.a11y.newTab}</span>
+              </a>
+            </div>
+
+            <div class="pk__code" aria-hidden="true">
+              <p class="pk__pax"><span class="pk__pax-label">{B.passengers}</span><span class="pk__pax-names"><span data-name="1">{B.default1}</span> &amp; <span data-name="2">{B.default2}</span></span></p>
+              <div class="pk__bar" data-code>
+                <svg class="pk__barcode" viewBox="0 0 196 40" preserveAspectRatio="none">
+                  {bars.map((b) => <rect x={b.x} y="0" width={b.w} height="40" fill="currentColor" />)}
+                </svg>
+                <span class="pk__bar-code" lang="en">FW {p.priceEur} · {pad(i + 1)}</span>
+              </div>
+            </div>
+
+            <p class="pk__list-title"><span>{L.whatsIncluded}</span></p>
+            <ul class="pk__feats" role="list">
+              {rows.map((r) => (
+                <li class="pk__feat" data-row={r.id} data-state={r.on ? 'on' : 'off'} data-key={r.key ? '' : undefined}>
+                  <span class="pk__stamp" aria-hidden="true">{r.on && <Icon name="check" size={16} />}</span>
+                  <span class="pk__feat-label"><span>{r.label}</span><span class="sr-only">:</span></span>
+                  <span class="pk__feat-val">{r.value}</span>
+                  {r.fine && <span class="pk__feat-fine"><span class="sr-only">. </span>{r.fine}</span>}
+                </li>
+              ))}
+              {extra.map((text) => (
+                <li class="pk__feat" data-row={`extra-${text}`} data-state="on">
+                  <span class="pk__stamp" aria-hidden="true"><Icon name="check" size={16} /></span>
+                  <span class="pk__feat-label"><span>{text}</span><span class="sr-only">:</span></span>
+                  <span class="pk__feat-val">{L.included}</span>
+                </li>
+              ))}
             </ul>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
 
-    <div class="pk__compare">
-      <div class="pk__compare-head">
-        <h3 class="pk__compare-title">{L.compareTitle}</h3>
-        <p class="pk__swipe" aria-hidden="true">גללו לצד<Icon name="arrow" size={18} /></p>
-      </div>
-      <div class="pk__table-box" data-scroll-box>
-      <div class="pk__table-wrap" tabindex="0" role="region" aria-labelledby="pk-caption" data-scroll>
-        <table class="pk__table">
-          <caption id="pk-caption" class="sr-only">{L.compareCaption}</caption>
-          <thead>
-            <tr>
-              <td></td>
-              {PACKAGES.map((p) => <th scope="col"><span class="pk__th-name">{t(p.name, 'he')}</span><span class="pk__th-price"><Price value={p.priceEur} /></span></th>)}
-            </tr>
-          </thead>
-          <tbody>
-            {COMPARE_ROWS.map((r) => (
-              <tr>
-                <th scope="row">{r.label.he}</th>
-                {PACKAGES.map((p) => {
-                  const v = r.values[p.id];
-                  return (
-                    <td>
-                      {v === true && <><Icon name="check" size={20} class="pk__yes" /><span class="sr-only">{L.included}</span></>}
-                      {v === false && <><span class="pk__no" aria-hidden="true">—</span><span class="sr-only">{L.notIncluded}</span></>}
-                      {typeof v === 'object' && <span class="pk__detail">{v.he}</span>}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      </div>
-      <div class="pk__foot">
-        <p><strong>{EXTRA_SERVICES.title.he}:</strong> {EXTRA_SERVICES.items.he.join(' · ')}</p>
-        <p class="pk__note">{h.packages.note} {h.packages.updated}.</p>
-      </div>
+    <div class="pk__foot">
+      <p><strong>{EXTRA_SERVICES.title.he}:</strong> {EXTRA_SERVICES.items.he.join(' · ')}</p>
+      <p class="pk__note">{h.packages.note} {h.packages.updated}.</p>
     </div>
   </div>
 </section>
 
 <style>
   .pk { background: linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%); }
-  .pk__tabs { --pos: 50; }
-  .pk__route { position: relative; display: block; block-size: 150px; margin-inline: clamp(2.5rem, 5vw, 5rem); margin-block-end: 2.5rem; }
-  .pk__line { position: absolute; inset-inline: 0; top: 46px; block-size: 2px; background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--ink) 35%, transparent) 0 6px, transparent 6px 12px); }
-  .pk__line-fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--pos) * 1%); background: var(--terra); transition: inline-size 0.8s var(--ease-out); }
+  .pk__fares { --pos: 50; --idx: 2; --n: 5; }
+
+  /* ---------- Route: the price selector (desktop: stops sit at their price on the line) ---------- */
+  /* At every width the route sticks under the site header while the ticket is in view, so the fare can be
+     changed while reading the list. Stuck, only the prices and the line stay, on a full-width band: clip-path
+     changes neither layout nor height, and lets taps through below. Becoming stuck is instant (no transition),
+     so the stop names never show over the ticket; only the way back (unsticking) is animated. */
+  .pk__route {
+    --rt: 0.6rem; /* room above the prices, also under the header while stuck */
+    --vis: calc(var(--rt) + 74px); /* prices + line + plane: what stays visible while stuck */
+    position: sticky; top: var(--header-h); z-index: 3;
+    display: block; block-size: calc(var(--rt) + 94px);
+    margin-inline: clamp(2.5rem, 5vw, 5rem); margin-block-end: 1.5rem;
+    clip-path: inset(-1rem -100vmax 0); transition: clip-path 0.35s var(--ease-out);
+  }
+  .pk__route::before {
+    content: ""; position: absolute; inset-block-start: 0; inset-inline: calc(50% - 50vw); block-size: var(--vis);
+    z-index: -1; pointer-events: none; opacity: 0; background: var(--paper);
+    box-shadow: inset 0 -1px 0 var(--line); transition: opacity 0.3s;
+  }
+  .pk__route.is-stuck { clip-path: inset(-1rem -100vmax calc(100% - var(--vis))); transition: none; }
+  .pk__route.is-stuck::before { opacity: 1; transition: none; }
+  .pk__route.is-stuck .pk__stop-name { opacity: 0; transition: none; }
+  /* --at: where the plane is along the line, 0-100. The fill and the plane move with transforms only
+     (1cqi = 1% of the line's width), so their travel is never a layout change. */
+  .pk__line { --at: var(--pos); container-type: inline-size; position: absolute; inset-inline: 0; top: calc(46px + var(--rt)); block-size: 2px; background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--ink) 35%, transparent) 0 6px, transparent 6px 12px); }
+  .pk__line-fill { position: absolute; inset: 0; background: var(--terra); transform-origin: left; scale: calc(var(--at) / 100) 1; transition: scale 0.8s var(--ease-out); }
+  :global([dir="rtl"]) .pk__line-fill { transform-origin: right; }
   .pk__plane {
-    position: absolute; top: 50%; inset-inline-start: calc(var(--pos) * 1%); translate: 50% -50%; color: var(--terra);
-    transition: inset-inline-start 0.8s var(--ease-out); display: grid; place-items: center;
+    position: absolute; top: 50%; inset-inline-start: 0; translate: calc(50% - var(--at) * 1cqi) -50%; color: var(--terra);
+    transition: translate 0.8s var(--ease-out); display: grid; place-items: center;
     inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--paper); box-shadow: var(--shadow-1);
   }
   /* The icon points right; in RTL the route runs right -> left, so the plane must face left (toward the dashed, upcoming part). */
   :global([dir="rtl"]) .pk__plane :global(svg) { transform: scaleX(-1); }
   .pk__stop {
-    position: absolute; top: 0; inset-inline-start: calc(var(--x) * 1%); translate: 50% 0; background: none; border: 0; padding: 0;
+    position: absolute; top: var(--rt); inset-inline-start: calc(var(--x) * 1%); translate: 50% 0; background: none; border: 0; padding: 0;
     display: grid; justify-items: center; gap: 0.35rem; inline-size: 9.5rem; text-align: center; color: var(--ink);
   }
   :global([dir="ltr"]) .pk__stop { translate: -50% 0; }
-  :global([dir="ltr"]) .pk__plane { translate: -50% -50%; }
-  .pk__stop-price { order: -1; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1; block-size: 30px; white-space: nowrap; }
+  :global([dir="ltr"]) .pk__plane { translate: calc(var(--at) * 1cqi - 50%) -50%; }
+  .pk__stop-price { order: -1; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1; block-size: 30px; display: grid; align-items: end; white-space: nowrap; transition: color 0.3s; }
   .pk__stop-dot { inline-size: 18px; block-size: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); margin-block: 3px 6px; transition: transform 0.3s var(--ease-out), background-color 0.3s; }
-  .pk__stop-name { font-size: var(--fs-sm); color: var(--muted); font-weight: 500; line-height: 1.3; }
-  .pk__stop[aria-selected="true"] .pk__stop-dot { background: var(--terra); border-color: var(--terra); transform: scale(1.35); }
+  .pk__stop-name { font-size: var(--fs-sm); color: var(--muted); font-weight: 500; line-height: 1.3; transition: opacity 0.2s; }
+  .pk__stop[aria-selected="true"] .pk__stop-price { color: var(--terra); }
   .pk__stop[aria-selected="true"] .pk__stop-name { color: var(--ink); font-weight: 600; }
   .pk__stop:hover .pk__stop-dot { transform: scale(1.2); }
+  /* While stuck, the lower part of a stop is clipped away: ring the price instead, so the focus ring stays whole. */
+  .pk__route.is-stuck .pk__stop:focus-visible { outline-color: transparent; }
+  .pk__route.is-stuck .pk__stop:focus-visible .pk__stop-price { outline: 3px solid var(--terra); outline-offset: 4px; border-radius: 6px; }
   .pk__stop[aria-selected="true"] .pk__stop-dot { opacity: 0; }
+  .pk__hint { text-align: center; font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.04em; color: var(--muted); margin-block-end: 0.7rem; }
+  /* Without JS the stops cannot switch anything: every fare is printed below instead. */
+  :global(html:not(.js)) .pk__route, :global(html:not(.js)) .pk__hint { display: none; }
 
-  .pk__panel {
-    display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 1rem + 3vw, 4rem);
-    background: #fffaf2; border-radius: 26px; padding: clamp(1.4rem, 1rem + 2.5vw, 3.2rem); box-shadow: var(--shadow-2);
-    animation: panelIn 0.6s var(--ease-out);
+  /* ---------- The ticket ---------- */
+  .pk__deck {
+    --pad: clamp(1.25rem, 0.75rem + 1.6vw, 2.5rem);
+    --notch: 14px;
+    --radius: 26px;
+    --cream: #fffaf2;
+    --perf: color-mix(in oklab, var(--ink) 26%, transparent);
+    /* inline-start / inline-end as physical x for the notch masks */
+    --is: 0%; --ie: 100%;
+    /* phone template */
+    --cols: [s] var(--pad) [c-s] minmax(0, 1fr) [c-e] var(--pad) [e];
+    --tpl: [top] var(--pad) [head] auto [buy] auto [buy-e] var(--pad) [perf] calc(var(--pad) * 0.9) [title] auto [f] auto [f-e] calc(var(--pad) * 0.9) [code] auto [code-e] var(--pad) [bottom];
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem;
   }
-  @keyframes panelIn { from { opacity: 0; transform: translateY(14px); } }
-  .pk__panel[hidden] { display: none; }
-  .pk__panel-main { display: grid; gap: 0.9rem; align-content: start; justify-items: start; }
-  .pk__venue { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--terra); }
-  .pk__name { font-size: var(--fs-2xl); }
-  .pk__tagline { color: var(--ink-2); font-size: var(--fs-md); max-inline-size: 30rem; }
-  .pk__price { display: flex; align-items: baseline; gap: 0.35rem; margin-block: 0.4rem; }
-  .pk__price .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 4vw, 5.2rem); line-height: 0.9; }
-  .pk__cur { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700; }
-  .pk__per { color: var(--muted); font-size: var(--fs-sm); margin-inline-start: 0.4rem; }
-  .pk__apostille { display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.45rem 0.9rem; border-radius: 999px; background: color-mix(in oklab, var(--gold) 20%, transparent); font-weight: 600; font-size: var(--fs-sm); }
-  .pk__apostille :global(svg) { color: var(--terra); }
-  .pk__panel-list { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(1.2rem, 1rem + 2vw, 3rem); }
-  .pk__list-title { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--muted); margin-block-end: 0.9rem; }
-  .pk__panel-list ul { display: grid; gap: 0.75rem; }
-  .pk__panel-list li { display: grid; grid-template-columns: 22px 1fr; gap: 0.7rem; align-items: start; line-height: 1.45; }
-  .pk__panel-list li :global(svg) { color: var(--sea); margin-block-start: 2px; }
-  .pk__panel-list li.is-key { font-weight: 600; }
-  .pk__panel-list li.is-key :global(svg) { color: var(--terra); }
+  :global([dir="rtl"]) .pk__deck { --is: 100%; --ie: 0%; }
+  .pk__ticket {
+    position: relative; isolation: isolate; display: grid;
+    grid-template-columns: var(--cols); grid-template-rows: var(--tpl);
+    border-radius: var(--radius); outline-offset: 6px;
+  }
+  /* With JS, all fares share one grid cell: the deck is as tall as the tallest fare (no shift when switching),
+     and with subgrid the head, price, list and stub start at the same place in every fare. */
+  :global(.js) .pk__deck { gap: 0; }
+  :global(.js) .pk__ticket { grid-area: 1 / 1; }
+  :global(.js) .pk__ticket:not([data-current]) { visibility: hidden; }
+  :global(.js) .pk__ticket[hidden] { display: grid; }
+  @supports (grid-template-rows: subgrid) {
+    :global(.js) .pk__deck { grid-template-rows: var(--tpl); }
+    :global(.js) .pk__ticket { grid-row: top / bottom; grid-template-rows: subgrid; }
+  }
 
-  .pk__compare { margin-block-start: clamp(3rem, 2rem + 4vw, 6rem); }
-  .pk__compare-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.4rem 1rem; margin-block-end: 1.2rem; }
-  .pk__compare-title { font-size: var(--fs-xl); }
-  .pk__swipe { display: none; align-items: center; gap: 0.35rem; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
-  .pk__table-box { position: relative; border-radius: 18px; background: #fffaf2; box-shadow: var(--shadow-1); }
-  .pk__table-wrap { position: relative; overflow-x: auto; border-radius: 18px; }
-  .pk__table { inline-size: 100%; min-inline-size: 760px; border-collapse: collapse; font-size: var(--fs-sm); }
-  .pk__table th, .pk__table td { padding: 0.95rem 1rem; text-align: center; border-block-end: 1px solid var(--line); vertical-align: middle; }
-  .pk__table tbody th { text-align: start; font-weight: 500; color: var(--ink-2); position: sticky; inset-inline-start: 0; background: #fffaf2; }
-  .pk__table thead th { vertical-align: bottom; }
-  .pk__table tbody tr:last-child > * { border-block-end: 0; }
-  .pk__th-name { display: block; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-md); line-height: 1.2; }
-  .pk__th-price { display: inline-block; margin-block-start: 0.3rem; color: var(--terra); font-weight: 700; white-space: nowrap; }
-  .pk__table :global(.pk__yes) { color: var(--sea); margin-inline: auto; }
-  .pk__no { color: var(--muted); }
-  .pk__detail { font-weight: 500; }
-  .pk__table td:nth-child(4), .pk__table th:nth-child(4) { background: color-mix(in oklab, var(--gold) 8%, transparent); }
-  .pk__foot { display: grid; gap: 0.5rem; margin-block-start: 1.4rem; color: var(--ink-2); font-size: var(--fs-sm); }
+  /* Paper: two sheets joined by a perforation, notched where they meet. Decorative, behind the content. */
+  .pk__sheet { position: relative; z-index: -1; grid-column: s / e; filter: drop-shadow(0 22px 26px rgb(30 27 46 / 0.16)) drop-shadow(0 2px 3px rgb(30 27 46 / 0.08)); }
+  .pk__sheet::before { content: ""; position: absolute; inset: 0; }
+  .pk__sheet--a { grid-row: top / perf; }
+  .pk__sheet--b { grid-row: perf / bottom; }
+  .pk__sheet--a::before {
+    border-radius: var(--radius) var(--radius) 0 0;
+    background:
+      radial-gradient(70% 55% at var(--ie) 0%, rgb(242 182 109 / 0.28), transparent 70%),
+      linear-gradient(170deg, #2f2350 0%, #3d2a58 55%, #4f3262 100%);
+    mask: radial-gradient(circle var(--notch) at 0 100%, #0000 98%, #000) left / 51% 100% no-repeat,
+          radial-gradient(circle var(--notch) at 100% 100%, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+  .pk__sheet--b::before {
+    border-radius: 0 0 var(--radius) var(--radius); background: var(--cream);
+    mask: radial-gradient(circle var(--notch) at 0 0, #0000 98%, #000) left / 51% 100% no-repeat,
+          radial-gradient(circle var(--notch) at 100% 0, #0000 98%, #000) right / 51% 100% no-repeat;
+  }
+  .pk__sheet--b::after { content: ""; position: absolute; top: 0; inset-inline: calc(var(--notch) + 8px); border-block-start: 2px dashed var(--perf); }
+
+  /* Head: venue, name, tagline (on the night sheet on phones and tablets) */
+  .pk__head { grid-column: c-s / c-e; grid-row: head; display: grid; gap: 0.6rem; align-content: start; color: var(--paper); }
+  .pk__kicker { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .pk__venue { font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--gold-light); }
+  .pk__fare { font-size: 0.7rem; letter-spacing: 0.18em; font-weight: 500; color: color-mix(in oklab, var(--paper) 78%, transparent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .pk__name { font-size: var(--fs-2xl); }
+  .pk__tagline { color: color-mix(in oklab, var(--paper) 86%, transparent); font-size: var(--fs-md); max-inline-size: 32rem; }
+
+  /* Buy: price, apostille, CTA, barcode */
+  .pk__buy { grid-column: c-s / c-e; grid-row: buy; display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; margin-block-start: 1.4rem; color: var(--paper); }
+  .pk__price { display: flex; align-items: baseline; gap: 0.35rem; color: var(--gold-light); }
+  .pk__price .num { font-family: var(--font-display); font-weight: 700; font-size: clamp(3rem, 2rem + 4vw, 5rem); line-height: 0.9; }
+  .pk__cur { font-family: var(--font-display); font-size: var(--fs-xl); font-weight: 700; }
+  .pk__per { color: color-mix(in oklab, var(--paper) 82%, transparent); font-size: var(--fs-sm); margin-inline-start: 0.4rem; }
+  .pk__apostille {
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.4rem 0.9rem; border-radius: 999px;
+    background: color-mix(in oklab, var(--gold) 22%, transparent); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--gold-light) 45%, transparent);
+    font-weight: 600; font-size: var(--fs-sm); color: var(--paper);
+  }
+  .pk__apostille :global(svg) { color: var(--gold-light); flex: none; }
+  .pk__cta { align-self: stretch; }
+  .pk__buy :global(:focus-visible) { outline-color: var(--gold-light); }
+
+  /* Stub: the couple's names from the boarding pass up top, and a barcode that changes with the fare */
+  .pk__code {
+    grid-column: c-s / c-e; grid-row: code; display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem;
+    padding-block-start: 1.1rem; border-block-start: 2px dashed var(--perf); color: var(--ink);
+  }
+  .pk__pax { display: grid; gap: 0.15rem; min-inline-size: 0; }
+  .pk__pax-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; color: var(--muted); }
+  .pk__pax-names { font-family: var(--font-display); font-weight: 700; font-size: 1.45rem; line-height: 1.1; overflow-wrap: anywhere; color: var(--gold-deep); }
+  .pk__pax-names :global([data-name]) { color: var(--ink); }
+  .pk__bar { display: grid; gap: 0.3rem; justify-items: center; flex: none; }
+  .pk__barcode { inline-size: 7.5rem; block-size: 2.1rem; transform-origin: var(--is) 50%; }
+  .pk__bar-code { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  /* What's included: every comparison row, always in the same order */
+  .pk__list-title { grid-column: c-s / c-e; grid-row: title; display: flex; align-items: center; gap: 0.8rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--muted); margin-block-end: 0.3rem; }
+  .pk__list-title::after { content: ""; flex: 1; border-block-start: 1px solid var(--line); }
+  /* The list fills one track as tall as the longest fare's list. Its rows stretch by the same amount and
+     each line is centred in its row, so the spacing is even in every fare and the ticket never changes height. */
+  .pk__feats {
+    grid-column: c-s / c-e; grid-row: f / f-e; display: grid; grid-auto-flow: column;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--rows), auto); align-content: stretch;
+    column-gap: calc(var(--pad) * 1.4);
+  }
+  /* Label, a dotted leader, then the value (lighter and smaller), so the two never read as one phrase. */
+  .pk__feat {
+    --r: -6deg;
+    display: grid; grid-template-columns: 30px auto minmax(1rem, 1fr) auto;
+    grid-template-areas: "mark label lead val" ". fine fine fine";
+    column-gap: 0.55rem; align-items: center; align-content: center; padding-block: 0.66rem; border-block-end: 1px dashed var(--line);
+  }
+  .pk__feat::after {
+    content: ""; grid-area: lead; align-self: end; align-self: last baseline; block-size: 0.6em; margin-block-end: 0.2em;
+    border-block-end: 2px dotted color-mix(in oklab, var(--ink) 30%, transparent);
+  }
+  .pk__feat:nth-child(3n + 2) { --r: 5deg; }
+  .pk__feat:nth-child(3n) { --r: -2deg; }
+  .pk__stamp {
+    grid-area: mark; position: relative; margin-inline-end: 0.2rem; inline-size: 28px; block-size: 28px; border-radius: 50%;
+    display: grid; place-items: center; color: var(--terra); rotate: var(--r);
+    box-shadow: inset 0 0 0 1.75px currentColor; background: color-mix(in oklab, var(--terra) 7%, transparent);
+  }
+  .pk__stamp::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0; pointer-events: none; }
+  .pk__feat-label { grid-area: label; align-self: last baseline; font-weight: 600; line-height: 1.35; color: var(--ink); }
+  .pk__feat-label > span:first-child { background: linear-gradient(currentColor, currentColor) var(--is) 58% / 0% 1.5px no-repeat; }
+  .pk__feat-val { grid-area: val; align-self: last baseline; text-align: end; font-size: var(--fs-sm); font-weight: 400; line-height: 1.3; color: var(--ink-2); max-inline-size: 11rem; text-wrap: balance; }
+  .pk__feat-fine { grid-area: fine; font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; margin-block-start: 0.2rem; }
+
+  .pk__feat[data-key] .pk__stamp { color: var(--ink); background: var(--gold); box-shadow: inset 0 0 0 1.75px var(--gold-deep); }
+  .pk__feat[data-key] .pk__feat-label { font-weight: 700; }
+
+  /* Not in this fare: quiet, but labelled in text (not colour alone) */
+  .pk__feat[data-state="off"] .pk__stamp { color: var(--muted); background: none; box-shadow: none; border: 1.5px dashed color-mix(in oklab, var(--ink) 34%, transparent); rotate: 0deg; }
+  .pk__feat[data-state="off"] .pk__stamp::before { content: ""; inline-size: 10px; block-size: 1.5px; background: currentColor; }
+  .pk__feat[data-state="off"] .pk__feat-label { color: var(--muted); font-weight: 400; }
+  .pk__feat[data-state="off"]::after { border-block-end-color: color-mix(in oklab, var(--ink) 16%, transparent); }
+  .pk__feat[data-state="off"] .pk__feat-label > span:first-child { background-size: 100% 1.5px; background-image: linear-gradient(color-mix(in oklab, var(--muted) 55%, transparent), color-mix(in oklab, var(--muted) 55%, transparent)); }
+  .pk__feat[data-state="off"] .pk__feat-val {
+    font-size: var(--fs-xs); font-weight: 600; color: var(--muted); padding: 0.15rem 0.6rem; border-radius: 999px;
+    border: 1px dashed color-mix(in oklab, var(--ink) 34%, transparent); letter-spacing: 0.02em;
+  }
+
+  /* ---------- Motion: only what changes between fares moves ---------- */
+  /* First view: the included lines get stamped one by one (main.ts arms this only when motion is allowed). */
+  .pk__deck[data-armed] .pk__ticket[data-current] .pk__feat[data-state="on"]:not([data-anim]) .pk__stamp { opacity: 0; }
+  .pk__feat[data-anim="in"] .pk__stamp { animation: pkStamp 0.62s var(--d, 0ms) cubic-bezier(0.3, 0.7, 0.3, 1) both; }
+  .pk__feat[data-anim="in"] .pk__stamp::after { animation: pkInk 0.7s calc(var(--d, 0ms) + 0.28s) ease-out both; }
+  .pk__feat[data-anim="in"] .pk__feat-label { animation: pkLit 0.5s var(--d, 0ms) ease-out both; }
+  /* data-anim on a line says how its state changed (in / out); data-dv and data-df mark a value or fine print
+     whose text changed. A part whose text is the same in both fares does not move. */
+  .pk__feat[data-anim][data-dv] .pk__feat-val { animation: pkFlap 0.5s calc(var(--d, 0ms) + 0.12s) var(--ease-out) both; }
+  .pk__feat[data-anim][data-df] .pk__feat-fine { animation: pkFade 0.5s calc(var(--d, 0ms) + 0.2s) ease-out both; }
+  .pk__feat[data-anim="out"] .pk__stamp { animation: pkFade 0.4s var(--d, 0ms) ease-out both; }
+  .pk__feat[data-anim="out"] .pk__feat-label { animation: pkDim 0.5s var(--d, 0ms) ease-out both; }
+  .pk__feat[data-anim="out"] .pk__feat-label > span:first-child { animation: pkStrike 0.45s calc(var(--d, 0ms) + 0.1s) var(--ease-out) both; }
+  .pk__feat[data-anim="out"][data-dv] .pk__feat-val { animation-delay: calc(var(--d, 0ms) + 0.2s); }
+  .pk__head [data-anim] { animation: pkRise 0.55s var(--d, 0ms) var(--ease-out) both; }
+  .pk__bar[data-anim] svg { animation: pkScan 0.6s var(--ease-out) both; }
+  @keyframes pkStamp {
+    0% { opacity: 0; transform: scale(2.3) rotate(-24deg); }
+    55% { opacity: 1; transform: scale(0.86) rotate(3deg); }
+    78% { transform: scale(1.06); }
+    100% { opacity: 1; transform: none; }
+  }
+  @keyframes pkInk { from { opacity: 0.55; transform: scale(0.7); } to { opacity: 0; transform: scale(1.45); } }
+  @keyframes pkLit { from { color: var(--muted); } }
+  @keyframes pkDim { from { color: var(--ink); } }
+  @keyframes pkStrike { from { background-size: 0% 1.5px; } }
+  @keyframes pkFlap { from { opacity: 0; transform: perspective(300px) rotateX(-80deg); } }
+  @keyframes pkFade { from { opacity: 0; } }
+  @keyframes pkRise { from { opacity: 0; transform: translateY(12px); } }
+  @keyframes pkScan { from { transform: scaleX(0); } }
+
+  .pk__foot { display: grid; gap: 0.5rem; margin-block-start: 1.8rem; color: var(--ink-2); font-size: var(--fs-sm); max-inline-size: 60rem; }
   .pk__note { color: var(--muted); }
 
-  @media (max-width: 860px) {
-    /* Chip row bleeds to the viewport edges (padding = gutter), snaps, and main.ts scrolls the active chip into view. */
-    .pk__route {
-      block-size: auto; display: flex; gap: 0.5rem; overflow-x: auto; padding-block: 0.4rem 1rem;
-      margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
-      scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-inline: contain;
+  /* ---------- Tablet: head and price side by side, the list in two columns ---------- */
+  @media (min-width: 640px) {
+    .pk__deck {
+      --cols: [s] var(--pad) [c-s] minmax(0, 1fr) [mid] minmax(0, 1fr) [c-e] var(--pad) [e];
+      --tpl: [top] var(--pad) [head] auto [buy-e] var(--pad) [perf] calc(var(--pad) * 0.9) [title] auto [f] auto [f-e] calc(var(--pad) * 0.9) [code] auto [code-e] var(--pad) [bottom];
     }
-    .pk__route::-webkit-scrollbar { display: none; }
-    .pk__line { display: none; }
-    .pk__stop {
-      position: static; translate: none; inline-size: auto; min-inline-size: 8.5rem; flex: none; scroll-snap-align: center;
-      padding: 0.8rem 1rem; border-radius: 16px; background: #fffaf2; box-shadow: var(--shadow-1); border: 1.5px solid transparent;
-    }
-    :global([dir="ltr"]) .pk__stop { translate: none; }
-    .pk__stop[aria-selected="true"] { border-color: var(--terra); }
-    .pk__stop-dot { display: none; }
-    .pk__panel { grid-template-columns: 1fr; }
-    .pk__panel-list { border-inline-start: 0; padding-inline-start: 0; border-block-start: 1px solid var(--line); padding-block-start: 1.2rem; }
+    .pk__head { grid-column: c-s / mid; grid-row: head / buy-e; padding-inline-end: var(--pad); }
+    .pk__buy { grid-column: mid / c-e; grid-row: head / buy-e; margin-block-start: 0; justify-content: flex-end; }
+    .pk__feats { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows2), auto); }
+  }
 
-    /* Comparison table: all five packages fit side by side on tablets. */
-    .pk__table { min-inline-size: 0; table-layout: fixed; }
-    .pk__table thead td { inline-size: 8.5rem; }
-    .pk__table th, .pk__table td { padding: 0.85rem 0.6rem; }
-    .pk__th-name { font-size: var(--fs-sm); }
-  }
-  @media (min-width: 621px) and (max-width: 860px) {
-    /* Tablets: the five chips share the row (names may wrap), nothing is cut. */
-    .pk__route { overflow: visible; margin-inline: 0; padding-inline: 0; }
-    .pk__stop { flex: 1 1 0; min-inline-size: 0; }
-    .pk__stop-name { text-wrap: balance; }
-  }
-  @media (max-width: 620px) {
-    /* Phones: a sticky label column plus two whole package columns and a peek of the next, snapping column by column.
-       A fade on the scroll edge and the hint above signal that more packages follow. */
-    .pk__swipe { display: inline-flex; }
-    .pk__table-wrap { container-type: inline-size; scroll-snap-type: x mandatory; scroll-padding-inline-start: 6.75rem; overscroll-behavior-inline: contain; }
-    .pk__table { --lab: 6.75rem; --col: calc((100cqi - var(--lab)) / 2.3); inline-size: calc(var(--lab) + 5 * var(--col)); }
-    .pk__table thead td { inline-size: var(--lab); }
-    .pk__table thead th { inline-size: var(--col); scroll-snap-align: start; }
-    .pk__table thead td, .pk__table tbody th {
-      position: sticky; inset-inline-start: 0; z-index: 1; background: #fffaf2;
-      box-shadow: inset 1px 0 0 var(--line), -8px 0 12px -10px rgb(30 27 46 / 0.35);
+  /* ---------- Desktop: a wide pass with a tear-off stub (price and CTA) ---------- */
+  @media (min-width: 1080px) {
+    .pk__deck {
+      --cols: [s] var(--pad) [c-s] minmax(0, 1fr) [c-e] var(--pad) [stub] var(--pad) [sc-s] minmax(16rem, 19rem) [sc-e] var(--pad) [e];
+      --tpl: [top] var(--pad) [head] auto [title] auto [f] auto [f-e] calc(var(--pad) * 0.8) [bottom];
     }
-    .pk__table tbody th { font-size: var(--fs-xs); }
-    .pk__table-box::after {
-      content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 2.25rem; z-index: 2; pointer-events: none;
-      border-start-end-radius: 18px; border-end-end-radius: 18px;
-      background: linear-gradient(to right, #fffaf2 10%, rgb(255 250 242 / 0)); transition: opacity 0.3s;
+    .pk__sheet--a { grid-column: s / stub; grid-row: top / bottom; }
+    .pk__sheet--b { grid-column: stub / e; grid-row: top / bottom; }
+    .pk__sheet--a::before {
+      background: var(--cream); border-radius: 0;
+      border-start-start-radius: var(--radius); border-end-start-radius: var(--radius);
+      mask: radial-gradient(circle var(--notch) at var(--ie) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+            radial-gradient(circle var(--notch) at var(--ie) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
     }
-    .pk__table-box.is-ready:not(.can-scroll)::after, .pk__table-box.at-end::after { opacity: 0; }
+    .pk__sheet--b::before {
+      border-radius: 0; border-start-end-radius: var(--radius); border-end-end-radius: var(--radius);
+      background:
+        radial-gradient(130% 60% at 30% 115%, rgb(242 182 109 / 0.36), transparent 62%),
+        linear-gradient(170deg, #2f2350 0%, #4b3062 52%, #74436f 100%);
+      mask: radial-gradient(circle var(--notch) at var(--is) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+            radial-gradient(circle var(--notch) at var(--is) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+    }
+    .pk__sheet--b::after { top: calc(var(--notch) + 8px); bottom: calc(var(--notch) + 8px); inset-inline: -1px auto; border-block-start: 0; border-inline-start: 2px dashed color-mix(in oklab, var(--ink) 30%, transparent); }
+
+    .pk__head { grid-column: c-s / c-e; grid-row: head; padding-inline-end: 0; color: var(--ink); margin-block-end: 1.6rem; }
+    .pk__venue { color: var(--terra); }
+    .pk__fare { color: var(--muted); }
+    .pk__tagline { color: var(--ink-2); }
+    .pk__buy { grid-column: sc-s / sc-e; grid-row: head / f-e; align-self: start; justify-content: flex-start; gap: 1.1rem; }
+    .pk__price { flex-wrap: wrap; row-gap: 0.2rem; margin-block-start: 0.4rem; }
+    .pk__price .num { font-size: clamp(3.6rem, 2rem + 2.6vw, 4.6rem); }
+    .pk__code {
+      grid-column: sc-s / sc-e; grid-row: head / f-e; align-self: end; flex-direction: column; align-items: stretch; gap: 1.2rem;
+      border-block-start-color: color-mix(in oklab, var(--paper) 32%, transparent); color: var(--paper);
+    }
+    .pk__pax-label { color: color-mix(in oklab, var(--paper) 78%, transparent); }
+    .pk__pax-names { font-size: 1.9rem; }
+    .pk__pax-names { color: var(--gold-light); }
+    .pk__pax-names :global([data-name]) { color: var(--paper); }
+    .pk__bar { justify-items: stretch; }
+    .pk__barcode { inline-size: 100%; block-size: 46px; color: color-mix(in oklab, var(--paper) 92%, transparent); }
+    .pk__bar-code { text-align: center; color: var(--paper); }
+  }
+
+  /* ---------- Route on phones and tablets: five equal stops that always fit, nothing to scroll ---------- */
+  @media (max-width: 860px) {
+    /* Five equal columns; one height in both states (no layout shift). */
+    .pk__route {
+      --rt: 0.55rem;
+      --vis: calc(46px + var(--rt) + 24px);
+      display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); block-size: auto;
+      margin-inline: calc(-1 * var(--gutter)); padding: var(--rt) var(--gutter) 0.45rem; margin-block-end: 1.15rem;
+    }
+    .pk__hint { margin-block-end: 1.4rem; }
+    .pk__line { inset-inline: calc(var(--gutter) + (100% - 2 * var(--gutter)) / (2 * var(--n))); }
+    .pk__line { --at: calc(var(--idx) / (var(--n) - 1) * 100); }
+    .pk__plane { inline-size: 40px; block-size: 40px; }
+    .pk__plane :global(svg) { inline-size: 24px; block-size: 24px; }
+    .pk__stop { position: relative; inset: auto; translate: none; inline-size: auto; min-inline-size: 0; padding-block-end: 0.3rem; align-self: start; }
+    :global([dir="ltr"]) .pk__stop { translate: none; }
+    .pk__stop-price { font-size: clamp(0.84rem, 0.6rem + 1.1vw, 1.15rem); }
+    .pk__stop-name { font-size: clamp(0.74rem, 0.68rem + 0.3vw, 0.86rem); line-height: 1.25; text-wrap: balance; padding-inline: 2px; }
+  }
+  @media (max-width: 380px) {
+    /* Narrow phones: a slimmer stamp column and gaps, so label, leader and value keep to one line. */
+    .pk__feat { grid-template-columns: 26px auto minmax(0.75rem, 1fr) auto; column-gap: 0.4rem; }
+    .pk__stamp { inline-size: 25px; block-size: 25px; }
+    .pk__feat-val { font-size: var(--fs-xs); font-weight: 500; }
+    /* Too narrow for the apostille pill on one line: a plain stamped line instead of a two-line pill. */
+    .pk__apostille { align-items: flex-start; gap: 0.55rem; padding: 0; border-radius: 0; background: none; box-shadow: none; text-wrap: balance; line-height: 1.4; }
+    .pk__apostille :global(svg) { box-sizing: content-box; padding: 3px; margin-block-start: -1px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--gold-light) 70%, transparent); }
+  }
+  @media (max-width: 359px) {
+    /* Too narrow for names under the stops: they stay in the accessible name, and the ticket below shows the selected one. */
+    .pk__stop-name { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .pk__stop-price { font-size: 0.76rem; }
   }
 </style>

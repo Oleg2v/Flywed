@@ -1,6 +1,6 @@
 /**
  * Variant A entry. Tiny and dependency-free: header state, mobile menu,
- * names on the boarding pass, reveals, packages tabs. Heavy motion (GSAP,
+ * names on the boarding pass, reveals, packages fares. Heavy motion (GSAP,
  * Lenis, story scenes) loads lazily after first paint.
  */
 import { env, onIdle, whenNear } from '@flywed/core/motion/env';
@@ -96,34 +96,123 @@ if ('IntersectionObserver' in window && !env.reducedMotion()) {
   reveals.forEach((el) => io.observe(el));
 } else reveals.forEach((el) => el.classList.add('is-in'));
 
-/* Packages: route tabs (WAI-ARIA tabs, automatic activation) */
+/* Packages: route tabs (WAI-ARIA tabs, automatic activation) over one boarding pass per fare.
+   All fares share one grid cell, so switching never moves the page. Only text that differs between
+   the two fares animates: stamps land on newly included lines, dropped lines are voided, a changed
+   value flips, changed fine print fades in, and the price runs to the new fare. Reduced motion: instant switch. */
 $$('[data-tabs]').forEach((root) => {
   const tabs = $$<HTMLButtonElement>('[role="tab"]', root);
   const panels = $$('[role="tabpanel"]', root);
-  const list = $('[data-tablist]', root);
-  /* On phones the tabs are a horizontal chip scroller: keep the active chip in view.
-     Scrolls only the scroller (never the page), so it causes no vertical jump or layout shift. */
-  const reveal = (i: number, smooth: boolean) => {
-    if (!list || list.scrollWidth <= list.clientWidth + 1) return;
-    const s = list.getBoundingClientRect();
-    const r = tabs[i].getBoundingClientRect();
-    const delta = r.left + r.width / 2 - (s.left + s.width / 2);
-    if (Math.abs(delta) < 2) return;
-    list.scrollTo({ left: list.scrollLeft + delta, behavior: smooth && !env.reducedMotion() ? 'smooth' : 'auto' });
+  const deck = $('[data-deck]', root);
+  const calm = env.reducedMotion();
+  const fmt = new Intl.NumberFormat(document.documentElement.lang || 'he', { maximumFractionDigits: 0 });
+  /* name: how a line's state changed; flags: which of its parts changed text (dv: value, df: fine print). */
+  const stop = (el: HTMLElement) => ['data-anim', 'data-dv', 'data-df'].forEach((a) => el.removeAttribute(a));
+  const play = (el: Element | null, name: string, delay = 0, flags: string[] = []) => {
+    if (!(el instanceof HTMLElement)) return;
+    stop(el);
+    void el.offsetWidth; // restart the CSS animation
+    el.style.setProperty('--d', `${delay}ms`);
+    flags.forEach((f) => el.setAttribute(`data-${f}`, ''));
+    el.dataset.anim = name;
   };
+  const text = (el: Element | null | undefined) => el?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
+  let run = 0;
+  const count = (el: HTMLElement | null, from: number, to: number) => {
+    if (!el || from === to) return;
+    const id = String(++run);
+    el.dataset.run = id;
+    const t0 = performance.now();
+    const step = (now: number) => {
+      if (el.dataset.run !== id) return;
+      const k = Math.min(1, (now - t0) / 700);
+      const v = from + (to - from) * (1 - Math.pow(1 - k, 3));
+      el.textContent = fmt.format(k < 1 ? Math.round(v / 10) * 10 : to);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const rows = (p: Element) => $$('[data-row]', p);
+  const compare = (from: Element, to: Element) => {
+    const a = rows(from);
+    let k = 0;
+    rows(to).forEach((li, r) => {
+      const was = a[r];
+      const flags = !was ? [] : ([['dv', '.pk__feat-val'], ['df', '.pk__feat-fine']] as const)
+        .filter(([, sel]) => text($(sel, was)) !== text($(sel, li))).map(([f]) => f);
+      const flipped = !!was && was.dataset.state !== li.dataset.state;
+      if (!flipped && !flags.length) { stop(li); return; }
+      play(li, !flipped ? 'swap' : li.dataset.state === 'on' ? 'in' : 'out', 70 * k++, flags);
+    });
+    /* Head: venue, fare number, name and tagline, each only if its text differs. */
+    const was = $$('[data-diff]', from);
+    let h = 0;
+    $$('[data-diff]', to).forEach((el, n) => {
+      if (text(was[n]) === text(el)) el.removeAttribute('data-anim');
+      else play(el, 'swap', 50 * h++);
+    });
+    play($('[data-code]', to), 'swap');
+    const pf = $('[data-price]', from);
+    const pt = $('[data-price]', to);
+    if (pf && pt) count(pt, Number(pf.dataset.price), Number(pt.dataset.price));
+  };
+  /* The route is sticky at every width: compact it and give it a backdrop only while it is stuck
+     (CSS applies that state instantly). A scroll check (one rect read) runs only while the section is on screen. */
+  const list = $('[data-tablist]', root);
+  if (list && 'IntersectionObserver' in window) {
+    let sticky = false, top = 0, live = false;
+    const measure = () => { const cs = getComputedStyle(list); sticky = cs.position === 'sticky'; top = parseFloat(cs.top) || 0; };
+    /* Checked in the scroll event itself (it fires once per frame, before paint), so the class lands in the same frame. */
+    const onScroll = () => list.classList.toggle('is-stuck', sticky && list.getBoundingClientRect().top <= top + 0.5);
+    measure();
+    window.addEventListener('resize', () => { measure(); onScroll(); }, { passive: true });
+    new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === live) return;
+      live = e.isIntersecting;
+      if (live) { window.addEventListener('scroll', onScroll, { passive: true }); onScroll(); }
+      else { window.removeEventListener('scroll', onScroll); list.classList.remove('is-stuck'); }
+    }).observe(root);
+  }
+  const show = (i: number) => panels.forEach((p, k) => { p.hidden = k !== i; p.toggleAttribute('data-current', k === i); });
   const current = () => Math.max(0, tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'));
-  reveal(current(), false);
-  document.fonts?.ready.then(() => reveal(current(), false));
+  show(current());
+
+  /* First view: stamp the included lines of the fare on show, one by one. */
+  if (deck && !calm && 'IntersectionObserver' in window) {
+    deck.dataset.armed = '';
+    const io = new IntersectionObserver((es) => {
+      if (!es.some((e) => e.isIntersecting)) return;
+      io.disconnect();
+      if (!deck.hasAttribute('data-armed')) return;
+      rows(panels[current()]).filter((li) => li.dataset.state === 'on').forEach((li, k) => play(li, 'in', 90 * k, ['dv', 'df']));
+      deck.removeAttribute('data-armed');
+    }, { rootMargin: '0px 0px -18% 0px' });
+    $$('.pk__feats', deck).forEach((ul) => io.observe(ul));
+  }
+
+  /* Every fare spaces its lines evenly in the same list height, so a line can sit a little higher or lower
+     than in the previous fare: it glides there from where it was instead of jumping (FLIP, transform only). */
+  const glide = (panel: Element, from: number[]) => rows(panel).forEach((li, r) => {
+    const dy = (from[r] ?? 0) - li.getBoundingClientRect().top;
+    if (Math.abs(dy) < 1) return;
+    li.animate([{ transform: `translateY(${dy}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(0.22, 1, 0.36, 1)' });
+  });
   const select = (i: number, focus = false) => {
+    const prev = current();
+    const from = prev === i || calm ? [] : rows(panels[prev]).map((li) => li.getBoundingClientRect().top);
     tabs.forEach((t, k) => {
       const on = k === i;
       t.setAttribute('aria-selected', String(on));
       t.tabIndex = on ? 0 : -1;
-      panels[k].hidden = !on;
     });
+    show(i);
     root.style.setProperty('--pos', tabs[i].dataset.pos ?? '0');
+    root.style.setProperty('--idx', String(i));
     if (focus) tabs[i].focus({ preventScroll: true });
-    reveal(i, true);
+    if (prev === i || calm) return;
+    deck?.removeAttribute('data-armed');
+    compare(panels[prev], panels[i]);
+    glide(panels[i], from);
   };
   tabs.forEach((t, i) => {
     t.addEventListener('click', () => select(i));
@@ -136,22 +225,6 @@ $$('[data-tabs]').forEach((root) => {
       select(n, true);
     });
   });
-});
-
-/* Horizontal scrollers (packages comparison on phones): fade the edge only while more content follows */
-$$('[data-scroll-box]').forEach((box) => {
-  const sc = $('[data-scroll]', box);
-  if (!sc) return;
-  const update = () => {
-    const max = sc.scrollWidth - sc.clientWidth;
-    const x = Math.abs(sc.scrollLeft); // RTL scrollLeft runs negative
-    box.classList.toggle('can-scroll', max > 1);
-    box.classList.toggle('at-end', max > 1 && x >= max - 2);
-  };
-  sc.addEventListener('scroll', update, { passive: true });
-  window.addEventListener('resize', update, { passive: true });
-  update();
-  box.classList.add('is-ready');
 });
 
 /* Heavy motion, after first paint */

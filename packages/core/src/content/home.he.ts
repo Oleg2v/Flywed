@@ -146,6 +146,7 @@ export const HOME_HE = {
       compareCaption: 'מה כלול בכל חבילה',
       featured: 'מהמבוקשות',
       whatsIncluded: 'מה כלול',
+      routeHint: 'עברו בין החבילות על המסלול וראו מה משתנה',
       showAll: 'כל הפרטים',
     },
   },
