@@ -11,26 +11,26 @@ const flowers = Array.from({ length: 26 }, () => ({ a: rnd(), r: 7 + rnd() * 9, 
 ---
 <svg class="scene scene--sea" data-scene="sea" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="se-sky" x1="0" y1="0" x2="0" y2="1">
+    <linearGradient id="se-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="640">
       <stop offset="0" stop-color="#3b2a5a"/><stop offset="0.38" stop-color="#9b4f73"/><stop offset="0.66" stop-color="#ec8f63"/><stop offset="0.82" stop-color="#ffc98a"/>
     </linearGradient>
-    <linearGradient id="se-sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4f6e"/><stop offset="1" stop-color="#2b2145"/></linearGradient>
-    <linearGradient id="se-sand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0c995"/><stop offset="1" stop-color="#d9a066"/></linearGradient>
+    <linearGradient id="se-sea" gradientUnits="userSpaceOnUse" x1="0" y1="372" x2="0" y2="640"><stop offset="0" stop-color="#8a4f6e"/><stop offset="1" stop-color="#2b2145"/></linearGradient>
+    <linearGradient id="se-sand" gradientUnits="userSpaceOnUse" x1="0" y1="524.6" x2="0" y2="640"><stop offset="0" stop-color="#f0c995"/><stop offset="1" stop-color="#d9a066"/></linearGradient>
     <radialGradient id="se-sun" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#fff3d6"/><stop offset="0.55" stop-color="#ffd59a"/><stop offset="1" stop-color="#ffb070" stop-opacity="0"/></radialGradient>
-    <clipPath id="se-above"><rect width="800" height="372"/></clipPath>
+    <clipPath id="se-above"><rect x="-2000" y="-320" width="4800" height="692"/></clipPath>
     <linearGradient id="se-ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c8"/><stop offset="0.5" stop-color="#f2c47e"/><stop offset="1" stop-color="#c98a2e"/></linearGradient>
   </defs>
-  <rect width="800" height="640" fill="url(#se-sky)"/>
+  <rect x="-2000" y="-320" width="4800" height="1280" fill="url(#se-sky)"/>
   <g clip-path="url(#se-above)">
     <circle class="se-sun-glow" cx="400" cy="372" r="210" fill="url(#se-sun)"/>
     <circle class="se-sun" cx="400" cy="380" r="74" fill="#fff1d2"/>
   </g>
-  <rect y="372" width="800" height="268" fill="url(#se-sea)"/>
+  <rect x="-2000" y="372" width="4800" height="588" fill="url(#se-sea)"/>
   <g class="se-glints" fill="#ffe2b0">
     {glints.map((g) => <rect x={g.x.toFixed(1)} y={g.y.toFixed(1)} width={g.w.toFixed(1)} height="2.2" rx="1.1" opacity={g.o.toFixed(2)} />)}
   </g>
-  <path d="M0 540 C160 510 300 530 420 548 S680 560 800 530 V640 H0Z" fill="url(#se-sand)"/>
-  <path d="M0 540 C160 510 300 530 420 548 S680 560 800 530" fill="none" stroke="#fffaf2" stroke-opacity="0.7" stroke-width="3"/>
+  <path d="M-2000 540 C-1600 522 -1100 556 -800 535 C-560 515 -160 570 0 540 C160 510 300 530 420 548 S680 560 800 530 C920 500 1300 520 1600 540 C1900 558 2400 522 2800 540 V960 H-2000Z" fill="url(#se-sand)"/>
+  <path d="M-2000 540 C-1600 522 -1100 556 -800 535 C-560 515 -160 570 0 540 C160 510 300 530 420 548 S680 560 800 530 C920 500 1300 520 1600 540 C1900 558 2400 522 2800 540" fill="none" stroke="#fffaf2" stroke-opacity="0.7" stroke-width="3"/>
   <!-- arch -->
   <g class="se-arch">
     <path d="M560 600V330a90 90 0 0 1 180 0v270" fill="none" stroke="#fbf6ee" stroke-width="10" stroke-linecap="round"/>

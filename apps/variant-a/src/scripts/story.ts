@@ -13,11 +13,19 @@ gsap.registerPlugin(ScrollTrigger, MotionPathPlugin, DrawSVGPlugin);
 type Scene = 'prep' | 'takeoff' | 'flight' | 'landing' | 'townhall' | 'sea' | 'apostille' | 'married';
 interface Built { enter: gsap.core.Timeline; scrub: gsap.core.Timeline }
 
-function build(name: Scene, svg: SVGSVGElement, timerEl: HTMLElement | null): Built {
+function build(name: Scene, svg: SVGSVGElement, timerEl: HTMLElement | null, reduced: boolean): Built {
   const q = (s: string) => svg.querySelectorAll(s);
   const one = (s: string) => svg.querySelector(s)!;
   const enter = gsap.timeline({ paused: true, defaults: { ease: 'power3.out', duration: 0.9 } });
   const scrub = gsap.timeline({ paused: true, defaults: { ease: 'none', duration: 1 } });
+  // Reduced motion only ever shows a scrub's end state (progress(1)). Lines drawn with drawSVG and elements
+  // brought in with from() end in their authored state, so they get no tween there: these are the tweens that
+  // read computed styles when they start, and Safari can return stale values when they start in the same task
+  // as the jump to the end (the checklist ticks stayed undrawn). Everything else is set explicitly.
+  const motion = !reduced;
+  const draw = (target: Element | NodeListOf<Element>, vars: gsap.TweenVars, position: gsap.Position) => {
+    if (motion) scrub.fromTo(target, { drawSVG: '0%' }, { drawSVG: '100%', ...vars }, position);
+  };
 
   switch (name) {
     case 'prep':
@@ -25,18 +33,20 @@ function build(name: Scene, svg: SVGSVGElement, timerEl: HTMLElement | null): Bu
         .from(q('.pr-passport'), { y: 90, rotate: 30, autoAlpha: 0, transformOrigin: '50% 50%' }, '<0.1')
         .from(q('.pr-phone'), { y: 90, autoAlpha: 0 }, '<0.1')
         .from(q('.pr-check'), { y: 60, autoAlpha: 0 }, '<0.1');
-      scrub.from(q('.pr-bubble'), { autoAlpha: 0, scale: 0.7, y: 10, transformOrigin: '100% 0%', stagger: 0.5, duration: 0.4 })
-        .fromTo(q('.pr-tick'), { drawSVG: '0%' }, { drawSVG: '100%', stagger: 0.5, duration: 0.4 }, 0.2)
-        .from(q('.pr-doc'), { y: 40, duration: 1.2 }, 0);
+      if (motion) {
+        scrub.from(q('.pr-bubble'), { autoAlpha: 0, scale: 0.7, y: 10, transformOrigin: '100% 0%', stagger: 0.5, duration: 0.4 })
+          .from(q('.pr-doc'), { y: 40, duration: 1.2 }, 0);
+      }
+      draw(q('.pr-tick'), { stagger: 0.5, duration: 0.4 }, 0.2);
       break;
     case 'takeoff':
       enter.from(q('.to-sun, .to-sun-core'), { y: 80, duration: 1.6 })
         .from(q('.to-clouds'), { x: 60, autoAlpha: 0, duration: 1.4 }, 0);
       gsap.set(one('.to-plane'), { scale: 1.25, transformOrigin: '50% 50%' });
       scrub.to(one('.to-plane'), { motionPath: { path: one('.to-path') as SVGPathElement, align: one('.to-path') as SVGPathElement, alignOrigin: [0.5, 0.5], autoRotate: 180 }, scale: 0.42 })
-        .fromTo(one('.to-trail'), { drawSVG: '0%' }, { drawSVG: '100%' }, 0)
         .to(q('.to-sun, .to-sun-core'), { y: -40 }, 0)
         .to(q('.to-lights circle'), { opacity: 0.25, stagger: 0.02, duration: 0.3 }, 0);
+      draw(one('.to-trail'), {}, 0);
       break;
     case 'flight': {
       enter.from(q('.fl-pin--tlv'), { scale: 0, transformOrigin: '50% 50%', duration: 0.6 })
@@ -45,8 +55,8 @@ function build(name: Scene, svg: SVGSVGElement, timerEl: HTMLElement | null): Bu
       const path = one('.fl-path') as SVGPathElement;
       const t = { m: 0 };
       scrub.to(one('.fl-plane'), { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true } })
-        .fromTo(one('.fl-route'), { drawSVG: '0%' }, { drawSVG: '100%' }, 0)
         .to(t, { m: 60, onUpdate: () => { if (timerEl) timerEl.textContent = `00:${String(Math.round(t.m)).padStart(2, '0')}`.replace('00:60', '01:00'); } }, 0);
+      draw(one('.fl-route'), {}, 0);
       break;
     }
     case 'landing': {
@@ -54,17 +64,19 @@ function build(name: Scene, svg: SVGSVGElement, timerEl: HTMLElement | null): Bu
         .from(q('.la-pin'), { scale: 0, autoAlpha: 0, transformOrigin: '50% 50%', stagger: 0.08, duration: 0.5, ease: 'back.out(2)' }, 0.4);
       const path = one('.la-path') as SVGPathElement;
       gsap.set(one('.la-plane'), { scale: 1.3, transformOrigin: '50% 50%' });
-      scrub.to(one('.la-plane'), { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true }, scale: 0.55 })
-        .fromTo(one('.la-approach'), { drawSVG: '0%' }, { drawSVG: '100%' }, 0)
-        .to(one('.la-plane'), { autoAlpha: 0, duration: 0.08 }, 0.96);
+      // With motion the plane fades out once it has landed. The reduced-motion still keeps it on stage, on final
+      // approach between Limassol and Paphos (the end of the path would put it over the Paphos label).
+      scrub.to(one('.la-plane'), { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true, end: motion ? 1 : 0.82 }, scale: 0.55 });
+      if (motion) scrub.to(one('.la-plane'), { autoAlpha: 0, duration: 0.08 }, 0.96);
+      draw(one('.la-approach'), {}, 0);
       break;
     }
     case 'townhall':
       enter.from(q('.th-building'), { y: 40, autoAlpha: 0, duration: 1.1 })
         .from(q('.th-book'), { y: 60, autoAlpha: 0 }, 0.2);
-      scrub.fromTo(one('.th-sign--1'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.3 }, 0)
-        .fromTo(one('.th-sign--2'), { drawSVG: '0%' }, { drawSVG: '100%', duration: 0.3 }, 0.3)
-        .fromTo(one('.th-stamp'), { y: -620 }, { y: 0, duration: 0.14, ease: 'power2.in', immediateRender: true }, 0.62)
+      draw(one('.th-sign--1'), { duration: 0.3 }, 0);
+      draw(one('.th-sign--2'), { duration: 0.3 }, 0.3);
+      scrub.fromTo(one('.th-stamp'), { y: -620 }, { y: 0, duration: 0.14, ease: 'power2.in', immediateRender: true }, 0.62)
         .fromTo(one('.th-imprint'), { opacity: 0, scale: 1.25, transformOrigin: '50% 50%' }, { opacity: 0.92, scale: 1, duration: 0.06 }, 0.76)
         .to(one('.th-stamp'), { y: -620, rotate: 8, duration: 0.2, ease: 'power2.in' }, 0.8);
       break;
@@ -81,14 +93,15 @@ function build(name: Scene, svg: SVGSVGElement, timerEl: HTMLElement | null): Bu
         .from(q('.ap-form'), { x: 80, rotate: 16, autoAlpha: 0, transformOrigin: '50% 50%', duration: 1 }, 0.15)
         .from(q('.ap-seal'), { scale: 1.8, autoAlpha: 0, transformOrigin: '50% 50%', duration: 0.5, ease: 'back.out(2)' }, 0.8);
       const path = one('.ap-path') as SVGPathElement;
-      scrub.to(one('.ap-plane'), { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true } })
-        .fromTo(one('.ap-route'), { drawSVG: '0%' }, { drawSVG: '100%' }, 0);
+      scrub.to(one('.ap-plane'), { motionPath: { path, align: path, alignOrigin: [0.5, 0.5], autoRotate: true } });
+      draw(one('.ap-route'), {}, 0);
       break;
     }
     case 'married':
       enter.from(q('.ma-cert'), { scale: 0.88, y: 30, autoAlpha: 0, transformOrigin: '50% 50%', duration: 1.1 })
-        .from(q('.ma-confetti rect'), { y: -320, autoAlpha: 0, stagger: { each: 0.012, from: 'random' }, duration: 1.4, ease: 'power2.out' }, 0.1);
-      scrub.to(q('.ma-confetti'), { y: 60 }).to(q('.ma-mark'), { rotate: 8, transformOrigin: '50% 50%' }, 0);
+        .from(q('.ma-confetti rect'), { y: -320, autoAlpha: 0, stagger: { each: 0.012, from: 'random' }, duration: 1.4, ease: 'power2.out' }, 0.1)
+        .from(q('.ma-confetti-side rect'), { y: -320, autoAlpha: 0, stagger: { each: 0.012, from: 'random' }, duration: 1.4, ease: 'power2.out' }, 0.1);
+      scrub.to(q('.ma-confetti, .ma-confetti-side'), { y: 60 }).to(q('.ma-mark'), { rotate: 8, transformOrigin: '50% 50%' }, 0);
       break;
   }
   return { enter, scrub };
@@ -106,7 +119,13 @@ export function initStory(root: HTMLElement) {
   const dots = [...stage.querySelectorAll<HTMLElement>('[data-rail-dot]')];
   const chapters = [...root.querySelectorAll<HTMLElement>('[data-chapter]')];
   const built = new Map<string, Built>();
-  scenes.forEach((svg, name) => built.set(name, build(name as Scene, svg, timerValue)));
+  scenes.forEach((svg, name) => built.set(name, build(name as Scene, svg, timerValue, reduced)));
+  // Reduced motion has no entrances: revert them at once, so every element keeps its
+  // natural (final) state with no inline styles left. Jumping them to the end instead
+  // (progress(1)) is not safe: Safari can report a stale computed opacity of 0 for
+  // elements of a scene that was hidden a moment ago, and a from() tween then "ends"
+  // at that 0, leaving the scene's main subject invisible.
+  if (reduced) built.forEach((b) => b.enter.revert());
 
   let current = '';
   const activate = (i: number) => {
@@ -128,7 +147,6 @@ export function initStory(root: HTMLElement) {
       gsap.set(next, { autoAlpha: 1 });
       if (prev) gsap.set(prev, { autoAlpha: 0 });
       prev?.classList.remove('is-active');
-      b.enter.progress(1);
       b.scrub.progress(1);
       return;
     }
@@ -144,7 +162,7 @@ export function initStory(root: HTMLElement) {
   scenes.forEach((s, name) => { if (name !== 'prep') gsap.set(s, { autoAlpha: 0 }); });
   current = 'prep';
   dots[0]?.classList.add('is-active');
-  if (reduced) { built.get('prep')!.enter.progress(1); built.get('prep')!.scrub.progress(1); }
+  if (reduced) built.get('prep')!.scrub.progress(1);
   else built.get('prep')!.enter.play(0);
 
   // The current chapter is the last one whose start line has been crossed, read from the

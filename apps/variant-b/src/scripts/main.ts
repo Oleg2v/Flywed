@@ -1,5 +1,5 @@
 /**
- * Variant B entry. Small and dependency-free: mobile menu, dock, reveals,
+ * Variant B entry. Small and dependency-free: mobile menu, reveals,
  * the documents builder, packages selection, reviews carousel and the
  * "why" photo stack. GSAP/Lenis motion loads lazily after first paint.
  */
@@ -10,26 +10,9 @@ const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document
 const pad = (n: number) => String(n).padStart(2, '0');
 const io = (cb: IntersectionObserverCallback, opts?: IntersectionObserverInit) => new IntersectionObserver(cb, opts);
 
-/* ---------- Header menu + dock ---------- */
+/* ---------- Header menu ---------- */
 const header = $('[data-header]');
-const hero = $('[data-hero]');
-const dock = $('[data-dock]');
 let menuOpen = false;
-let pastHero = false;
-let atEnd = false;
-const syncDock = () => dock?.classList.toggle('is-on', pastHero && !atEnd && !menuOpen);
-
-if ('IntersectionObserver' in window) {
-  /* The dock appears once the section after the hero is on screen (or scrolled past) */
-  const after = hero?.nextElementSibling;
-  if (after) io(([e]) => { pastHero = e.isIntersecting || e.boundingClientRect.top < 0; syncDock(); }).observe(after);
-  const seen = new Set<Element>();
-  const endIO = io((es) => {
-    es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
-    atEnd = seen.size > 0; syncDock();
-  });
-  $$('[data-dock-hide]').forEach((el) => endIO.observe(el));
-} else dock?.classList.add('is-on');
 
 const toggle = $<HTMLButtonElement>('[data-menu-toggle]');
 const nav = $('[data-mobile-nav]');
@@ -41,7 +24,6 @@ function setMenu(open: boolean) {
   nav.hidden = !open;
   if (label) label.textContent = open ? label.dataset.close! : label.dataset.open!;
   document.documentElement.classList.toggle('menu-open', open);
-  syncDock();
   if (open) $<HTMLAnchorElement>('a', nav)?.focus();
 }
 toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
@@ -132,28 +114,27 @@ if (pk) {
   let sel = Math.max(0, cols.findIndex((c) => c.classList.contains('is-on')));
   const place = (i: number) => frame?.style.setProperty('--i', String(i));
   const measure = () => { if (legend) pk.style.setProperty('--lw', `${legend.getBoundingClientRect().width}px`); };
-  const select = (i: number, opts: { focus?: boolean; user?: boolean } = {}) => {
+  const select = (i: number, opts: { focus?: boolean } = {}) => {
     sel = i;
     cols.forEach((c, k) => c.classList.toggle('is-on', k === i));
     segs.forEach((b, k) => { b.setAttribute('aria-checked', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
     pk.style.setProperty('--sel', String(i));
     place(i);
     if (opts.focus) segs[i]?.focus();
-    if (opts.user) updateDock(cols[i]);
   };
   segs.forEach((b, i) => {
-    b.addEventListener('click', () => select(i, { user: true }));
+    b.addEventListener('click', () => select(i));
     b.addEventListener('keydown', (e) => {
       const rtl = document.documentElement.dir === 'rtl';
       const step = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1, ArrowDown: 1, ArrowUp: -1 }[e.key];
-      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); select(e.key === 'Home' ? 0 : segs.length - 1, { focus: true, user: true }); return; }
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); select(e.key === 'Home' ? 0 : segs.length - 1, { focus: true }); return; }
       if (step === undefined) return;
       e.preventDefault();
-      select((i + step + segs.length) % segs.length, { focus: true, user: true });
+      select((i + step + segs.length) % segs.length, { focus: true });
     });
   });
   cols.forEach((c, i) => {
-    c.addEventListener('click', (e) => { if (!(e.target as Element).closest('a')) select(i, { user: true }); });
+    c.addEventListener('click', (e) => { if (!(e.target as Element).closest('a')) select(i); });
     c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') place(i); });
     c.addEventListener('focusin', () => place(i));
   });
@@ -162,25 +143,6 @@ if (pk) {
   measure();
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(pk);
   select(sel);
-}
-
-/* Dock follows the chosen package */
-function updateDock(col?: HTMLElement) {
-  if (!dock || !col) return;
-  const name = $('.pk__name', col)?.textContent ?? '';
-  // "1,200 €" with a no-break space: in the RTL dock it reads like the other prices (€ on the visual left)
-  const amount = $('.pk__price .num', col)?.textContent?.trim() ?? '';
-  const cur = $('.pk__cur', col)?.textContent?.trim() ?? '';
-  const price = amount ? `${amount} ${cur}`.trim() : '';
-  const wa = $<HTMLAnchorElement>('.pk__cta a', col)?.href;
-  const n = $('[data-dock-name]', dock);
-  const p = $('[data-dock-price]', dock);
-  const w = $<HTMLAnchorElement>('[data-dock-wa]', dock);
-  if (n) n.textContent = name;
-  if (p) p.textContent = price;
-  if (w && wa) w.href = wa;
-  const link = $<HTMLAnchorElement>('[data-dock-pk]', dock);
-  if (link && col.id) link.setAttribute('href', `#${col.id}`);
 }
 
 /* ---------- Reviews carousel ---------- */

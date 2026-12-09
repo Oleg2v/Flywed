@@ -3,8 +3,8 @@
 import { GEO } from '../../content/geo.ts';
 import { STORY_HE } from '../../content/story.he.ts';
 // Crop the map: x 180..907, y 243..825 of the 1000-wide projection -> 800x640.
-// (Y0 keeps the TLV-PFO route vertically centred, so the short 44svh mobile stage,
-// which crops top and bottom, still shows both airports and their labels.)
+// (Y0 keeps the TLV-PFO route vertically centred; on phones Story.astro fits the box around
+// both airports and their labels into the short stage.)
 const k = 1.1;
 const X0 = 180, Y0 = 243;
 const T = `matrix(${k} 0 0 ${k} ${-X0 * k} ${-Y0 * k})`;
@@ -17,16 +17,19 @@ const P = STORY_HE.places;
 ---
 <svg class="scene scene--flight" data-scene="flight" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="fl-sea" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d6470"/><stop offset="1" stop-color="#123f49"/></linearGradient>
+    <linearGradient id="fl-sea" gradientUnits="userSpaceOnUse" gradientTransform="matrix(800 0 0 640 0 0)" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d6470"/><stop offset="1" stop-color="#123f49"/></linearGradient>
     <pattern id="fl-waves" width="46" height="20" patternUnits="userSpaceOnUse"><path d="M0 12c6-5 12-5 18 0s12 5 18 0" fill="none" stroke="#bfe0e2" stroke-opacity="0.16" stroke-width="1.4"/></pattern>
     <filter id="fl-land-sh"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0b2a31" flood-opacity="0.45"/></filter>
   </defs>
-  <rect class="fl-sea" width="800" height="640" fill="url(#fl-sea)"/>
-  <rect class="fl-waves" width="800" height="640" fill="url(#fl-waves)"/>
+  <rect class="fl-sea" x="-2000" y="-320" width="4800" height="1280" fill="url(#fl-sea)"/>
+  <rect class="fl-waves" x="-2000" y="-320" width="4800" height="1280" fill="url(#fl-waves)"/>
   <g transform={T} filter="url(#fl-land-sh)">
     <path d={GEO.land} fill="#ead9bf"/>
     <path d={GEO.cyprus} fill="#f2c47e"/>
   </g>
+  <!-- The map data stops at 38.6°E, inland (Syria, Jordan): keep the land going past that edge for the
+       wide phone stage, which can show the map beyond the viewBox. -->
+  <rect x={((GEO.width - X0) * k - 4).toFixed(1)} y="-400" width="3200" height="1600" fill="#ead9bf"/>
   <!-- Country names sit on land, clear of the pins, the route and the stage overlays
        (flight-time card top-right, clock pill bottom-right). "Cyprus" sits on the island's west half,
        above the Paphos label: on small phones (360 wide) the flight-time card reaches over the east half. -->

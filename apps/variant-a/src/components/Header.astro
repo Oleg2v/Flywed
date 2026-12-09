@@ -78,8 +78,14 @@ const waRu = whatsappUrl('ru', h.cta.russianMessage);
   .site-header__menu[aria-expanded="true"] :global(.i-open) { display: none; }
   .site-header__menu[aria-expanded="true"] :global(.i-close) { display: block; }
 
+  /* Height from the top rather than bottom: 0. In Safari the header's backdrop-filter (is-solid, always on while
+     the menu is open) makes the header the containing block of this fixed panel, so bottom: 0 meant the header's
+     own bottom edge and the panel collapsed to its padding, hiding the links and the WhatsApp buttons. Measured
+     from the viewport, the panel is the same in every browser. */
   .mobile-nav {
-    position: fixed; inset: var(--header-h) 0 0 0; background: var(--night); color: var(--paper);
+    position: fixed; inset: var(--header-h) 0 auto 0;
+    block-size: calc(100vh - var(--header-h)); block-size: calc(100dvh - var(--header-h));
+    background: var(--night); color: var(--paper);
     padding-block: 2rem 3rem; overflow-y: auto;
   }
   .mobile-nav[hidden] { display: none; }

@@ -19,17 +19,19 @@ const pins = [
   { key: 'nicosia', pt: at(GEO.poi.nicosia), label: P.nicosia, main: false, dx: 0, dy: -18 },
 ];
 const pfo = at(GEO.poi.pfo);
-const approach = `M${(pfo[0] + 380).toFixed(1)} ${(pfo[1] + 230).toFixed(1)} C${(pfo[0] + 220).toFixed(1)} ${(pfo[1] + 200).toFixed(1)} ${(pfo[0] + 60).toFixed(1)} ${(pfo[1] + 90).toFixed(1)} ${pfo[0].toFixed(1)} ${pfo[1].toFixed(1)}`;
+// Low over the sea along the south coast (below Limassol) and in to Paphos. It starts inside the area the
+// short phone stage shows (y < 525), so the plane is in view from the first moment of the chapter.
+const approach = `M${(pfo[0] + 390).toFixed(1)} ${(pfo[1] + 72).toFixed(1)} C${(pfo[0] + 260).toFixed(1)} ${(pfo[1] + 86).toFixed(1)} ${(pfo[0] + 110).toFixed(1)} ${(pfo[1] + 82).toFixed(1)} ${pfo[0].toFixed(1)} ${pfo[1].toFixed(1)}`;
 ---
 <svg class="scene scene--landing" data-scene="landing" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="la-sea" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#3a95a0"/><stop offset="1" stop-color="#17505c"/></radialGradient>
+    <radialGradient id="la-sea" gradientUnits="userSpaceOnUse" gradientTransform="matrix(800 0 0 640 0 0)" cx="0.5" cy="0.45" r="0.75"><stop offset="0" stop-color="#3a95a0"/><stop offset="1" stop-color="#17505c"/></radialGradient>
     <linearGradient id="la-land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9a3"/><stop offset="1" stop-color="#e9bd78"/></linearGradient>
     <filter id="la-sh"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0b2a31" flood-opacity="0.45"/></filter>
     <pattern id="la-waves" width="40" height="18" patternUnits="userSpaceOnUse"><path d="M0 10c5-4 10-4 15 0s10 4 15 0" fill="none" stroke="#e8f6f4" stroke-opacity="0.14" stroke-width="1.3"/></pattern>
   </defs>
-  <rect width="800" height="640" fill="url(#la-sea)"/>
-  <rect width="800" height="640" fill="url(#la-waves)"/>
+  <rect x="-2000" y="-320" width="4800" height="1280" fill="url(#la-sea)"/>
+  <rect x="-2000" y="-320" width="4800" height="1280" fill="url(#la-waves)"/>
   <circle class="la-sun" cx="650" cy="110" r="54" fill="#ffe2a6" opacity="0.9"/>
   <g class="la-island" filter="url(#la-sh)">
     <path transform={T} d={GEO.cyprus} fill="url(#la-land)" stroke="#fff7e8" stroke-width={(2 / k).toFixed(3)}/>

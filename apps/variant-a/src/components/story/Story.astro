@@ -98,12 +98,9 @@ const wa = whatsappUrl('he', h.hero.whatsappMessage);
     display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 1rem + 3vw, 5rem);
     width: min(100% - 2 * var(--gutter), var(--maxw)); margin-inline: auto;
   }
-  /* The sticky stage stops above the fixed bottom dock (60px pill + its bottom offset + a gap),
-     so the clock pill and the progress rail are never hidden behind it on short screens. */
   .story__stage {
-    --dock-space: calc(60px + max(14px, env(safe-area-inset-bottom)) + 12px);
     grid-column: 2; grid-row: 1; position: sticky; top: calc(var(--header-h) + 2.5vh);
-    block-size: calc(100svh - var(--header-h) - 2.5vh - var(--dock-space)); align-self: start;
+    block-size: calc(100svh - var(--header-h) - 5vh); align-self: start;
     /* The scenes are drawn for a ~5:4 stage and fill it with "slice". On tall screens (1920x1080,
        1280x1024, portrait tablets) the column is taller than wide and the sides were cropped (chat bubble
        and PASSPORT cut). The frame is therefore never taller than it is wide, and sits centred in the space. */
@@ -168,12 +165,60 @@ const wa = whatsappUrl('he', h.hero.whatsappMessage);
 
   @media (max-width: 979px) {
     .story__layout { grid-template-columns: 1fr; width: 100%; gap: 0; }
-    /* Full-bleed stage, 44svh on phones. On wide tablets and narrow desktop windows that is a very flat
-       strip (979x1100 was about 2:1) and the slice cropped the scenes top and bottom, so it grows to keep
-       the frame no flatter than about 1.65:1, but never past 52svh, which keeps room for the chapter text. */
-    .story__stage { grid-column: 1; grid-row: 1; top: var(--header-h); block-size: min(max(44svh, 100vw / 1.65), 52svh); z-index: 4; display: block; }
+    /* A short, wide strip under the header, so most of the phone screen is left for the chapter text.
+       The 180px floor gives way on short landscape screens (never more than 36svh there), so landscape keeps
+       more room for the text than the old 44svh stage did. */
+    .story__stage { grid-column: 1; grid-row: 1; top: var(--header-h); block-size: clamp(min(180px, 36svh), 32svh, 340px); z-index: 4; display: block; }
     .story__chapters { grid-column: 1; grid-row: 2; padding-inline: var(--gutter); }
-    .stage__frame { block-size: 100%; border-radius: 0; box-shadow: 0 18px 30px -18px rgb(30 27 46 / 0.45); }
+    .stage__frame { block-size: 100%; border-radius: 0; box-shadow: 0 18px 30px -18px rgb(30 27 46 / 0.45); container-type: size; }
+    /* The strip is much wider than the 800x640 scenes, so a plain "slice" crop would cut their subjects.
+       Instead each scene names a focus box (--fx --fy --fw --fh, in viewBox units) holding everything that
+       matters, text included, and is scaled so that box fits whole and as large as possible while staying
+       clear of the time pill in the bottom-right corner (inline-start in this RTL page). There are two ways
+       to do that and the larger fit wins: above a band as tall as the pill (--sa, --band), or beside a column
+       as wide as the pill (--sb, --side; wider for scenes with the flight-time card). --d is the room left
+       beside that column; when it is negative the box only fits above the band, and --under (huge then, 0
+       otherwise) moves it up by half the band and lets --ax centre it across the full width. The scene's
+       backgrounds, drawn from x -2000 to 2800 (far wider than the viewBox), fill whatever is left around the
+       box, even in the very wide, low landscape strip. */
+    .stage__frame :global(.scene) {
+      --band: 30px; --side: 120px; --ax: 0.5;
+      --sa: min(100cqw / var(--fw), (100cqh - var(--band)) / var(--fh));
+      --sb: min((100cqw - var(--side)) / var(--fw), 100cqh / var(--fh));
+      --s: max(var(--sa), var(--sb));
+      --d: calc(100cqw - var(--side) - var(--fw) * var(--s));
+      --under: calc(max(0px, -1 * var(--d)) * 1000);
+      inset: auto; overflow: visible; max-inline-size: none;
+      left: calc(min((100cqw - var(--fw) * var(--s)) * var(--ax), var(--d) + var(--under)) - var(--fx) * var(--s));
+      top: calc((100cqh - var(--fh) * var(--s)) / 2 - min(var(--band) / 2, var(--under)) - var(--fy) * var(--s));
+      inline-size: calc(800 * var(--s)); block-size: calc(640 * var(--s));
+    }
+    .stage__frame :global(.scene--prep) { --fx: 76; --fy: 63; --fw: 690; --fh: 458; --side: 157px; }
+    .stage__frame :global(.scene--takeoff) { --fx: 0; --fy: 205; --fw: 800; --fh: 395; }
+    .stage__frame :global(.scene--flight) { --fx: 184; --fy: 84; --fw: 442; --fh: 463; --ax: 0.2; --side: 218px; }
+    .stage__frame :global(.scene--landing) { --fx: 100; --fy: 128; --fw: 600; --fh: 397; }
+    .stage__frame :global(.scene--townhall) { --fx: 140; --fy: 96; --fw: 520; --fh: 514; }
+    .stage__frame :global(.scene--sea) { --fx: 76; --fy: 115; --fw: 670; --fh: 492; }
+    .stage__frame :global(.scene--apostille) { --fx: 76; --fy: 56; --fw: 646; --fh: 468; }
+    .stage__frame :global(.scene--married) { --fx: 180; --fy: 90; --fw: 440; --fh: 482; }
+    /* Phone layout of two scenes, so their focus box is less tall: the passport and the checklist sit a little
+       higher, the two documents move up under the flight path (the inner groups hold the layout, GSAP animates
+       the outer ones). The raised checklist would cover the last chat bubble's second line, so it shifts left
+       and the phone right; the strip is wide, so the wider box costs no scale. */
+    .stage__frame :global(.pr-passport > g) { transform: translate(118px, 292px) rotate(10deg); }
+    .stage__frame :global(.pr-phone > g) { transform: translate(530px, 70px) rotate(4deg); }
+    .stage__frame :global(.pr-check > g) { transform: translate(270px, 358px) rotate(2deg); }
+    .stage__frame :global(.ap-cert > g) { transform: translate(170px, 130px) rotate(-5deg); }
+    .stage__frame :global(.ap-form > g) { transform: translate(380px, 160px) rotate(4deg); }
+    /* Words inside the art, set larger on phones so they stay readable at the strip's scale. */
+    .stage__frame :global(.pr-bubble text) { font-size: 16px; }
+    .stage__frame :global(.pr-check text) { font-size: 20.5px; }
+    .stage__frame :global(.fl-pin text) { font-size: 21px; }
+    .stage__frame :global(.la-pin text) { font-size: 19.5px; }
+    .stage__frame :global(.la-pin--main text) { font-size: 24px; }
+    .stage__frame :global(.ap-labels) { font-size: 20px; }
+    .stage__frame :global(.ma-line) { font-size: 19.5px; }
+    .stage__frame :global(.ma-note) { font-size: 14px; }
     /* One column: each chapter is as tall as its text, with a calm gap to the next one
        (no forced 72svh blocks that left a third of the screen empty). */
     .chapter { min-block-size: 0; padding-block: clamp(2rem, 4.5svh, 3.5rem); align-items: start; }
@@ -182,12 +227,18 @@ const wa = whatsappUrl('he', h.hero.whatsappMessage);
     .chapter:first-child { min-block-size: 0; padding-block-start: 5svh; }
     .chapter:last-child { padding-block-end: 0; }
     .chapter__title { font-size: var(--fs-xl); }
-    /* A slimmer pill (tight line-height) low in the corner: on a 360-wide phone it covers far fewer of
-       the scene's units, so the TLV pin, the town-hall stamp and the apostille seal stay clear of it. */
-    .stage__clock { inset-block-end: 4%; padding: 0.35rem 0.8rem; line-height: 1.2; }
-    .stage__clock-time { font-size: 1rem; }
+    /* Overlays stay small: the clock pill sits in its own band at the bottom (no scene subject under it),
+       the flight-time card is a two-line chip in the corner the flight map leaves free. */
+    .stage__clock { inset-block-end: 5px; inset-inline-start: 8px; gap: 0.45rem; padding: 0.15rem 0.65rem; line-height: 1.35; }
+    .stage__clock-time { font-size: 0.85rem; }
+    .stage__clock-label { font-size: var(--fs-xs); }
     .stage__rail { display: none; }
-    .stage__timer { inset-block-start: 7%; }
+    .stage__timer {
+      inset-block-start: 8px; inset-inline-start: 8px; grid-template-columns: auto auto; align-items: baseline;
+      column-gap: 0.5rem; row-gap: 0; padding: 0.35rem 0.7rem 0.4rem; border-radius: 12px;
+    }
+    .stage__timer-value { font-size: 1.3rem; }
+    .stage__timer-note { grid-column: 1 / -1; }
   }
   @media (prefers-reduced-motion: reduce) {
     .stage__frame :global(.scene) { transition: none; }

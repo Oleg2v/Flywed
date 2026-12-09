@@ -4,12 +4,12 @@ const cols = [0, 1, 2, 3, 4, 5].map((i) => 236 + i * 66);
 ---
 <svg class="scene scene--townhall" data-scene="townhall" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="th-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9cc6d2"/><stop offset="1" stop-color="#f3e2c6"/></linearGradient>
+    <linearGradient id="th-sky" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="640"><stop offset="0" stop-color="#9cc6d2"/><stop offset="1" stop-color="#f3e2c6"/></linearGradient>
     <linearGradient id="th-col" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fbf1e0"/><stop offset="0.6" stop-color="#efdfc4"/><stop offset="1" stop-color="#d9c29d"/></linearGradient>
-    <linearGradient id="th-table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2a"/><stop offset="1" stop-color="#5a341b"/></linearGradient>
+    <linearGradient id="th-table" gradientUnits="userSpaceOnUse" x1="0" y1="430" x2="0" y2="640"><stop offset="0" stop-color="#7a4b2a"/><stop offset="1" stop-color="#5a341b"/></linearGradient>
     <filter id="th-sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#3a2410" flood-opacity="0.3"/></filter>
   </defs>
-  <rect width="800" height="640" fill="url(#th-sky)"/>
+  <rect x="-2000" y="-320" width="4800" height="1280" fill="url(#th-sky)"/>
   <!-- palms -->
   <g fill="#3f6b53"><path d="M150 330c-2-60 6-130 18-170l6 2c-10 44-14 110-12 168Z" fill="#7a5a3a"/><path d="M170 160c-40-14-80-4-104 20 34-10 70-12 100-2Z"/><path d="M172 160c10-36 40-60 76-62-30 16-52 38-66 66Z"/><path d="M170 162c-20-30-56-42-90-36 32 6 62 22 82 42Z"/><path d="M174 162c32-10 70-4 94 20-32-8-64-10-90-12Z"/></g>
   <g fill="#3f6b53" transform="translate(500 -10)"><path d="M150 330c-2-60 6-130 18-170l6 2c-10 44-14 110-12 168Z" fill="#7a5a3a"/><path d="M170 160c-40-14-80-4-104 20 34-10 70-12 100-2Z"/><path d="M172 160c10-36 40-60 76-62-30 16-52 38-66 66Z"/><path d="M174 162c32-10 70-4 94 20-32-8-64-10-90-12Z"/></g>
@@ -36,8 +36,8 @@ const cols = [0, 1, 2, 3, 4, 5].map((i) => 236 + i * 66);
     <g fill="#d7537a" opacity="0.9"><circle cx="210" cy="300" r="22"/><circle cx="228" cy="322" r="18"/><circle cx="196" cy="330" r="16"/><circle cx="592" cy="296" r="20"/><circle cx="574" cy="320" r="17"/><circle cx="606" cy="328" r="15"/></g>
   </g>
   <!-- table + register -->
-  <rect y="430" width="800" height="210" fill="url(#th-table)"/>
-  <rect y="430" width="800" height="8" fill="#93613a"/>
+  <rect x="-2000" y="430" width="4800" height="530" fill="url(#th-table)"/>
+  <rect x="-2000" y="430" width="4800" height="8" fill="#93613a"/>
   <g class="th-book" filter="url(#th-sh)">
     <path d="M150 600 L172 462 L400 476 L628 462 L650 600 L400 590Z" fill="#fffaf2"/>
     <path d="M400 476V590" stroke="#d9c7a7" stroke-width="2"/>

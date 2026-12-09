@@ -9,16 +9,27 @@ const confetti = Array.from({ length: 60 }, () => ({
   x: rnd() * 800, y: rnd() * 640, w: 5 + rnd() * 8, h: 3 + rnd() * 5, r: rnd() * 180,
   c: ['#f2c47e', '#d9a45b', '#fffaf2', '#e8a39a'][Math.floor(rnd() * 4)],
 }));
+// Confetti past both edges of the viewBox (own seed, the 60 above stay as they were): only the short,
+// wide phone stage shows it, on either side of the certificate.
+let s2 = 13;
+const rnd2 = () => ((s2 = (s2 * 16807) % 2147483647) / 2147483647);
+const side = Array.from({ length: 60 }, (_, i) => ({
+  x: i % 2 ? 800 + rnd2() * 400 : -400 + rnd2() * 400, y: rnd2() * 640, w: 5 + rnd2() * 8, h: 3 + rnd2() * 5, r: rnd2() * 180,
+  c: ['#f2c47e', '#d9a45b', '#fffaf2', '#e8a39a'][Math.floor(rnd2() * 4)],
+}));
 ---
 <svg class="scene scene--married" data-scene="married" viewBox="0 0 800 640" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <radialGradient id="ma-bg" cx="0.5" cy="0.4" r="0.8"><stop offset="0" stop-color="#4a2f5c"/><stop offset="1" stop-color="#15132a"/></radialGradient>
+    <radialGradient id="ma-bg" gradientUnits="userSpaceOnUse" gradientTransform="matrix(800 0 0 640 0 0)" cx="0.5" cy="0.4" r="0.8"><stop offset="0" stop-color="#4a2f5c"/><stop offset="1" stop-color="#15132a"/></radialGradient>
     <filter id="ma-sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#000" flood-opacity="0.4"/></filter>
     <linearGradient id="ma-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff0c8"/><stop offset="1" stop-color="#d9a45b"/></linearGradient>
   </defs>
-  <rect width="800" height="640" fill="url(#ma-bg)"/>
+  <rect x="-2000" y="-320" width="4800" height="1280" fill="url(#ma-bg)"/>
   <g class="ma-confetti">
     {confetti.map((c) => <rect x={c.x.toFixed(1)} y={c.y.toFixed(1)} width={c.w.toFixed(1)} height={c.h.toFixed(1)} rx="1" fill={c.c} transform={`rotate(${c.r.toFixed(0)} ${c.x.toFixed(1)} ${c.y.toFixed(1)})`} opacity="0.9" />)}
+  </g>
+  <g class="ma-confetti-side">
+    {side.map((c) => <rect x={c.x.toFixed(1)} y={c.y.toFixed(1)} width={c.w.toFixed(1)} height={c.h.toFixed(1)} rx="1" fill={c.c} transform={`rotate(${c.r.toFixed(0)} ${c.x.toFixed(1)} ${c.y.toFixed(1)})`} opacity="0.9" />)}
   </g>
   <g class="ma-cert" filter="url(#ma-sh)">
     <rect x="190" y="100" width="420" height="460" rx="8" fill="#fffaf0"/>
@@ -32,10 +43,10 @@ const confetti = Array.from({ length: 60 }, () => ({
     <text x="400" y="252" text-anchor="middle" class="svg-display" font-size="32" font-weight="700" fill="#1e1b2e" direction="rtl">{C.title}</text>
     <text x="400" y="276" text-anchor="middle" class="svg-ui" font-size="12" fill="#625a70" letter-spacing="3">MARRIAGE CERTIFICATE</text>
     <text x="400" y="352" text-anchor="middle" class="svg-display ma-names" font-size="40" font-weight="700" fill="#b0441f" direction="rtl"><tspan data-name="1">{B.default1}</tspan> &amp; <tspan data-name="2">{B.default2}</tspan></text>
-    <text x="400" y="392" text-anchor="middle" class="svg-ui" font-size="17" fill="#39344e" direction="rtl">{C.line}</text>
+    <text x="400" y="392" text-anchor="middle" class="svg-ui ma-line" font-size="17" fill="#39344e" direction="rtl">{C.line}</text>
     <path d="M260 470h106M434 470h106" stroke="#1e1b2e" stroke-opacity="0.3"/>
     <!-- seal: dark ink on the gold disc (light text on #d9a45b was about 2:1), with the inner ring wide enough to hold it -->
     <g transform="translate(400 470)"><circle r="34" fill="#d9a45b"/><circle r="26" fill="none" stroke="#fffaf0" stroke-width="1.5"/><text y="4" text-anchor="middle" class="svg-ui" font-size="9" font-weight="700" fill="#1e1b2e" direction="rtl">{C.apostille}</text></g>
-    <text x="400" y="526" text-anchor="middle" class="svg-ui" font-size="11" fill="#625a70" direction="rtl">{C.note}</text>
+    <text x="400" y="526" text-anchor="middle" class="svg-ui ma-note" font-size="11" fill="#625a70" direction="rtl">{C.note}</text>
   </g>
 </svg>
