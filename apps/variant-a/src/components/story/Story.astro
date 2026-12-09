@@ -195,7 +195,7 @@ const wa = whatsappUrl('he', h.hero.whatsappMessage);
     }
     .stage__frame :global(.scene--prep) { --fx: 76; --fy: 63; --fw: 690; --fh: 458; --side: 157px; }
     .stage__frame :global(.scene--takeoff) { --fx: 0; --fy: 205; --fw: 800; --fh: 395; }
-    .stage__frame :global(.scene--flight) { --fx: 184; --fy: 84; --fw: 442; --fh: 463; --ax: 0.2; --side: 218px; }
+    .stage__frame :global(.scene--flight) { --fx: 176; --fy: 84; --fw: 450; --fh: 475; --ax: 0.2; --side: 218px; }
     .stage__frame :global(.scene--landing) { --fx: 100; --fy: 128; --fw: 600; --fh: 397; }
     .stage__frame :global(.scene--townhall) { --fx: 140; --fy: 96; --fw: 520; --fh: 514; }
     .stage__frame :global(.scene--sea) { --fx: 76; --fy: 115; --fw: 670; --fh: 492; }
@@ -209,7 +209,9 @@ const wa = whatsappUrl('he', h.hero.whatsappMessage);
     .stage__frame :global(.pr-phone > g) { transform: translate(530px, 70px) rotate(4deg); }
     .stage__frame :global(.pr-check > g) { transform: translate(270px, 358px) rotate(2deg); }
     .stage__frame :global(.ap-cert > g) { transform: translate(170px, 130px) rotate(-5deg); }
-    .stage__frame :global(.ap-form > g) { transform: translate(380px, 160px) rotate(4deg); }
+    .stage__frame :global(.ap-form > g) { transform: translate(428px, 160px) rotate(4deg); }
+    /* The landing map's sun sits above the focus box, so the low strip only shows a sliver of it at its top edge. */
+    .stage__frame :global(.la-sun) { display: none; }
     /* Words inside the art, set larger on phones so they stay readable at the strip's scale. */
     .stage__frame :global(.pr-bubble text) { font-size: 16px; }
     .stage__frame :global(.pr-check text) { font-size: 20.5px; }

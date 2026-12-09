@@ -52,5 +52,8 @@ const h = getHome('he');
   }
   .cta .btn--ghost { --btn-bg: rgb(30 27 46 / 0.78); --btn-fg: var(--paper); box-shadow: none; backdrop-filter: blur(6px); }
   .cta .btn--ghost:hover { --btn-bg: var(--ink); }
+  /* focus rings that read on the night gradient and on the warm horizon */
+  .cta__actions a:focus-visible { outline-color: var(--gold-light); }
+  .cta__ig:focus-visible { outline-color: var(--ink); }
   .cta__ig { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.5rem; font-weight: 500; text-underline-offset: 4px; color: var(--ink); margin-block-start: 0.6rem; }
 </style>

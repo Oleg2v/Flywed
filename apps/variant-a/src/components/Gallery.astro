@@ -51,6 +51,7 @@ const photos = keys.map((k) => PHOTOS[k]);
   .gal__item.is-portrait :global(img) { aspect-ratio: 3 / 4; }
   .gal__item.is-landscape :global(img) { aspect-ratio: 3 / 2; }
   .gal__note { margin-block-start: 1rem; font-size: var(--fs-sm); color: color-mix(in oklab, var(--paper) 65%, transparent); }
+  .gal__viewport:focus-visible { outline-color: var(--gold-light); } /* on the ink band */
   .has-pin .gal__viewport { overflow: visible; scroll-snap-type: none; }
   @media (max-width: 760px) {
     .gal__item :global(img) { block-size: auto; }

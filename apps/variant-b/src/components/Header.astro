@@ -70,7 +70,11 @@ const waRu = whatsappUrl('ru', h.cta.russianMessage);
     .hd__progress { animation: prog linear both; animation-timeline: scroll(root); }
     @keyframes prog { to { transform: scaleX(1); } }
   }
-  .mnav { border-block-start: 1px solid var(--line); background: var(--paper); max-block-size: calc(100svh - var(--header-h)); overflow: auto; }
+  /* The open panel runs from under the bar to the bottom of the screen (less the header's 1px bottom border). */
+  .mnav {
+    border-block-start: 1px solid var(--line); background: var(--paper); overflow: auto;
+    block-size: calc(100vh - var(--header-h) - 1px); block-size: calc(100dvh - var(--header-h) - 1px);
+  }
   .mnav__list { padding-block: 1rem; }
   .mnav__list a { display: flex; align-items: baseline; gap: 0.8rem; padding-block: 0.65rem; font-size: var(--fs-xl); font-weight: 800; font-stretch: 72%; text-decoration: none; border-block-end: 1px solid var(--line); }
   .mnav__list .num { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; color: var(--red-ink); }

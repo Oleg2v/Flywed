@@ -118,6 +118,7 @@ const stars = Array.from({ length: 70 }, () => ({ x: rnd() * 1600, y: rnd() * 52
   .hero__ctas .btn--ghost { --btn-fg: var(--paper); }
   .hero__ctas .btn--ghost:hover { --btn-bg: var(--paper); --btn-fg: var(--ink); }
   .hero__ctas .btn--ghost svg { transform: none; }
+  .hero__ctas a:focus-visible { outline-color: var(--gold-light); } /* the terra ring is lost on the night sky */
   .hero__pass { animation: passIn 1.3s 0.2s var(--ease-out) both; }
   @keyframes passIn { from { opacity: 0; transform: translateY(40px); } }
   .hero__pass > :global(.pass) { rotate: -2.2deg; }
