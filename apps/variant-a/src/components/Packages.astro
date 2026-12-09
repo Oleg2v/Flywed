@@ -2,8 +2,9 @@
 /**
  * Packages as one boarding pass that changes fare along the route.
  * The fare's "what's included" list always runs through every comparison row
- * (COMPARE_ROWS) in the same order and place, so switching fares is the
- * comparison: unchanged lines stay still, new inclusions get stamped,
+ * (COMPARE_ROWS) in the same order, evenly spaced in one list height shared by
+ * all fares, so switching fares is the comparison: text that is the same stays
+ * still (a line only glides if its place moves), new inclusions get stamped,
  * dropped ones are voided. Each line's fine print carries the package's own
  * wording (p.items), so nothing from either source is lost.
  */
@@ -100,13 +101,13 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <span class="pk__sheet pk__sheet--a" aria-hidden="true"></span>
             <span class="pk__sheet pk__sheet--b" aria-hidden="true"></span>
 
-            <div class="pk__head" data-head>
+            <div class="pk__head">
               <p class="pk__kicker">
-                <span class="pk__venue">{t(p.venue, 'he')}</span>
-                <span class="pk__fare" aria-hidden="true" lang="en">FARE {pad(i + 1)}/{pad(PACKAGES.length)}</span>
+                <span class="pk__venue" data-diff>{t(p.venue, 'he')}</span>
+                <span class="pk__fare" aria-hidden="true" lang="en" data-diff>FARE {pad(i + 1)}/{pad(PACKAGES.length)}</span>
               </p>
-              <h3 class="pk__name">{t(p.name, 'he')}</h3>
-              <p class="pk__tagline">{t(p.tagline, 'he')}</p>
+              <h3 class="pk__name" data-diff>{t(p.name, 'he')}</h3>
+              <p class="pk__tagline" data-diff>{t(p.tagline, 'he')}</p>
             </div>
 
             <div class="pk__buy">
@@ -130,10 +131,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
             <p class="pk__list-title"><span>{L.whatsIncluded}</span></p>
             <ul class="pk__feats" role="list">
               {rows.map((r) => (
-                <li
-                  class="pk__feat" data-row={r.id} data-state={r.on ? 'on' : 'off'} data-key={r.key ? '' : undefined}
-                  data-sig={`${r.on}|${r.value}|${r.fine}`}
-                >
+                <li class="pk__feat" data-row={r.id} data-state={r.on ? 'on' : 'off'} data-key={r.key ? '' : undefined}>
                   <span class="pk__stamp" aria-hidden="true">{r.on && <Icon name="check" size={16} />}</span>
                   <span class="pk__feat-label"><span>{r.label}</span><span class="sr-only">:</span></span>
                   <span class="pk__feat-val">{r.value}</span>
@@ -141,7 +139,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                 </li>
               ))}
               {extra.map((text) => (
-                <li class="pk__feat" data-row={`extra-${text}`} data-state="on" data-sig={`true|${text}`}>
+                <li class="pk__feat" data-row={`extra-${text}`} data-state="on">
                   <span class="pk__stamp" aria-hidden="true"><Icon name="check" size={16} /></span>
                   <span class="pk__feat-label"><span>{text}</span><span class="sr-only">:</span></span>
                   <span class="pk__feat-val">{L.included}</span>
@@ -165,30 +163,55 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pk__fares { --pos: 50; --idx: 2; --n: 5; }
 
   /* ---------- Route: the price selector (desktop: stops sit at their price on the line) ---------- */
-  .pk__route { position: relative; display: block; block-size: 150px; margin-inline: clamp(2.5rem, 5vw, 5rem); margin-block-end: 2rem; }
-  .pk__line { position: absolute; inset-inline: 0; top: 46px; block-size: 2px; background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--ink) 35%, transparent) 0 6px, transparent 6px 12px); }
-  .pk__line-fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: calc(var(--pos) * 1%); background: var(--terra); transition: inline-size 0.8s var(--ease-out); }
+  /* At every width the route sticks under the site header while the ticket is in view, so the fare can be
+     changed while reading the list. Stuck, only the prices and the line stay, on a full-width band: clip-path
+     changes neither layout nor height, and lets taps through below. Becoming stuck is instant (no transition),
+     so the stop names never show over the ticket; only the way back (unsticking) is animated. */
+  .pk__route {
+    --rt: 0.6rem; /* room above the prices, also under the header while stuck */
+    --vis: calc(var(--rt) + 74px); /* prices + line + plane: what stays visible while stuck */
+    position: sticky; top: var(--header-h); z-index: 3;
+    display: block; block-size: calc(var(--rt) + 94px);
+    margin-inline: clamp(2.5rem, 5vw, 5rem); margin-block-end: 1.5rem;
+    clip-path: inset(-1rem -100vmax 0); transition: clip-path 0.35s var(--ease-out);
+  }
+  .pk__route::before {
+    content: ""; position: absolute; inset-block-start: 0; inset-inline: calc(50% - 50vw); block-size: var(--vis);
+    z-index: -1; pointer-events: none; opacity: 0; background: var(--paper);
+    box-shadow: inset 0 -1px 0 var(--line); transition: opacity 0.3s;
+  }
+  .pk__route.is-stuck { clip-path: inset(-1rem -100vmax calc(100% - var(--vis))); transition: none; }
+  .pk__route.is-stuck::before { opacity: 1; transition: none; }
+  .pk__route.is-stuck .pk__stop-name { opacity: 0; transition: none; }
+  /* --at: where the plane is along the line, 0-100. The fill and the plane move with transforms only
+     (1cqi = 1% of the line's width), so their travel is never a layout change. */
+  .pk__line { --at: var(--pos); container-type: inline-size; position: absolute; inset-inline: 0; top: calc(46px + var(--rt)); block-size: 2px; background: repeating-linear-gradient(90deg, color-mix(in oklab, var(--ink) 35%, transparent) 0 6px, transparent 6px 12px); }
+  .pk__line-fill { position: absolute; inset: 0; background: var(--terra); transform-origin: left; scale: calc(var(--at) / 100) 1; transition: scale 0.8s var(--ease-out); }
+  :global([dir="rtl"]) .pk__line-fill { transform-origin: right; }
   .pk__plane {
-    position: absolute; top: 50%; inset-inline-start: calc(var(--pos) * 1%); translate: 50% -50%; color: var(--terra);
-    transition: inset-inline-start 0.8s var(--ease-out); display: grid; place-items: center;
+    position: absolute; top: 50%; inset-inline-start: 0; translate: calc(50% - var(--at) * 1cqi) -50%; color: var(--terra);
+    transition: translate 0.8s var(--ease-out); display: grid; place-items: center;
     inline-size: 44px; block-size: 44px; border-radius: 50%; background: var(--paper); box-shadow: var(--shadow-1);
   }
   /* The icon points right; in RTL the route runs right -> left, so the plane must face left (toward the dashed, upcoming part). */
   :global([dir="rtl"]) .pk__plane :global(svg) { transform: scaleX(-1); }
   .pk__stop {
-    position: absolute; top: 0; inset-inline-start: calc(var(--x) * 1%); translate: 50% 0; background: none; border: 0; padding: 0;
+    position: absolute; top: var(--rt); inset-inline-start: calc(var(--x) * 1%); translate: 50% 0; background: none; border: 0; padding: 0;
     display: grid; justify-items: center; gap: 0.35rem; inline-size: 9.5rem; text-align: center; color: var(--ink);
   }
   :global([dir="ltr"]) .pk__stop { translate: -50% 0; }
-  :global([dir="ltr"]) .pk__plane { translate: -50% -50%; }
+  :global([dir="ltr"]) .pk__plane { translate: calc(var(--at) * 1cqi - 50%) -50%; }
   .pk__stop-price { order: -1; font-family: var(--font-display); font-weight: 700; font-size: var(--fs-lg); line-height: 1; block-size: 30px; display: grid; align-items: end; white-space: nowrap; transition: color 0.3s; }
   .pk__stop-dot { inline-size: 18px; block-size: 18px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); margin-block: 3px 6px; transition: transform 0.3s var(--ease-out), background-color 0.3s; }
-  .pk__stop-name { font-size: var(--fs-sm); color: var(--muted); font-weight: 500; line-height: 1.3; }
+  .pk__stop-name { font-size: var(--fs-sm); color: var(--muted); font-weight: 500; line-height: 1.3; transition: opacity 0.2s; }
   .pk__stop[aria-selected="true"] .pk__stop-price { color: var(--terra); }
   .pk__stop[aria-selected="true"] .pk__stop-name { color: var(--ink); font-weight: 600; }
   .pk__stop:hover .pk__stop-dot { transform: scale(1.2); }
+  /* While stuck, the lower part of a stop is clipped away: ring the price instead, so the focus ring stays whole. */
+  .pk__route.is-stuck .pk__stop:focus-visible { outline-color: transparent; }
+  .pk__route.is-stuck .pk__stop:focus-visible .pk__stop-price { outline: 3px solid var(--terra); outline-offset: 4px; border-radius: 6px; }
   .pk__stop[aria-selected="true"] .pk__stop-dot { opacity: 0; }
-  .pk__hint { text-align: center; font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.04em; color: var(--muted); margin-block-end: 1.4rem; }
+  .pk__hint { text-align: center; font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0.04em; color: var(--muted); margin-block-end: 0.7rem; }
   /* Without JS the stops cannot switch anything: every fare is printed below instead. */
   :global(html:not(.js)) .pk__route, :global(html:not(.js)) .pk__hint { display: none; }
 
@@ -203,7 +226,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     --is: 0%; --ie: 100%;
     /* phone template */
     --cols: [s] var(--pad) [c-s] minmax(0, 1fr) [c-e] var(--pad) [e];
-    --tpl: [top] var(--pad) [head] auto [buy] auto [buy-e] var(--pad) [perf] calc(var(--pad) * 0.9) [title] auto [f] repeat(var(--rows), auto) [f-e] calc(var(--pad) * 0.9) [code] auto [code-e] var(--pad) [bottom];
+    --tpl: [top] var(--pad) [head] auto [buy] auto [buy-e] var(--pad) [perf] calc(var(--pad) * 0.9) [title] auto [f] auto [f-e] calc(var(--pad) * 0.9) [code] auto [code-e] var(--pad) [bottom];
     display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.5rem;
   }
   :global([dir="rtl"]) .pk__deck { --is: 100%; --ie: 0%; }
@@ -213,7 +236,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
     border-radius: var(--radius); outline-offset: 6px;
   }
   /* With JS, all fares share one grid cell: the deck is as tall as the tallest fare (no shift when switching),
-     and with subgrid every line sits on the same row track in every fare. */
+     and with subgrid the head, price, list and stub start at the same place in every fare. */
   :global(.js) .pk__deck { gap: 0; }
   :global(.js) .pk__ticket { grid-area: 1 / 1; }
   :global(.js) .pk__ticket:not([data-current]) { visibility: hidden; }
@@ -279,30 +302,38 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pk__barcode { inline-size: 7.5rem; block-size: 2.1rem; transform-origin: var(--is) 50%; }
   .pk__bar-code { font-size: 0.66rem; letter-spacing: 0.18em; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-  /* What's included: every comparison row, always in the same place */
+  /* What's included: every comparison row, always in the same order */
   .pk__list-title { grid-column: c-s / c-e; grid-row: title; display: flex; align-items: center; gap: 0.8rem; font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.08em; color: var(--muted); margin-block-end: 0.3rem; }
   .pk__list-title::after { content: ""; flex: 1; border-block-start: 1px solid var(--line); }
+  /* The list fills one track as tall as the longest fare's list. Its rows stretch by the same amount and
+     each line is centred in its row, so the spacing is even in every fare and the ticket never changes height. */
   .pk__feats {
     grid-column: c-s / c-e; grid-row: f / f-e; display: grid; grid-auto-flow: column;
-    grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--rows), auto); grid-template-rows: subgrid;
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--rows), auto); align-content: stretch;
     column-gap: calc(var(--pad) * 1.4);
   }
+  /* Label, a dotted leader, then the value (lighter and smaller), so the two never read as one phrase. */
   .pk__feat {
     --r: -6deg;
-    display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; grid-template-areas: "mark label val" ". fine fine";
-    column-gap: 0.75rem; align-items: center; align-content: start; padding-block: 0.72rem; border-block-end: 1px dashed var(--line);
+    display: grid; grid-template-columns: 30px auto minmax(1rem, 1fr) auto;
+    grid-template-areas: "mark label lead val" ". fine fine fine";
+    column-gap: 0.55rem; align-items: center; align-content: center; padding-block: 0.66rem; border-block-end: 1px dashed var(--line);
+  }
+  .pk__feat::after {
+    content: ""; grid-area: lead; align-self: end; align-self: last baseline; block-size: 0.6em; margin-block-end: 0.2em;
+    border-block-end: 2px dotted color-mix(in oklab, var(--ink) 30%, transparent);
   }
   .pk__feat:nth-child(3n + 2) { --r: 5deg; }
   .pk__feat:nth-child(3n) { --r: -2deg; }
   .pk__stamp {
-    grid-area: mark; position: relative; inline-size: 28px; block-size: 28px; border-radius: 50%;
+    grid-area: mark; position: relative; margin-inline-end: 0.2rem; inline-size: 28px; block-size: 28px; border-radius: 50%;
     display: grid; place-items: center; color: var(--terra); rotate: var(--r);
     box-shadow: inset 0 0 0 1.75px currentColor; background: color-mix(in oklab, var(--terra) 7%, transparent);
   }
   .pk__stamp::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 1.5px solid currentColor; opacity: 0; pointer-events: none; }
-  .pk__feat-label { grid-area: label; font-weight: 500; line-height: 1.35; color: var(--ink); }
+  .pk__feat-label { grid-area: label; align-self: last baseline; font-weight: 600; line-height: 1.35; color: var(--ink); }
   .pk__feat-label > span:first-child { background: linear-gradient(currentColor, currentColor) var(--is) 58% / 0% 1.5px no-repeat; }
-  .pk__feat-val { grid-area: val; text-align: end; font-weight: 600; line-height: 1.3; color: var(--ink); max-inline-size: 11rem; text-wrap: balance; }
+  .pk__feat-val { grid-area: val; align-self: last baseline; text-align: end; font-size: var(--fs-sm); font-weight: 400; line-height: 1.3; color: var(--ink-2); max-inline-size: 11rem; text-wrap: balance; }
   .pk__feat-fine { grid-area: fine; font-size: var(--fs-xs); color: var(--muted); line-height: 1.45; margin-block-start: 0.2rem; }
 
   .pk__feat[data-key] .pk__stamp { color: var(--ink); background: var(--gold); box-shadow: inset 0 0 0 1.75px var(--gold-deep); }
@@ -312,6 +343,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pk__feat[data-state="off"] .pk__stamp { color: var(--muted); background: none; box-shadow: none; border: 1.5px dashed color-mix(in oklab, var(--ink) 34%, transparent); rotate: 0deg; }
   .pk__feat[data-state="off"] .pk__stamp::before { content: ""; inline-size: 10px; block-size: 1.5px; background: currentColor; }
   .pk__feat[data-state="off"] .pk__feat-label { color: var(--muted); font-weight: 400; }
+  .pk__feat[data-state="off"]::after { border-block-end-color: color-mix(in oklab, var(--ink) 16%, transparent); }
   .pk__feat[data-state="off"] .pk__feat-label > span:first-child { background-size: 100% 1.5px; background-image: linear-gradient(color-mix(in oklab, var(--muted) 55%, transparent), color-mix(in oklab, var(--muted) 55%, transparent)); }
   .pk__feat[data-state="off"] .pk__feat-val {
     font-size: var(--fs-xs); font-weight: 600; color: var(--muted); padding: 0.15rem 0.6rem; border-radius: 999px;
@@ -324,17 +356,15 @@ const pad = (n: number) => String(n).padStart(2, '0');
   .pk__feat[data-anim="in"] .pk__stamp { animation: pkStamp 0.62s var(--d, 0ms) cubic-bezier(0.3, 0.7, 0.3, 1) both; }
   .pk__feat[data-anim="in"] .pk__stamp::after { animation: pkInk 0.7s calc(var(--d, 0ms) + 0.28s) ease-out both; }
   .pk__feat[data-anim="in"] .pk__feat-label { animation: pkLit 0.5s var(--d, 0ms) ease-out both; }
-  .pk__feat[data-anim="in"] .pk__feat-val,
-  .pk__feat[data-anim="swap"] .pk__feat-val { animation: pkFlap 0.5s calc(var(--d, 0ms) + 0.12s) var(--ease-out) both; }
-  .pk__feat[data-anim="in"] .pk__feat-fine,
-  .pk__feat[data-anim="swap"] .pk__feat-fine { animation: pkFade 0.5s calc(var(--d, 0ms) + 0.2s) ease-out both; }
+  /* data-anim on a line says how its state changed (in / out); data-dv and data-df mark a value or fine print
+     whose text changed. A part whose text is the same in both fares does not move. */
+  .pk__feat[data-anim][data-dv] .pk__feat-val { animation: pkFlap 0.5s calc(var(--d, 0ms) + 0.12s) var(--ease-out) both; }
+  .pk__feat[data-anim][data-df] .pk__feat-fine { animation: pkFade 0.5s calc(var(--d, 0ms) + 0.2s) ease-out both; }
   .pk__feat[data-anim="out"] .pk__stamp { animation: pkFade 0.4s var(--d, 0ms) ease-out both; }
   .pk__feat[data-anim="out"] .pk__feat-label { animation: pkDim 0.5s var(--d, 0ms) ease-out both; }
   .pk__feat[data-anim="out"] .pk__feat-label > span:first-child { animation: pkStrike 0.45s calc(var(--d, 0ms) + 0.1s) var(--ease-out) both; }
-  .pk__feat[data-anim="out"] .pk__feat-val { animation: pkFlap 0.45s calc(var(--d, 0ms) + 0.2s) var(--ease-out) both; }
-  .pk__head[data-anim] > * { animation: pkRise 0.55s var(--ease-out) both; }
-  .pk__head[data-anim] > :nth-child(2) { animation-delay: 0.05s; }
-  .pk__head[data-anim] > :nth-child(3) { animation-delay: 0.1s; }
+  .pk__feat[data-anim="out"][data-dv] .pk__feat-val { animation-delay: calc(var(--d, 0ms) + 0.2s); }
+  .pk__head [data-anim] { animation: pkRise 0.55s var(--d, 0ms) var(--ease-out) both; }
   .pk__bar[data-anim] svg { animation: pkScan 0.6s var(--ease-out) both; }
   @keyframes pkStamp {
     0% { opacity: 0; transform: scale(2.3) rotate(-24deg); }
@@ -358,18 +388,18 @@ const pad = (n: number) => String(n).padStart(2, '0');
   @media (min-width: 640px) {
     .pk__deck {
       --cols: [s] var(--pad) [c-s] minmax(0, 1fr) [mid] minmax(0, 1fr) [c-e] var(--pad) [e];
-      --tpl: [top] var(--pad) [head] auto [buy-e] var(--pad) [perf] calc(var(--pad) * 0.9) [title] auto [f] repeat(var(--rows2), auto) [f-e] calc(var(--pad) * 0.9) [code] auto [code-e] var(--pad) [bottom];
+      --tpl: [top] var(--pad) [head] auto [buy-e] var(--pad) [perf] calc(var(--pad) * 0.9) [title] auto [f] auto [f-e] calc(var(--pad) * 0.9) [code] auto [code-e] var(--pad) [bottom];
     }
     .pk__head { grid-column: c-s / mid; grid-row: head / buy-e; padding-inline-end: var(--pad); }
     .pk__buy { grid-column: mid / c-e; grid-row: head / buy-e; margin-block-start: 0; justify-content: flex-end; }
-    .pk__feats { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows2), auto); grid-template-rows: subgrid; }
+    .pk__feats { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(var(--rows2), auto); }
   }
 
   /* ---------- Desktop: a wide pass with a tear-off stub (price and CTA) ---------- */
   @media (min-width: 1080px) {
     .pk__deck {
       --cols: [s] var(--pad) [c-s] minmax(0, 1fr) [c-e] var(--pad) [stub] var(--pad) [sc-s] minmax(16rem, 19rem) [sc-e] var(--pad) [e];
-      --tpl: [top] calc(var(--pad) * 1.1) [head] auto [title] auto [f] repeat(var(--rows2), auto) [f-e] var(--pad) [bottom];
+      --tpl: [top] var(--pad) [head] auto [title] auto [f] auto [f-e] calc(var(--pad) * 0.8) [bottom];
     }
     .pk__sheet--a { grid-column: s / stub; grid-row: top / bottom; }
     .pk__sheet--b { grid-column: stub / e; grid-row: top / bottom; }
@@ -411,34 +441,31 @@ const pad = (n: number) => String(n).padStart(2, '0');
 
   /* ---------- Route on phones and tablets: five equal stops that always fit, nothing to scroll ---------- */
   @media (max-width: 860px) {
-    /* The route sticks under the site header while the ticket is in view, so fares can be flipped
-       while reading the list. It keeps one height in both states (no layout shift); main.ts only adds a backdrop. */
+    /* Five equal columns; one height in both states (no layout shift). */
     .pk__route {
       --rt: 0.55rem;
-      --vis: calc(46px + var(--rt) + 24px); /* prices + line: what stays visible while stuck */
-      position: sticky; top: var(--header-h); z-index: 3;
+      --vis: calc(46px + var(--rt) + 24px);
       display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); block-size: auto;
       margin-inline: calc(-1 * var(--gutter)); padding: var(--rt) var(--gutter) 0.45rem; margin-block-end: 1.15rem;
-      clip-path: inset(0 0 0 0); transition: clip-path 0.35s var(--ease-out);
     }
-    .pk__route::before {
-      content: ""; position: absolute; inset: 0 0 auto; block-size: var(--vis); z-index: -1; pointer-events: none; opacity: 0;
-      background: var(--paper);
-      box-shadow: inset 0 -1px 0 var(--line); transition: opacity 0.3s;
-    }
-    /* Stuck: only the prices and the line stay (clip-path changes neither layout nor height, and lets taps through below). */
-    .pk__route.is-stuck { clip-path: inset(0 0 calc(100% - var(--vis)) 0); }
-    .pk__route.is-stuck::before { opacity: 1; }
-    .pk__route.is-stuck .pk__stop-name { opacity: 0; }
-    .pk__stop-name { transition: opacity 0.2s; }
-    .pk__line { top: calc(46px + var(--rt)); inset-inline: calc(var(--gutter) + (100% - 2 * var(--gutter)) / (2 * var(--n))); }
-    .pk__line-fill { inline-size: calc(var(--idx) / (var(--n) - 1) * 100%); }
-    .pk__plane { inset-inline-start: calc(var(--idx) / (var(--n) - 1) * 100%); inline-size: 40px; block-size: 40px; }
+    .pk__hint { margin-block-end: 1.4rem; }
+    .pk__line { inset-inline: calc(var(--gutter) + (100% - 2 * var(--gutter)) / (2 * var(--n))); }
+    .pk__line { --at: calc(var(--idx) / (var(--n) - 1) * 100); }
+    .pk__plane { inline-size: 40px; block-size: 40px; }
     .pk__plane :global(svg) { inline-size: 24px; block-size: 24px; }
     .pk__stop { position: relative; inset: auto; translate: none; inline-size: auto; min-inline-size: 0; padding-block-end: 0.3rem; align-self: start; }
     :global([dir="ltr"]) .pk__stop { translate: none; }
     .pk__stop-price { font-size: clamp(0.84rem, 0.6rem + 1.1vw, 1.15rem); }
     .pk__stop-name { font-size: clamp(0.74rem, 0.68rem + 0.3vw, 0.86rem); line-height: 1.25; text-wrap: balance; padding-inline: 2px; }
+  }
+  @media (max-width: 380px) {
+    /* Narrow phones: a slimmer stamp column and gaps, so label, leader and value keep to one line. */
+    .pk__feat { grid-template-columns: 26px auto minmax(0.75rem, 1fr) auto; column-gap: 0.4rem; }
+    .pk__stamp { inline-size: 25px; block-size: 25px; }
+    .pk__feat-val { font-size: var(--fs-xs); font-weight: 500; }
+    /* Too narrow for the apostille pill on one line: a plain stamped line instead of a two-line pill. */
+    .pk__apostille { align-items: flex-start; gap: 0.55rem; padding: 0; border-radius: 0; background: none; box-shadow: none; text-wrap: balance; line-height: 1.4; }
+    .pk__apostille :global(svg) { box-sizing: content-box; padding: 3px; margin-block-start: -1px; border-radius: 50%; box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--gold-light) 70%, transparent); }
   }
   @media (max-width: 359px) {
     /* Too narrow for names under the stops: they stay in the accessible name, and the ticket below shows the selected one. */
