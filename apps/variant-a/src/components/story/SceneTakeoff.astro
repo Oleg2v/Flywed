@@ -15,7 +15,7 @@ while (x < 820) {
 let s2 = 11;
 const rnd2 = () => ((s2 = (s2 * 16807) % 2147483647) / 2147483647);
 const bleed: string[] = [];
-for (const [from, to] of [[-800, -2], [x, 1600]]) {
+for (const [from, to] of [[-800, -2], [x, 1600], [1602, 2800], [-2000, -802]]) {
   for (let bx = from; bx < to; ) {
     const w = Math.min(14 + rnd2() * 30, to - bx);
     const h = 14 + rnd2() * rnd2() * 70;
@@ -33,7 +33,7 @@ for (const [from, to] of [[-800, -2], [x, 1600]]) {
     <linearGradient id="to-ground" gradientUnits="userSpaceOnUse" x1="0" y1="400" x2="0" y2="640"><stop offset="0" stop-color="#5a4766"/><stop offset="1" stop-color="#2a2140"/></linearGradient>
     <linearGradient id="to-trail" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff" stop-opacity="0.85"/></linearGradient>
   </defs>
-  <rect class="to-skyrect" x="-800" y="-320" width="2400" height="1280" fill="url(#to-sky)"/>
+  <rect class="to-skyrect" x="-2000" y="-320" width="4800" height="1280" fill="url(#to-sky)"/>
   <circle class="to-sun" cx="560" cy="400" r="150" fill="url(#to-sun)"/>
   <circle class="to-sun-core" cx="560" cy="400" r="46" fill="#fff4d8"/>
   <g class="to-clouds" fill="#fff" opacity="0.5">
@@ -44,7 +44,7 @@ for (const [from, to] of [[-800, -2], [x, 1600]]) {
   <path d={bleed.join('')} fill="#6b4a6c" opacity="0.8"/>
   <!-- Azrieli trio -->
   <g fill="#5b3f62"><path d="M300 400V250a16 6 0 0 1 32 0V400Z"/><path d="M342 400V262l28-7V400Z"/><path d="M380 400V272h30V400Z"/></g>
-  <path d="M-800 400h2400v560H-800Z" fill="url(#to-ground)"/>
+  <path d="M-2000 400h4800v560H-2000Z" fill="url(#to-ground)"/>
   <!-- runway in perspective -->
   <path d="M250 640 L388 404 h24 L550 640Z" fill="#3a2d4a"/>
   <path d="M400 410v12m0 18v16m0 22v20m0 28v26m0 34v34m0 44v46" stroke="#f6eee3" stroke-width="3" opacity="0.7"/>
@@ -52,8 +52,11 @@ for (const [from, to] of [[-800, -2], [x, 1600]]) {
     <circle cx="383" cy="412" r="2"/><circle cx="373" cy="430" r="2.2"/><circle cx="360" cy="452" r="2.6"/><circle cx="343" cy="481" r="3"/><circle cx="320" cy="520" r="3.4"/><circle cx="290" cy="571" r="4"/><circle cx="256" cy="630" r="4.6"/>
     <circle cx="417" cy="412" r="2"/><circle cx="427" cy="430" r="2.2"/><circle cx="440" cy="452" r="2.6"/><circle cx="457" cy="481" r="3"/><circle cx="480" cy="520" r="3.4"/><circle cx="510" cy="571" r="4"/><circle cx="544" cy="630" r="4.6"/>
   </g>
-  <path class="to-path" d="M640 560 C520 540 400 470 300 360 S120 150 40 90" fill="none" stroke="none"/>
-  <path class="to-trail" d="M640 560 C520 540 400 470 300 360 S120 150 40 90" fill="none" stroke="url(#to-trail)" stroke-width="4" stroke-linecap="round"/>
+  <!-- The climb ends in the sky left of the towers, not in the top corner: the short phone stage (fitted
+       around y 205..600) keeps the plane in view the whole way, and the start stays above the desktop
+       clock pill (bottom-right). -->
+  <path class="to-path" d="M590 511 C490 498 400 460 315 385 S165 260 80 225" fill="none" stroke="none"/>
+  <path class="to-trail" d="M590 511 C490 498 400 460 315 385 S165 260 80 225" fill="none" stroke="url(#to-trail)" stroke-width="4" stroke-linecap="round"/>
   <!-- airliner, side view, nose to the left -->
   <g class="to-plane">
     <g transform="translate(-70 -26)">

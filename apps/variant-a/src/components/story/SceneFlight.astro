@@ -21,15 +21,15 @@ const P = STORY_HE.places;
     <pattern id="fl-waves" width="46" height="20" patternUnits="userSpaceOnUse"><path d="M0 12c6-5 12-5 18 0s12 5 18 0" fill="none" stroke="#bfe0e2" stroke-opacity="0.16" stroke-width="1.4"/></pattern>
     <filter id="fl-land-sh"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0b2a31" flood-opacity="0.45"/></filter>
   </defs>
-  <rect class="fl-sea" x="-800" y="-320" width="2400" height="1280" fill="url(#fl-sea)"/>
-  <rect class="fl-waves" x="-800" y="-320" width="2400" height="1280" fill="url(#fl-waves)"/>
+  <rect class="fl-sea" x="-2000" y="-320" width="4800" height="1280" fill="url(#fl-sea)"/>
+  <rect class="fl-waves" x="-2000" y="-320" width="4800" height="1280" fill="url(#fl-waves)"/>
   <g transform={T} filter="url(#fl-land-sh)">
     <path d={GEO.land} fill="#ead9bf"/>
     <path d={GEO.cyprus} fill="#f2c47e"/>
   </g>
   <!-- The map data stops at 38.6°E, inland (Syria, Jordan): keep the land going past that edge for the
        wide phone stage, which can show the map beyond the viewBox. -->
-  <rect x={((GEO.width - X0) * k - 0.5).toFixed(1)} y="-400" width="1600" height="1600" fill="#ead9bf"/>
+  <rect x={((GEO.width - X0) * k - 4).toFixed(1)} y="-400" width="3200" height="1600" fill="#ead9bf"/>
   <!-- Country names sit on land, clear of the pins, the route and the stage overlays
        (flight-time card top-right, clock pill bottom-right). -->
   <g class="svg-ui" font-weight="600" fill="#5a4a3a" text-anchor="middle" direction="rtl">
