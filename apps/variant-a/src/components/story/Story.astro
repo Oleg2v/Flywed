@@ -3,6 +3,7 @@ import { getHome } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import { STORY_HE } from '../../content/story.he.ts';
 import Icon from '../Icon.astro';
+import Nb from '../Nb.astro';
 import ScenePrep from './ScenePrep.astro';
 import SceneTakeoff from './SceneTakeoff.astro';
 import SceneFlight from './SceneFlight.astro';
@@ -56,7 +57,7 @@ const wa = whatsappUrl('he', h.hero.whatsappMessage);
           <div class="chapter__card">
             <p class="chapter__kicker">{c.kicker}</p>
             <h3 class="chapter__title" id={`${c.id}-title`}>{c.title}</h3>
-            {c.body.map((p) => <p class="chapter__text">{p}</p>)}
+            {c.body.map((p) => <p class="chapter__text"><Nb text={p} /></p>)}
             {c.list && (
               <ol class="chapter__steps" role="list">
                 {c.list.map((st, j) => (
@@ -68,11 +69,11 @@ const wa = whatsappUrl('he', h.hero.whatsappMessage);
               </ol>
             )}
             {c.fear && (
-              <aside class="fear" aria-label={S.fearLabel}>
+              <div class="fear">
                 <p class="fear__label">{S.fearLabel}</p>
                 <p class="fear__q">{c.fear.q}</p>
                 <p class="fear__a">{c.fear.a}</p>
-              </aside>
+              </div>
             )}
             {c.scene === 'married' && (
               <div class="chapter__ctas">

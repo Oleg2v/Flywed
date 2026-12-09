@@ -231,7 +231,7 @@
 2. **Языковые версии не канонизируем друг на друга.** RU — не дубль HE, а перевод, связь между ними — только hreflang.
 3. URL с параметрами (`utm_*`, `gclid`, `fbclid`, `wbraid`) ставят canonical без параметров. Внутренних ссылок с параметрами нет.
 4. Якоря (`/#packages`) — не отдельные URL. В sitemap и canonical их нет.
-5. Превью (`*.pages.dev`, kikkey-поддомены): сейчас их закрывает заголовок `X-Robots-Tag: noindex, nofollow` из `apps/variant-*/public/_headers` (правила по хосту). Сами превью собраны **без** `PREVIEW_NOINDEX`: в HTML стоит `meta robots` «index, follow», а `robots.txt` отдаёт `Allow: /` [изм., curl 08.12.2026]. Флаг `PREVIEW_NOINDEX=1` (meta `noindex` + `Disallow: /`) в коде есть, но не используется. `SITE_URL` превью — его собственный хост (canonical указывает на превью). На `flywed.com` правила `X-Robots-Tag` нет.
+5. Превью (`*.pages.dev`, kikkey-поддомены): сейчас их закрывает заголовок `X-Robots-Tag: noindex, nofollow` из `apps/variant-*/public/_headers` (правила по хосту). Сами превью собраны **без** `PREVIEW_NOINDEX`: в HTML стоит `meta robots` «index, follow», а `robots.txt` отдаёт `Allow: /` [изм., curl 08.12.2026]. Флаг `PREVIEW_NOINDEX=1` (meta `noindex`; `robots.txt` остаётся `Allow: /`, чтобы краулер увидел noindex) в коде есть, но не используется. `SITE_URL` превью — его собственный хост (canonical указывает на превью). На `flywed.com` правила `X-Robots-Tag` нет.
 6. 404 отдаёт статус 404, без canonical.
 7. Если страница временно существует только на иврите, а пользователь пришёл на `/ru/…`, отдаётся 404 — без редиректа на HE и без canonical на HE.
 
@@ -588,7 +588,7 @@ export const ROUTES: Record<RouteKey, RouteDef> = {
 
 | Тип | Решение | Обоснование |
 |---|---|---|
-| **Organization + TravelAgency** | Оставить один узел `@type: ["Organization","TravelAgency"]`, `@id` `https://flywed.com/#organization` — как в `schema.ts`. | TravelAgency — подтип LocalBusiness, ближайший по сути: организация поездки и церемонии за границей. `ProfessionalService` schema.org помечает как устаревающий, а типа WeddingPlanner нет [общ.]. |
+| **Organization + TravelAgency** | Оставить один узел `@type: ["Organization","TravelAgency"]`, `@id` `https://flywed.com/#organization`. **Пока клиент не дал адрес (A6), `schema.ts` выдаёт просто `Organization`:** для подтипа LocalBusiness Google требует `address`, и Rich Results Test показал бы ошибку «Missing field address». Подтип вернуть вместе с `address` и `priceRange`. | TravelAgency — подтип LocalBusiness, ближайший по сути: организация поездки и церемонии за границей. `ProfessionalService` schema.org помечает как устаревающий, а типа WeddingPlanner нет [общ.]. |
 | — что добавить | Добавить: `alternateName: ["Paradise Wedding"]` (после согласия клиента на ребрендинг), `legalName`, `foundingDate`, `address` (PostalAddress), `telephone`, `priceRange: "€500–€2,000"`, `knowsLanguage: ["he","ru","en"]`. В `sameAs`: Instagram + GBP + Facebook + mit4mit (когда появятся). | — |
 | — чего не делать | **Не выводить** `legalName: 'FlyWed'` из `BRAND.legalName`, пока клиент не назовёт реальное юрлицо: ложный факт хуже пустого поля. Пока нет подтверждённого адреса, `address` не выдумывать. | Без адреса локального rich result не будет, но local pack обслуживает GBP как service-area business [общ.]. |
 | **WebSite** | `name`, `url`, `inLanguage` (опубликованные языки), `publisher`. **Без `SearchAction`.** | На сайте нет поиска; sitelinks search box Google отключил в 2024 [общ.]. |
@@ -889,7 +889,7 @@ export const ROUTES: Record<RouteKey, RouteDef> = {
 | CCBot | Common Crawl; на нём обучаются многие LLM | Allow | [общ.] |
 | Amazonbot, DuckAssistBot, Meta-ExternalAgent, MistralAI-User, cohere-ai, YandexBot, DuckDuckBot | Ассистенты и поиск | Allow | Уже в списке кода |
 
-**Форма файла.** Как сейчас: `User-agent: *` / `Allow: /`, явные группы для ботов, `Sitemap: https://flywed.com/sitemap.xml`. С флагом `PREVIEW_NOINDEX=1` код отдаёт `Disallow: /`, но текущие превью собраны без него: их `robots.txt` — `Allow: /`, а закрывает их заголовок `X-Robots-Tag` (§4.5 п. 5).
+**Форма файла.** Как сейчас: `User-agent: *` / `Allow: /`, явные группы для ботов, `Sitemap: https://flywed.com/sitemap.xml`. С флагом `PREVIEW_NOINDEX=1` код отдаёт `User-agent: *` / `Allow: /` без `Sitemap` (не `Disallow: /`: закрытый в robots.txt URL краулер не загрузит и meta noindex не увидит), но текущие превью собраны без него: их `robots.txt` — `Allow: /`, а закрывает их заголовок `X-Robots-Tag` (§4.5 п. 5).
 
 **Риск на стороне CDN.** Cloudflare умеет блокировать AI-ботов и подменять robots.txt «управляемым» вариантом [общ.]. При деплое проверить, что эти функции выключены для flywed.com и что отдаётся наш robots.txt. Сам Cloudflare в рамках этой задачи не трогаем — это пункт чек-листа деплоя.
 
@@ -955,7 +955,7 @@ export const ROUTES: Record<RouteKey, RouteDef> = {
 - [ ] `<html lang dir>` по локали; одна `<h1>` на странице; иерархия H2/H3 без пропусков.
 - [ ] `<title>` ≤60 символов, `meta description` ≤155 — проверка в CI по всем страницам и языкам.
 - [ ] Canonical, hreflang и OG генерирует `SeoHead` из `ROUTES` (§4.4–4.5); `og:locale` по языку.
-- [ ] Превью закрыты от индекса. Сейчас это делает `X-Robots-Tag` из `_headers`; флаг `PREVIEW_NOINDEX=1` (meta noindex + `Disallow: /`) при сборке превью не используется (§4.5 п. 5). На продакшене флаг должен быть **снят**, а правила `X-Robots-Tag` для flywed.com — не быть.
+- [ ] Превью закрыты от индекса. Сейчас это делает `X-Robots-Tag` из `_headers`; флаг `PREVIEW_NOINDEX=1` (meta noindex, robots.txt открыт) при сборке превью не используется (§4.5 п. 5). На продакшене флаг должен быть **снят**, а правила `X-Robots-Tag` для flywed.com — не быть.
 
 ### 10.2 Core Web Vitals
 

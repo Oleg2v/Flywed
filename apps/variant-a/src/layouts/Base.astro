@@ -20,8 +20,8 @@ const jsonLd = homeJsonLd('he', {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <script is:inline>document.documentElement.classList.add('js')</script>
-    <Font cssVariable="--font-display" preload={[{ subset: 'hebrew', weight: 700 }]} />
-    <Font cssVariable="--font-ui" preload={[{ subset: 'hebrew' }]} />
+    <Font cssVariable="--font-display" preload={[{ subset: 'hebrew' }, { subset: 'latin' }]} />
+    <Font cssVariable="--font-ui" preload={[{ subset: 'hebrew' }, { subset: 'latin' }, { subset: 'cyrillic' }]} />
     <SeoHead
       locale="he"
       route="home"

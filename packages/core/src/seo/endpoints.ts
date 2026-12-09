@@ -33,7 +33,7 @@ export const AI_AND_SEARCH_BOTS = [
 
 export function robotsTxt(): string {
   if (NOINDEX) {
-    return ['User-agent: *', 'Disallow: /', ''].join('\n');
+    return ['User-agent: *', 'Allow: /', ''].join('\n');
   }
   const lines = [
     '# FlyWed — civil weddings in Cyprus for couples from Israel',

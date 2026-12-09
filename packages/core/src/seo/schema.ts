@@ -44,8 +44,10 @@ export function organizationNode(input: OrganizationInput): Json {
       areaServed: input.areaServed ?? ['IL', 'CY'],
     }));
   return {
-    // TravelAgency is a LocalBusiness/Organization subtype that matches the service.
-    '@type': ['Organization', 'TravelAgency'],
+    // Plain Organization for now: TravelAgency is a LocalBusiness subtype, and Google requires a postal
+    // address for those. Restore TravelAgency once A6 gives a real address, adding `address` (PostalAddress)
+    // and `priceRange: '€500–€2,000'` (strategy §8.1).
+    '@type': 'Organization',
     '@id': ids.organization,
     name: BRAND.name,
     url: `${SITE_URL}/`,
@@ -54,7 +56,7 @@ export function organizationNode(input: OrganizationInput): Json {
     image: input.images && input.images.length ? input.images : input.logoUrl,
     sameAs: [INSTAGRAM.url],
     contactPoint,
-    areaServed: (input.areaServed ?? ['IL', 'CY']).map((c) => ({ '@type': 'Country', name: c })),
+    areaServed: (input.areaServed ?? ['IL', 'CY']).map((c) => ({ '@type': 'Country', name: ({ IL: 'Israel', CY: 'Cyprus' } as Record<string, string>)[c] ?? c, identifier: c })),
     ...(input.foundingDate ? { foundingDate: input.foundingDate } : {}),
     ...(input.knowsAbout ? { knowsAbout: input.knowsAbout } : {}),
     ...(input.slogan ? { slogan: input.slogan } : {}),

@@ -53,8 +53,8 @@ export const PACKAGES: PackageDef[] = [
     id: 'aphrodite-gardens',
     priceEur: 1200,
     name: { he: 'גני אפרודיטה' },
-    tagline: { he: 'טקס רשמי בגנים של פאפוס, עם זר, איפור ותסרוקת. מהחבילות המבוקשות ביותר.' },
-    venue: { he: 'גני אפרודיטה, פאפוס' },
+    tagline: { he: 'טקס רשמי בגני אפרודיטה, עם זר, איפור ותסרוקת. מהחבילות המבוקשות ביותר.' },
+    venue: { he: 'גני אפרודיטה' },
     apostille: true,
     items: {
       he: [

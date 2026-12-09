@@ -107,7 +107,15 @@ function build(name: Scene, svg: SVGSVGElement, timerEl: HTMLElement | null, red
   return { enter, scrub };
 }
 
-export function initStory(root: HTMLElement) {
+// Give the browser a turn between scene builds, so a tap or a scroll frame never waits for all eight.
+const yieldToMain = () =>
+  new Promise<void>((resolve) => {
+    const sch = (window as { scheduler?: { yield?: () => Promise<void> } }).scheduler;
+    if (sch && sch.yield) sch.yield().then(resolve);
+    else setTimeout(resolve, 0);
+  });
+
+export async function initStory(root: HTMLElement) {
   const reduced = env.reducedMotion();
   const stage = root.querySelector<HTMLElement>('[data-stage]')!;
   const scenes = new Map<string, SVGSVGElement>();
@@ -119,7 +127,10 @@ export function initStory(root: HTMLElement) {
   const dots = [...stage.querySelectorAll<HTMLElement>('[data-rail-dot]')];
   const chapters = [...root.querySelectorAll<HTMLElement>('[data-chapter]')];
   const built = new Map<string, Built>();
-  scenes.forEach((svg, name) => built.set(name, build(name as Scene, svg, timerValue, reduced)));
+  for (const [name, svg] of scenes) {
+    built.set(name, build(name as Scene, svg, timerValue, reduced));
+    await yieldToMain();
+  }
   // Reduced motion has no entrances: revert them at once, so every element keeps its
   // natural (final) state with no inline styles left. Jumping them to the end instead
   // (progress(1)) is not safe: Safari can report a stale computed opacity of 0 for

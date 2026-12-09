@@ -60,7 +60,8 @@ function applyNames(n1: string, n2: string) {
     const base = baseHref.get(a)!;
     if (!n1 && !n2) { a.href = base; return; }
     const url = new URL(base);
-    const who = [n1, n2].filter(Boolean).join(' ו');
+    // "ו" joins a Hebrew name directly, and takes a hyphen before a Latin one ("דנה ו-Alex").
+    const who = n1 && n2 ? `${n1} ו${/^[\u0590-\u05FF]/.test(n2) ? '' : '-'}${n2}` : n1 || n2;
     const msg = url.searchParams.get('text') ?? '';
     url.searchParams.set('text', msg.replace('היי FlyWed,', `היי FlyWed, כאן ${who}.`));
     a.href = url.toString();

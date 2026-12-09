@@ -6,7 +6,7 @@ import { SITE_URL, PUBLISHED_LOCALES, BRAND } from '../config/site.ts';
 import { WHATSAPP_NUMBERS, INSTAGRAM, formatPhone, whatsappUrl } from '../config/contacts.ts';
 import type { Locale } from '../i18n/locales.ts';
 import { absoluteUrl, localePath } from '../i18n/routes.ts';
-import { getHome, PACKAGES, t } from '../content/index.ts';
+import { getHome, PACKAGES, t, formatPrice } from '../content/index.ts';
 import { organizationNode, websiteNode, webPageNode, serviceNode, faqNode, graph, ids } from './schema.ts';
 import { llmsTxt } from './endpoints.ts';
 
@@ -37,7 +37,6 @@ export function homeJsonLd(locale: Locale, opts: { logoUrl: string; ogImage: { u
       name: h.hero.h1,
       serviceType: 'Civil wedding and marriage registration in Cyprus',
       description: h.summary,
-      priceValidUntil: h.packages.priceValidUntil,
       packages: PACKAGES.map((pkg) => ({
         pkg,
         name: t(pkg.name, locale),
@@ -52,7 +51,7 @@ export function homeJsonLd(locale: Locale, opts: { logoUrl: string; ogImage: { u
 export function homeLlmsTxt(locale: Locale, variantLabel: string): string {
   const h = getHome(locale);
   const url = absoluteUrl(localePath('home', locale));
-  const pk = PACKAGES.map((p) => `- **${t(p.name, locale)} — ${p.priceEur} €**: ${t(p.items, locale).map((i) => i.text).join('; ')}.`).join('\n');
+  const pk = PACKAGES.map((p) => `- **${t(p.name, locale)} — ${formatPrice(p.priceEur, locale)} €**: ${t(p.items, locale).map((i) => i.text).join('; ')}.`).join('\n');
   const faq = h.faq.items.map((f) => `### ${f.q}\n${f.a}`).join('\n\n');
   return llmsTxt({
     title: `${BRAND.name} — ${h.hero.h1}`,

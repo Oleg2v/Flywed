@@ -1,6 +1,7 @@
 ---
 import { getHome } from '@flywed/core/content';
 import Icon from './Icon.astro';
+import Nb from './Nb.astro';
 const h = getHome('he');
 ---
 <section class="faq section" id={h.faq.id} aria-labelledby="faq-title">
@@ -13,7 +14,7 @@ const h = getHome('he');
       {h.faq.items.map((f, i) => (
         <details class="faq__item" id={`faq-${f.id}`} name="faq" open={i === 0}>
           <summary class="faq__q"><h3>{f.q}</h3><span class="faq__icon" aria-hidden="true"><Icon name="plus" size={22} /></span></summary>
-          <div class="faq__a"><p>{f.a}</p></div>
+          <div class="faq__a"><p><Nb text={f.a} /></p></div>
         </details>
       ))}
     </div>

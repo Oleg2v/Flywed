@@ -28,7 +28,7 @@ pnpm build:b
 ```
 
 `SITE_URL` (env) sets the canonical origin: `https://flywed.com` by default, the `*.pages.dev` URL on previews.
-`PREVIEW_NOINDEX=1` adds noindex to every page and disallows crawling in robots.txt.
+`PREVIEW_NOINDEX=1` adds meta noindex to every page; robots.txt stays crawlable so the noindex is seen.
 
 ## Languages
 

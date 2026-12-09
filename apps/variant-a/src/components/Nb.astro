@@ -1,0 +1,10 @@
+---
+/**
+ * Renders copy unchanged, but keeps a numeric range ("10–15") on one line, so a line never
+ * ends on "10–". Only the markup changes: the copy, and the JSON-LD and llms.txt built from it, stay as written.
+ */
+interface Props { text: string }
+const { text } = Astro.props;
+const parts = text.split(/(\d+–\d+)/);
+---
+{parts.map((p, i) => (i % 2 ? <span style="white-space:nowrap">{p}</span> : p))}

@@ -30,13 +30,19 @@ const azrieli = [
   'M912 220V64l34-8V220Z',
   'M960 220V76h36V220Z',
 ];
+// d is unused since the stars twinkle in three layers, but stays: each star makes five rnd() calls in order,
+// and dropping one would move every later star.
 const stars = Array.from({ length: 70 }, () => ({ x: rnd() * 1600, y: rnd() * 520, r: 0.6 + rnd() * 1.3, o: 0.25 + rnd() * 0.7, d: (rnd() * 6).toFixed(2) }));
 ---
 <section class="hero" aria-labelledby="hero-title" data-hero>
   <div class="hero__sky" aria-hidden="true">
-    <svg class="hero__stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
-      {stars.map((st) => <circle cx={st.x.toFixed(1)} cy={st.y.toFixed(1)} r={st.r.toFixed(2)} fill="#fff" opacity={st.o.toFixed(2)} style={`animation-delay:-${st.d}s`} />)}
-    </svg>
+    <div class="hero__stars">
+      {[0, 1, 2].map((g) => (
+        <svg class="hero__stars-layer" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" style={`animation-delay:-${(g * 1.7).toFixed(1)}s`}>
+          {stars.filter((_, i) => i % 3 === g).map((st) => <circle cx={st.x.toFixed(1)} cy={st.y.toFixed(1)} r={st.r.toFixed(2)} fill="#fff" opacity={st.o.toFixed(2)} />)}
+        </svg>
+      ))}
+    </div>
     <div class="hero__sun"></div>
     <svg class="hero__city" viewBox="0 0 1600 220" preserveAspectRatio="xMidYMax slice">
       <defs>
@@ -94,8 +100,9 @@ const stars = Array.from({ length: 70 }, () => ({ x: rnd() * 1600, y: rnd() * 52
   }
   .hero__sky { position: absolute; inset: 0; z-index: -1; }
   .hero__stars { position: absolute; inset: 0; inline-size: 100%; block-size: 70%; }
-  .hero__stars circle { animation: twinkle 5s ease-in-out infinite alternate; }
-  @keyframes twinkle { to { opacity: 0.12; } }
+  /* three star layers, out of phase: a layer's opacity animates on the compositor, a circle's would not */
+  .hero__stars-layer { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; animation: twinkle 5s ease-in-out infinite alternate; }
+  @keyframes twinkle { to { opacity: 0.3; } }
   .hero__sun {
     position: absolute; inline-size: var(--sun); aspect-ratio: 1;
     inset-block-end: calc(var(--sun-y) - var(--sun) / 2);
