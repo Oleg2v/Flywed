@@ -57,6 +57,7 @@ import cliffArchKissPortrait from '../photos/cliff-arch-kiss-portrait.jpg';
 import guestsPetalsStringLights from '../photos/guests-petals-string-lights.jpg';
 import seasideDinnerTableArch from '../photos/seaside-dinner-table-arch.jpg';
 import terraceCanopyKissPalms from '../photos/terrace-canopy-kiss-palms.jpg';
+import bohoCanopyCliffSea from '../photos/boho-canopy-cliff-sea.jpg';
 
 export interface Photo {
   key: string;
@@ -123,6 +124,7 @@ export const PHOTOS = {
   'guests-petals-string-lights': { key: 'guests-petals-string-lights', src: guestsPetalsStringLights, alt: { he: "האורחים זורקים עלי כותרת על החתן והכלה מתחת לקשת פרחים לבנה ושרשרת נורות, מול הים" }, orientation: 'landscape', setting: "seaside arch / string lights / guests", quality: 4 },
   'seaside-dinner-table-arch': { key: 'seaside-dinner-table-arch', src: seasideDinnerTableArch, alt: { he: "שולחן ארוך ערוך לארוחת חתונה על דק עץ ליד הים, עם קשת פרחים לבנה ושרשרת נורות" }, orientation: 'portrait', setting: "seaside deck / dinner table", quality: 4 },
   'terrace-canopy-kiss-palms': { key: 'terrace-canopy-kiss-palms', src: terraceCanopyKissPalms, alt: { he: "חתן וכלה מתנשקים מתחת לקשת בד לבנה עם פרחים במרפסת אבן, עצי דקל ברקע" }, orientation: 'portrait', setting: "stone terrace / drape canopy / palms", quality: 4 },
+  'boho-canopy-cliff-sea': { key: 'boho-canopy-cliff-sea', src: bohoCanopyCliffSea, alt: { he: "קשת בד בהירה עם עשב פמפס ופרחים מיובשים על צוק, מול מפרץ וים כחול" }, orientation: 'landscape', setting: "cliff / sea / empty drape canopy", quality: 5 },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof PHOTOS;

@@ -15,6 +15,7 @@ export const ids = {
   website: `${SITE_URL}/#website`,
   logo: `${SITE_URL}/#logo`,
   service: (locale: Locale) => `${SITE_URL}${LOCALES[locale].prefix}/#service`,
+  serviceChuppah: (locale: Locale) => `${SITE_URL}${LOCALES[locale].prefix}/#service-chuppah`,
   webpage: (url: string) => `${url}#webpage`,
   faq: (url: string) => `${url}#faq`,
   offer: (url: string, id: string) => `${url}#offer-${id}`,
@@ -179,6 +180,31 @@ export function serviceNode(s: ServiceInput): Json {
           })),
         }
       : {}),
+  };
+}
+
+export interface SimpleServiceInput {
+  id: string;
+  url: string;
+  name: string;
+  serviceType: string;
+  description: string;
+}
+
+/** A service shown on the page without a published price (no Offer). */
+export function simpleServiceNode(s: SimpleServiceInput): Json {
+  return {
+    '@type': 'Service',
+    '@id': s.id,
+    name: s.name,
+    serviceType: s.serviceType,
+    description: s.description,
+    url: s.url,
+    provider: { '@id': ids.organization },
+    areaServed: [
+      { '@type': 'Country', name: 'Israel' },
+      { '@type': 'Country', name: 'Cyprus' },
+    ],
   };
 }
 

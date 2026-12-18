@@ -1,0 +1,91 @@
+---
+/**
+ * Jewish religious wedding with a rabbi (the client's second service).
+ * A light band between the packages and the night gallery: a framed photo of a canopy
+ * by the sea, and beside it the offer, three short points, the condition and one CTA.
+ */
+import { Picture } from 'astro:assets';
+import { getHome, PHOTOS } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import Icon from './Icon.astro';
+import Nb from './Nb.astro';
+const h = getHome('he');
+const c = h.chuppah;
+const photo = PHOTOS[c.photo];
+---
+<section class="chp section" id={c.id} aria-labelledby="chp-title">
+  <div class="wrap chp__grid">
+    <figure class="chp__media">
+      <div class="chp__frame">
+        <Picture
+          src={photo.src}
+          alt={photo.alt.he}
+          formats={['avif', 'webp']}
+          widths={[480, 720, 960, 1280]}
+          sizes="(max-width: 860px) 92vw, 44vw"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <svg class="chp__mark" viewBox="0 0 120 96" aria-hidden="true">
+        <path d="M12 30 Q60 6 108 30" />
+        <path d="M18 30v58M102 30v58M44 22v66M76 22v66" />
+        <path d="M18 30 Q31 40 44 22 M44 22 Q60 34 76 22 M76 22 Q89 40 102 30" />
+      </svg>
+    </figure>
+    <div class="chp__body">
+      <header class="section-head chp__head">
+        <p class="eyebrow">{c.kicker}</p>
+        <h2 id="chp-title">{c.h2}</h2>
+        <p class="lead"><Nb text={c.lead} /></p>
+      </header>
+      <ul class="chp__points" role="list">
+        {c.points.map((p) => (
+          <li class="chp__point">
+            <h3 class="chp__t">{p.title}</h3>
+            <p class="chp__p"><Nb text={p.text} /></p>
+          </li>
+        ))}
+      </ul>
+      <p class="chp__note"><Nb text={c.note} /></p>
+      <a class="btn chp__btn" href={whatsappUrl('he', c.whatsappMessage)} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
+        <span data-magnetic-inner><Icon name="whatsapp" />{c.button}</span><span class="sr-only">{h.a11y.newTab}</span>
+      </a>
+    </div>
+  </div>
+</section>
+<style>
+  .chp { background: linear-gradient(180deg, var(--paper-2) 0%, var(--sand) 100%); overflow: clip; }
+  .chp__grid { display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: clamp(2rem, 1rem + 4vw, 6rem); align-items: center; }
+  .chp__media { position: relative; margin: 0; }
+  .chp__frame {
+    position: relative; aspect-ratio: 4 / 5; border-radius: 18px; overflow: hidden; rotate: -1.4deg;
+    background: var(--paper); padding: 10px; box-shadow: var(--shadow-2);
+  }
+  .chp__frame :global(picture) { display: contents; }
+  .chp__frame :global(img) { inline-size: 100%; block-size: 100%; object-fit: cover; object-position: 38% 50%; border-radius: 10px; }
+  .chp__mark {
+    position: absolute; inset-block-end: -1.6rem; inset-inline-start: -1.2rem; inline-size: clamp(84px, 9vw, 120px); block-size: auto;
+    padding: 0.9rem; border-radius: 50%; background: var(--night); box-shadow: var(--shadow-2);
+    fill: none; stroke: var(--gold-light); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .chp__head { margin-block-end: clamp(1.6rem, 1rem + 2vw, 2.6rem); }
+  .chp__points { display: grid; gap: 0; border-block-start: 1px solid color-mix(in oklab, var(--ink) 16%, transparent); }
+  .chp__point {
+    display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.4rem 1.6rem; align-items: baseline;
+    padding-block: 1.05rem; border-block-end: 1px solid color-mix(in oklab, var(--ink) 16%, transparent);
+  }
+  .chp__t { font-size: var(--fs-lg); line-height: 1.2; color: var(--gold-deep); }
+  .chp__p { color: var(--ink-2); }
+  .chp__note {
+    margin-block: 1.6rem 1.8rem; padding: 0.95rem 1.15rem; border-radius: 12px; max-inline-size: 40rem;
+    background: color-mix(in oklab, var(--paper) 70%, transparent); border-inline-start: 3px solid var(--gold); color: var(--ink-2); font-size: var(--fs-sm);
+  }
+  @media (max-width: 860px) {
+    .chp__grid { grid-template-columns: 1fr; }
+    .chp__frame { aspect-ratio: 5 / 4; rotate: -1deg; }
+    .chp__media { max-inline-size: 34rem; }
+    .chp__point { grid-template-columns: 1fr; }
+    .chp__btn { inline-size: 100%; }
+  }
+</style>
