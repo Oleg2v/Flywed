@@ -1,0 +1,109 @@
+---
+/**
+ * /guide/ day-by-day plan (guide.json → timeline, schema/guide.ts), drawn inside the "days" section.
+ * The trip reads as one route: stages side by side (in Israel before the trip, in Cyprus, back in
+ * Israel), each with its days on an air-mail rail. The stay in Cyprus (every stage between the first
+ * and the last) is a blue bracket, so "two to three working days on the island" reads at a glance.
+ * Static HTML and CSS only. Layout follows the width of the text column (container queries):
+ *   wide   one row, stage widths follow their number of days
+ *   medium stages stacked, the days of a stage still side by side
+ *   narrow one vertical rail
+ */
+import type { PageCopy } from '@flywed/core/content';
+import Icon from '../Icon.astro';
+import Nb from '../Nb.astro';
+interface Props { timeline: PageCopy<'guide'>['timeline'] }
+const { timeline: T } = Astro.props;
+const last = T.stages.length - 1;
+// Stage width follows its number of days; a one-day stage gets a little more room for its label.
+const cols = T.stages.map((s) => `minmax(0, ${Math.max(s.days.length, 1.3)}fr)`).join(' ');
+// Long day labels ("За несколько недель") step down a size in the one-row layout.
+const long = (when: string) => [...when].length > 14;
+---
+<div class="gt">
+  <ol class="gt__stages" role="list" style={`--cols: ${cols}`}>
+    {T.stages.map((st, i) => (
+      <li class:list={['gt__stage', { 'gt__stage--away': i > 0 && i < last }]} style={`--n: ${st.days.length}`}>
+        <div class="gt__head">
+          {i > 0 && <span class="gt__plane" aria-hidden="true"><Icon name="plane" size={18} class="i-back" /></span>}
+          <h3 class="gt__label">{st.label}</h3>
+          {st.place && <span class="gt__place" lang="en" aria-hidden="true">{st.place}</span>}
+        </div>
+        <ol class="gt__days" role="list">
+          {st.days.map((d) => (
+            <li class="gt__day">
+              <span class="gt__dot" aria-hidden="true"></span>
+              <p class:list={['gt__when', { 'gt__when--long': long(d.when) }]}>{d.when}</p>
+              <h4 class="gt__t">{d.title}</h4>
+              <p class="gt__p"><Nb text={d.text} /></p>
+            </li>
+          ))}
+        </ol>
+      </li>
+    ))}
+  </ol>
+  {T.note && <p class="gt__note"><Nb text={T.note} /></p>}
+</div>
+
+<style>
+  .gt { container-type: inline-size; margin-block-start: clamp(1.8rem, 1.2rem + 2vw, 2.8rem); }
+  /* One row of stages; the bands share a row (subgrid), so the rails line up whatever the label length */
+  .gt__stages { display: grid; grid-template-columns: var(--cols); grid-template-rows: auto 1fr; column-gap: 6px; }
+  .gt__stage { display: grid; grid-row: span 2; grid-template-rows: subgrid; min-inline-size: 0; }
+  .gt__stage--away { background: color-mix(in oklab, var(--blue) 5%, var(--white)); box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--blue) 22%, transparent); }
+
+  /* Stage band: where you are */
+  .gt__head {
+    position: relative; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.2rem 0.8rem;
+    padding: 0.75rem 1rem 0.8rem; background: var(--paper-2); border-block-start: 2px solid var(--ink);
+  }
+  .gt__stage--away .gt__head { background: var(--blue); color: var(--white); border-block-start-color: var(--blue); }
+  .gt__label { font-size: var(--fs-sm); font-weight: 750; font-stretch: 92%; line-height: 1.3; letter-spacing: 0; }
+  .gt__place { font-family: var(--mono); font-size: var(--fs-xs); letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+  .gt__stage--away .gt__place { color: rgb(255 255 255 / 0.8); }
+  /* The plane sits on the seam between two stages: a flight */
+  .gt__plane {
+    position: absolute; inset-block-start: -0.85rem; inset-inline-start: -1.05rem; z-index: 1;
+    display: grid; place-items: center; inline-size: 1.7rem; block-size: 1.7rem; border-radius: 50%;
+    background: var(--paper); color: var(--red-ink); box-shadow: 0 0 0 1.5px var(--ink);
+  }
+
+  /* Days on the rail */
+  .gt__days { position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); padding-block: 2.4rem 0.4rem; }
+  .gt__days::before {
+    content: ""; position: absolute; inset-inline: 0; inset-block-start: 1.05rem; block-size: 3px;
+    background: var(--airmail); background-size: 36px 36px;
+  }
+  .gt__day { position: relative; display: grid; gap: 0.4rem; align-content: start; padding-inline: 1rem 0.8rem; padding-block-end: 1.3rem; }
+  .gt__dot {
+    position: absolute; inset-block-start: calc(1.05rem + 1.5px - 2.4rem - 0.55rem); inset-inline-start: 1rem;
+    inline-size: 1.1rem; block-size: 1.1rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink);
+  }
+  .gt__stage--away .gt__dot { background: var(--white); border-color: var(--blue); }
+  .gt__when { font-weight: 850; font-stretch: 64%; font-size: var(--fs-xl); line-height: 1; color: var(--ink); }
+  .gt__when--long { font-size: calc(var(--fs-xl) * 0.78); }
+  .gt__stage--away .gt__when { color: var(--blue); }
+  .gt__t { font-size: var(--fs-md); font-weight: 750; font-stretch: 86%; line-height: 1.2; }
+  .gt__p { font-size: var(--fs-sm); line-height: 1.55; color: var(--ink-2); }
+
+  .gt__note {
+    margin-block-start: 1.4rem; padding: 0.9rem 1rem; max-inline-size: 44rem; background: var(--paper-2);
+    font-size: var(--fs-sm); border-inline-start: 4px solid var(--red-ink);
+  }
+
+  /* Medium column: stages stacked, days of a stage still in a row */
+  @container (max-width: 52rem) {
+    .gt__stages { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; row-gap: 1.6rem; }
+    .gt__stage { grid-row: auto; grid-template-rows: auto 1fr; }
+    .gt__when--long { font-size: var(--fs-xl); }
+    .gt__plane { inset-inline-start: auto; inset-inline-end: 1rem; inset-block-start: -1.25rem; }
+  }
+  /* Narrow column: one vertical rail */
+  @container (max-width: 34rem) {
+    .gt__days { grid-template-columns: minmax(0, 1fr); padding-block: 1.2rem 0.2rem; padding-inline-start: 2.3rem; }
+    .gt__days::before { inset-inline: 0.85rem auto; inset-block: 1.4rem 1.6rem; inline-size: 3px; block-size: auto; }
+    .gt__dot { inset-block-start: 0.15rem; inset-inline-start: calc(-2.3rem + 0.85rem + 1.5px - 0.55rem); }
+    .gt__day { padding-inline: 0 0.6rem; padding-block-end: 1.4rem; }
+    .gt__day:last-child { padding-block-end: 0.8rem; }
+  }
+</style>

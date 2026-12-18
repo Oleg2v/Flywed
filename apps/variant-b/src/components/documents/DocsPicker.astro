@@ -1,0 +1,60 @@
+---
+/**
+ * /documents/ "which list is yours?" box (documents.json -> picker), drawn under the summary.
+ * One card per situation; each card is a plain link to that checklist section (no JS). The
+ * section a card opens is marked on screen through :target (see PrintList.astro).
+ */
+import type { DocumentsCopy } from '@flywed/core/content';
+import Icon from '../Icon.astro';
+import Nb from '../Nb.astro';
+interface Props { picker: NonNullable<DocumentsCopy['picker']>; numbers: Map<string, string> }
+const { picker: P, numbers } = Astro.props;
+---
+<nav class="dp" aria-labelledby="dp-t">
+  <div class="dp__head">
+    {P.kicker && <p class="dp__k">{P.kicker}</p>}
+    <h2 id="dp-t" class="dp__t">{P.title}</h2>
+    {P.text && <p class="dp__p"><Nb text={P.text} /></p>}
+  </div>
+  <ol role="list" class="dp__l">
+    {P.profiles.map((p) => (
+      <li>
+        <a class="dp__c" href={`#${p.section}`}>
+          <span class="dp__n num" aria-hidden="true">§{numbers.get(p.section)}</span>
+          <span class="dp__lab"><Nb text={p.label} /></span>
+          {p.text && <span class="dp__txt"><Nb text={p.text} /></span>}
+          <Icon name="arrow" size={20} class="dp__ar" />
+        </a>
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .dp { margin-block-start: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); display: grid; gap: 1.2rem; }
+  .dp__head { display: grid; gap: 0.5rem; padding-block-start: 0.7rem; border-block-start: 2px solid var(--ink); }
+  .dp__k { font-size: var(--fs-sm); font-weight: 600; color: var(--red-ink); }
+  .dp__t { font-size: var(--fs-xl); font-stretch: 70%; font-weight: 850; line-height: 1; }
+  .dp__p { color: var(--ink-2); max-inline-size: 44rem; }
+  .dp__l { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 0.8rem; counter-reset: dp; }
+  .dp__l li { display: flex; }
+  .dp__c {
+    position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: auto auto 1fr; gap: 0.35rem 0.8rem;
+    padding: 1.1rem 1.1rem 1.05rem; min-block-size: 44px; background: var(--white); box-shadow: 0 0 0 1px var(--line); text-decoration: none;
+    transition: box-shadow 0.25s, background-color 0.25s;
+  }
+  .dp__c::before {
+    content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 5px; background: var(--airmail); background-size: 36px 36px;
+    transform: scaleX(0); transform-origin: var(--x-start); transition: transform 0.45s var(--ease-out);
+  }
+  .dp__c:hover { box-shadow: 0 0 0 1.5px var(--ink); }
+  .dp__c:hover::before, .dp__c:focus-visible::before { transform: scaleX(1); }
+  .dp__n { grid-column: 1; font-family: var(--mono); font-size: var(--fs-xs); color: var(--red-ink); }
+  .dp__lab { grid-column: 1; font-weight: 800; font-stretch: 78%; font-size: var(--fs-lg); line-height: 1.12; }
+  .dp__txt { grid-column: 1; align-self: end; font-size: var(--fs-sm); color: var(--muted); }
+  .dp__c :global(.dp__ar) { grid-column: 2; grid-row: 1 / -1; align-self: end; rotate: -90deg; color: var(--ink); transition: translate 0.3s var(--ease-out); }
+  .dp__c:hover :global(.dp__ar) { translate: 0 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    .dp__c::before, .dp__c :global(.dp__ar) { transition: none; }
+  }
+</style>

@@ -1,0 +1,474 @@
+{
+  "seo": {
+    "title": "Documents to get married in Cyprus: a checklist | FlyWed",
+    "description": "Documents to get married in Cyprus, by situation: registry extract, notarised translation, apostilles and the requirements for getting married in Cyprus.",
+    "focusKeyword": "documents to get married in Cyprus",
+    "keywords": [
+      "getting married in Cyprus requirements",
+      "what documents do I need to get married in Cyprus",
+      "tamtzit rishum",
+      "Israeli Population Registry extract in English",
+      "civil marriage in Cyprus documents"
+    ],
+    "ogImage": "registration-table-couple",
+    "noindex": false
+  },
+  "updated": "2026-12-18",
+  "card": {
+    "title": "Documents to get married in Cyprus",
+    "text": "A checklist for every situation: never married, divorced, widowed or with a foreign partner, and how to prepare the registry extract with a translation and apostilles."
+  },
+  "hero": {
+    "crumb": "Documents",
+    "kicker": "Checklist · before you fly",
+    "h1": "Documents to get married in Cyprus: a checklist for your situation",
+    "lead": "The documents to get married in Cyprus are prepared in Israel, before you fly. For Israeli citizens the core set is a valid passport, a copy of the birth certificate and the tamtzit rishum (תמצית\u00a0רישום): an extract from the Population Registry that shows your marital status. The extract needs an apostille, and so does its notarised English translation. Below are the requirements for getting married in Cyprus in each situation, and every step from the Hebrew extract to the certified translation.",
+    "cta": "Check your list on WhatsApp",
+    "whatsappMessage": "Hi FlyWed, we are preparing the documents to get married in Cyprus. Could you go through the list with us?",
+    "secondary": {
+      "label": "What the tamtzit rishum is",
+      "href": "#tamtzit-rishum"
+    },
+    "stamp": "CHECKLIST · DOCUMENTS · 2026"
+  },
+  "summary": "For a civil wedding in Cyprus, each of you brings a valid passport and a document showing your marital status. For Israeli citizens that means the Population Registry extract with an apostille, a notarised English translation of it, also with an apostille, and a copy of the birth certificate. A divorced partner adds the divorce decree, and a widowed partner the death certificate, each with a translation and an apostille. A partner with another citizenship brings the equivalent documents from their own country. The town hall in Cyprus accepts documents in English or Greek, issued within the last three months.",
+  "facts": [
+    {
+      "value": "3 months",
+      "label": "How long the documents are valid, from the date of issue"
+    },
+    {
+      "value": "4",
+      "label": "Documents each, when you are both Israeli and never married"
+    },
+    {
+      "value": "2",
+      "label": "Apostilles: one on the extract, one on its notarised translation"
+    }
+  ],
+  "picker": {
+    "kicker": "Four situations",
+    "title": "Which list is yours?",
+    "text": "Each situation has its own complete list. Pick yours: under each list there is a button that prints only that list.",
+    "profiles": [
+      {
+        "section": "never-married",
+        "label": "You are both Israeli and never married",
+        "text": "Four documents each"
+      },
+      {
+        "section": "divorced",
+        "label": "One or both of you are divorced",
+        "text": "Plus the divorce decree and its translation"
+      },
+      {
+        "section": "widowed",
+        "label": "One of you is widowed",
+        "text": "Plus the death certificate and its translation"
+      },
+      {
+        "section": "foreign-partner",
+        "label": "One of you has another citizenship",
+        "text": "Documents from their country, with apostilles and translations"
+      }
+    ],
+    "print": "Print this list"
+  },
+  "sections": [
+    {
+      "type": "checklist",
+      "id": "never-married",
+      "kicker": "Two Israeli passports",
+      "title": "You are both Israeli and never married",
+      "lead": "Each of you prepares your own set. These are the documents Paphos Municipality asks Israeli citizens for.",
+      "groups": [
+        {
+          "title": "For each of you",
+          "items": [
+            {
+              "text": "Valid passport"
+            },
+            {
+              "text": "Population Registry extract from the Ministry of Interior, with an apostille",
+              "note": "The tamtzit rishum, in Hebrew, showing your marital status"
+            },
+            {
+              "text": "Notarised English translation of the extract, with an apostille",
+              "note": "A separate apostille on the translation, not only on the extract"
+            },
+            {
+              "text": "Copy of the birth certificate"
+            }
+          ]
+        }
+      ],
+      "note": "Based on the Paphos Municipality document guide for Israeli citizens (2026). Other town halls may differ slightly. All documents are valid for three months from the date of issue."
+    },
+    {
+      "type": "checklist",
+      "id": "divorced",
+      "kicker": "Divorced",
+      "title": "One or both of you are divorced",
+      "lead": "If you were married before, you show how that marriage ended: Cypriot law asks a divorced partner for the divorce decree. The rest of the documents are the same as for everyone.",
+      "groups": [
+        {
+          "title": "For each of you",
+          "items": [
+            {
+              "text": "Valid passport"
+            },
+            {
+              "text": "Population Registry extract from the Ministry of Interior, with an apostille"
+            },
+            {
+              "text": "Notarised English translation of the extract, with an apostille"
+            },
+            {
+              "text": "Copy of the birth certificate"
+            }
+          ]
+        },
+        {
+          "title": "In addition, for the divorced partner",
+          "items": [
+            {
+              "text": "Divorce decree, with an apostille"
+            },
+            {
+              "text": "English translation of the divorce decree, with an apostille"
+            }
+          ]
+        }
+      ],
+      "note": "If you are both divorced, each of you brings your own decree and its translation."
+    },
+    {
+      "type": "checklist",
+      "id": "widowed",
+      "kicker": "Widowed",
+      "title": "One of you is widowed",
+      "lead": "If your previous spouse has died, you also bring the death certificate, as Cypriot law requires. The rest of the documents are the same as for everyone.",
+      "groups": [
+        {
+          "title": "For each of you",
+          "items": [
+            {
+              "text": "Valid passport"
+            },
+            {
+              "text": "Population Registry extract from the Ministry of Interior, with an apostille"
+            },
+            {
+              "text": "Notarised English translation of the extract, with an apostille"
+            },
+            {
+              "text": "Copy of the birth certificate"
+            }
+          ]
+        },
+        {
+          "title": "In addition, for the widowed partner",
+          "items": [
+            {
+              "text": "Death certificate of the late spouse, with an apostille"
+            },
+            {
+              "text": "English translation of the death certificate, with an apostille"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "checklist",
+      "id": "foreign-partner",
+      "kicker": "Another citizenship",
+      "title": "One of you has another citizenship",
+      "lead": "The foreign partner brings documents from their own country, usually with an apostille and an official English translation. The requirements vary by country and by town hall, so we check the list with you for their country before you set a date.",
+      "groups": [
+        {
+          "title": "The foreign partner",
+          "items": [
+            {
+              "text": "Valid passport"
+            },
+            {
+              "text": "Certificate of Marital Status from their home country",
+              "note": "Issued within the last three months"
+            },
+            {
+              "text": "Birth certificate"
+            },
+            {
+              "text": "Divorce decree or death certificate of a former spouse",
+              "note": "Only if previously married"
+            },
+            {
+              "text": "Name change documents",
+              "note": "If the name has changed; Ayia Napa Municipality, for example, asks for them"
+            },
+            {
+              "text": "An apostille and an official English translation for each document",
+              "note": "Documents from EU countries are usually exempt from the apostille"
+            }
+          ]
+        },
+        {
+          "title": "The Israeli partner",
+          "items": [
+            {
+              "text": "Valid passport"
+            },
+            {
+              "text": "Population Registry extract from the Ministry of Interior, with an apostille"
+            },
+            {
+              "text": "Notarised English translation of the extract, with an apostille"
+            },
+            {
+              "text": "Copy of the birth certificate"
+            },
+            {
+              "text": "Divorce decree or death certificate, with a translation and an apostille",
+              "note": "Only if previously married"
+            }
+          ]
+        }
+      ],
+      "note": "The apostille exemption for documents from EU countries comes from EU Regulation 2016/1191, and Cyprus is an EU member. A translation into English or Greek may still be needed.",
+      "more": {
+        "label": "Mixed marriage in Israel: marrying a foreign partner through Cyprus",
+        "page": "mixedCouples"
+      }
+    },
+    {
+      "type": "steps",
+      "id": "tamtzit-rishum",
+      "kicker": "Tamtzit rishum",
+      "title": "The registry extract: from the Hebrew original to an apostilled translation",
+      "lead": "The tamtzit rishum is issued by the Population and Immigration Authority, part of the Ministry of Interior, and shows your marital status as recorded in the Population Registry. Paphos Municipality asks Israeli citizens for a marital status certificate in Hebrew with an apostille, which in practice is this extract, together with an English translation by a notary, also with an apostille. So if you are looking for the extract \"in English\", what you need is a notarised translation with its own apostille.",
+      "items": [
+        {
+          "when": "Step 1",
+          "title": "Request the extract",
+          "text": "Request an extract showing your marital status from the Population and Immigration Authority. Documents are valid for three months from the date of issue, so request it once your wedding date is set, and not too early."
+        },
+        {
+          "when": "Step 2",
+          "title": "Apostille on the extract",
+          "text": "The extract is a public document, and in Israel the apostille on public documents is issued by the Ministry of Foreign Affairs."
+        },
+        {
+          "when": "Step 3",
+          "title": "Notarised English translation",
+          "text": "A notary translates the extract into English and certifies the translation. Our team includes a notary who translates Israeli documents into English."
+        },
+        {
+          "when": "Step 4",
+          "title": "Apostille on the translation",
+          "text": "The notarised translation needs its own apostille. For notarial documents it is issued by the Magistrates' Court secretariat, not by the notary."
+        }
+      ],
+      "note": "The Israeli documents, meaning the extract, the translation and the apostilles, are not included in the package prices.",
+      "more": {
+        "label": "What the packages include, and what they don't",
+        "page": "packages",
+        "hash": "#always"
+      }
+    },
+    {
+      "type": "table",
+      "id": "town-hall",
+      "kicker": "At the town hall",
+      "title": "Getting married in Cyprus: the requirements the town hall checks",
+      "lead": "Before the ceremony you submit your documents at the town hall. These are the requirements set by the Cyprus marriage law and published by the municipalities, and what they mean in practice.",
+      "caption": "What is checked in the documents for a civil wedding in Cyprus",
+      "columns": [
+        "What is checked",
+        "What you need"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Date of issue",
+            "No more than three months old. That is what the law says, and the municipal websites say the same."
+          ]
+        },
+        {
+          "cells": [
+            "Language",
+            "English or Greek. A Hebrew document comes with a notarised English translation."
+          ]
+        },
+        {
+          "cells": [
+            "Apostille",
+            "On the extract and on its translation, and also on a divorce decree or death certificate and their translations. Each document gets its own apostille."
+          ]
+        },
+        {
+          "cells": [
+            "Original or copy",
+            "Originals: Nicosia Municipality, for example, asks for original documents. In Paphos a copy of the birth certificate is enough."
+          ]
+        },
+        {
+          "cells": [
+            "Marital status",
+            "A document showing the marital status of each of you. If you were married before, add the divorce decree or death certificate."
+          ]
+        },
+        {
+          "cells": [
+            "Personal declaration",
+            "You both come in person and declare that there is no impediment to the marriage and that neither of you is married or in a civil union."
+          ]
+        },
+        {
+          "cells": [
+            "Witnesses",
+            "Two witnesses over 18. Paphos Municipality also asks for copies of their passports."
+          ]
+        }
+      ],
+      "note": "Based on the Cyprus Marriage Law 104(I)/2003 and the websites of Paphos, Nicosia, Limassol and Ayia Napa municipalities. The links are in the sources list at the end of this page."
+    },
+    {
+      "type": "photo",
+      "photo": "registration-table-couple"
+    },
+    {
+      "type": "text",
+      "id": "before-the-flight",
+      "kicker": "Before you fly",
+      "title": "Send us scans of your documents first, then fly",
+      "body": [
+        "When your documents are ready, photograph or scan them and send them to us on WhatsApp. We go through them with you before your flight: the issue dates, the apostilles on the extract and on the translation, and that every document on your list is there.",
+        "You bring the originals with their apostilles to Cyprus and submit them at the town hall before the ceremony. In Paphos, for example, the documents are submitted at least one working day before the ceremony."
+      ],
+      "more": {
+        "label": "How to get married in Cyprus, step by step",
+        "page": "guide"
+      }
+    },
+    {
+      "type": "callout",
+      "title": "And after the wedding?",
+      "text": "After the ceremony you receive a new document: the marriage certificate. With it and the Cypriot apostille you register the marriage with the Population and Immigration Authority, within 30 days, free of charge and with no Hebrew translation.",
+      "more": {
+        "label": "Register a Cyprus marriage in Israel",
+        "page": "registration"
+      }
+    },
+    {
+      "type": "callout",
+      "title": "Planning a chuppah and kiddushin with a rabbi?",
+      "text": "A Jewish wedding needs different documents: both partners need a certificate of Jewish status and single status from their local rabbinate. We check the details with you before setting a date.",
+      "more": {
+        "label": "Jewish wedding in Cyprus with a rabbi",
+        "page": "jewishWedding"
+      }
+    },
+    {
+      "type": "sources",
+      "id": "sources",
+      "kicker": "Sources",
+      "title": "Official sources",
+      "items": [
+        {
+          "publisher": "Paphos Municipality",
+          "label": "Required documents guide 2026 (PDF)",
+          "url": "https://pafos.org.cy/wp-content/uploads/2026/10/Required-documents-guide-2026.pdf",
+          "checked": "2026-12-08"
+        },
+        {
+          "publisher": "Paphos Municipality",
+          "label": "Civil wedding",
+          "url": "https://pafos.org.cy/en/civil-wedding",
+          "checked": "2026-12-08"
+        },
+        {
+          "publisher": "Nicosia Municipality",
+          "label": "Civil marriages",
+          "url": "https://www.nicosia.org.cy/en-GB/municipality/civil-marriages/",
+          "checked": "2026-12-08"
+        },
+        {
+          "publisher": "Limassol Municipality",
+          "label": "Civil weddings",
+          "url": "https://limassol.org.cy/en/civil-weddings",
+          "checked": "2026-12-08"
+        },
+        {
+          "publisher": "Ayia Napa Municipality",
+          "label": "Wedding ceremonies",
+          "url": "https://www.agianapa.org.cy/en/services/wedding-ceremonies-honeymoons",
+          "checked": "2026-12-08"
+        },
+        {
+          "publisher": "CyLaw",
+          "label": "Marriage Law 104(I)/2003 (in Greek)",
+          "url": "https://www.cylaw.org/nomoi/enop/non-ind/2003_1_104/full.html",
+          "checked": "2026-12-08"
+        },
+        {
+          "publisher": "gov.il",
+          "label": "Apostille certificate (in Hebrew)",
+          "url": "https://www.gov.il/he/service/apostille-approval-for-countries",
+          "checked": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "faq": {
+    "kicker": "Questions about documents",
+    "title": "Questions about the documents to get married in Cyprus",
+    "items": [
+      {
+        "id": "tamtzit-rishum",
+        "q": "What is the tamtzit rishum, and why do I need it to marry in Cyprus?",
+        "a": "The tamtzit rishum is an extract from the Population Registry, issued by the Population and Immigration Authority, that shows your marital status. The town hall in Cyprus asks Israeli citizens for a marital status certificate in Hebrew with an apostille, and in practice that is this extract. You submit it together with a notarised English translation, which also has an apostille."
+      },
+      {
+        "id": "in-english",
+        "q": "Do I need the extract in English?",
+        "a": "The town hall asks for two documents: the extract in Hebrew with an apostille, and a notarised English translation of it with its own apostille. That is what the Paphos Municipality document guide for Israeli citizens says."
+      },
+      {
+        "id": "singlehood",
+        "q": "Do I need a certificate of single status for a civil marriage in Cyprus?",
+        "a": "Cyprus asks for a document showing the marital status of each partner. For Israeli citizens that is the Population Registry extract with an apostille, plus a notarised English translation that also has an apostille. A partner with another citizenship brings a Certificate of Marital Status from their own country. For a chuppah and kiddushin with a rabbi, on the other hand, you need a certificate of Jewish status and single status from your local rabbinate."
+      },
+      {
+        "id": "validity",
+        "q": "How long are the documents valid?",
+        "a": "Three months from the date of issue. Cypriot law and the municipalities ask for documents issued within the last three months, so request them once your wedding date is set, and not too early."
+      },
+      {
+        "id": "apostille",
+        "q": "Who issues the apostille on the extract and on the translation?",
+        "a": "In Israel, the apostille on a public document such as the extract is issued by the Ministry of Foreign Affairs. The apostille on a notarised translation is issued by the Magistrates' Court secretariat; the notary does not issue apostilles. In total there are two apostilles: one on the extract and one on the translation."
+      },
+      {
+        "id": "originals",
+        "q": "Do I bring originals, or are copies enough?",
+        "a": "Originals. Nicosia Municipality, for example, asks for original documents, while in Paphos a copy of the birth certificate is enough. Before your flight, send us scans of all your documents on WhatsApp and we will go through them with you."
+      },
+      {
+        "id": "included",
+        "q": "Are the Israeli documents included in the package?",
+        "a": "No. The extract, the translation and the apostilles are not included in the package prices. Our team includes a notary who translates Israeli documents into English. The Cypriot document, the marriage certificate with an apostille, comes with every package."
+      }
+    ]
+  },
+  "related": {
+    "kicker": "Read next",
+    "title": "More to know before the wedding",
+    "pages": [
+      "guide",
+      "registration",
+      "mixedCouples",
+      "packages"
+    ]
+  }
+}

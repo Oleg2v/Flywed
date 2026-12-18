@@ -1,0 +1,23 @@
+---
+/**
+ * /mixed-couples/ (+ /ru/mixed-couples/, /en/mixed-couples/ once their content files exist).
+ * Content: data/<locale>/mixed-couples.json.
+ *
+ * Topics that have their own page (documents, registration in Israel) get one short paragraph here
+ * and a link to that page under the section (strategy §5.3). The link text is the target page's own
+ * card title, and the link is left out while that page is not built in this language.
+ */
+import Page from '../../layouts/Page.astro';
+import MoreLink from '../../components/MoreLink.astro';
+import { staticPaths, isPublished, type Locale, type RouteKey } from '@flywed/core/i18n';
+import { pageCard } from '@flywed/core/seo';
+
+export const getStaticPaths = () => staticPaths('mixedCouples');
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const linkTo = (key: RouteKey) => (isPublished(key, locale) ? pageCard(key, locale).title : undefined);
+---
+<Page locale={locale} route="mixedCouples">
+  <Fragment slot="documents"><MoreLink locale={locale} page="documents" label={linkTo('documents')} /></Fragment>
+  <Fragment slot="after-wedding"><MoreLink locale={locale} page="registration" label={linkTo('registration')} /></Fragment>
+</Page>

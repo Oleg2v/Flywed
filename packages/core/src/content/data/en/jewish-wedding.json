@@ -1,0 +1,310 @@
+{
+  "seo": {
+    "title": "Jewish Wedding in Cyprus: Chuppah with a Rabbi | FlyWed",
+    "description": "Jewish wedding in Cyprus: a chuppah with a rabbi, a ketubah and two witnesses. Who can marry this way, the Rabbinate documents and registration in Israel.",
+    "focusKeyword": "jewish wedding in cyprus",
+    "keywords": [
+      "chuppah in cyprus",
+      "rabbi for a wedding in cyprus",
+      "jewish wedding cyprus",
+      "religious jewish wedding in cyprus",
+      "chuppah and kiddushin",
+      "rabbi for a wedding"
+    ],
+    "ogImage": "boho-canopy-cliff-sea",
+    "noindex": false
+  },
+  "updated": "2026-12-18",
+  "card": {
+    "title": "Jewish wedding in Cyprus",
+    "text": "Chuppah and kiddushin with a rabbi: who can marry this way, the Rabbinate’s certificate of Judaism and single status, and registration in Israel."
+  },
+  "hero": {
+    "crumb": "Jewish wedding",
+    "kicker": "Religious wedding in Cyprus · chuppah and kiddushin",
+    "h1": "Jewish wedding in Cyprus: chuppah with a rabbi",
+    "lead": "A Jewish wedding in Cyprus is a chuppah and kiddushin under Jewish law (halakha): a chuppah in Cyprus by the sea or in a garden, about an hour’s flight from Tel Aviv, with a rabbi, a ketubah (the Jewish marriage contract) and two witnesses. The marriage documents the rabbi issues are recognised by the Chief Rabbinate of Israel. We organise everything around the chuppah: the place, the design and the photography.",
+    "cta": "Ask about a chuppah on WhatsApp",
+    "whatsappMessage": "Hi FlyWed, we’re interested in a Jewish wedding with a rabbi in Cyprus (chuppah and kiddushin). Could you tell us more?",
+    "secondary": {
+      "label": "Documents you need",
+      "href": "#documents"
+    },
+    "stamp": "CHUPPAH · KIDDUSHIN · CYPRUS"
+  },
+  "summary": "A Jewish wedding in Cyprus is a chuppah and kiddushin with a rabbi, for couples where both partners are Jewish under halakha. The marriage documents the rabbi issues are recognised by the Chief Rabbinate of Israel. For Israelis, preparation starts in Israel: the marriage registration office of your local rabbinate checks your Judaism and personal status and issues a certificate of Judaism and single status, which is valid for three months. We set the date with the rabbi and organise the place, the design and the photography.",
+  "facts": [
+    {
+      "value": "Both",
+      "label": "partners Jewish under halakha: the condition for a chuppah and kiddushin"
+    },
+    {
+      "value": "3 months",
+      "label": "validity of the Rabbinate’s certificate of Judaism and single status"
+    },
+    {
+      "value": "1 hour",
+      "label": "roughly the flight from Tel Aviv to Cyprus"
+    }
+  ],
+  "sections": [
+    {
+      "type": "choices",
+      "id": "who",
+      "kicker": "Who it is for",
+      "title": "Who a Jewish wedding in Cyprus is for",
+      "lead": "A chuppah and kiddushin are only possible when both partners are Jewish under halakha. The procedure of the Chief Rabbinate of Israel requires checking that both of you are Jewish before a marriage is registered, and “Jewish” in an Israeli ID card is not enough proof on its own.",
+      "items": [
+        {
+          "title": "You are both Jewish and have not been married before",
+          "text": "Each of you gets a certificate of Judaism and single status from the rabbinate, and we set a date with the rabbi while it is valid."
+        },
+        {
+          "title": "One of you has been married before",
+          "text": "A divorced partner shows the rabbinate the get (the Jewish divorce): the original divorce certificate and the rabbinical court’s record of the divorce. Divorced and widowed partners receive a certificate of Judaism and free-to-marry status instead of single status."
+        },
+        {
+          "title": "One of you is not Jewish, or Jewish law does not allow the marriage",
+          "text": "If one of you is not Jewish under halakha, or Jewish law forbids the two of you to marry (for example a kohen, a man from a priestly family, and a divorcee), a chuppah and kiddushin are not for you. Your route is a civil marriage in Cyprus, which Israel’s Ministry of Interior registers."
+        }
+      ],
+      "more": {
+        "label": "Civil marriage in Cyprus for mixed couples",
+        "page": "mixedCouples"
+      }
+    },
+    {
+      "type": "photo",
+      "photo": "boho-canopy-cliff-sea",
+      "caption": "A chuppah by the sea or in a garden: we choose the place and the design together."
+    },
+    {
+      "type": "checklist",
+      "id": "documents",
+      "kicker": "Documents",
+      "title": "Documents for the chuppah: the Rabbinate certificate",
+      "lead": "Israelis get the documents for a religious wedding in Israel, from the marriage registration office of their local rabbinate, which checks each partner’s Judaism and personal status. Before you start, we tell you exactly which documents you need in your situation.",
+      "groups": [
+        {
+          "title": "Each partner",
+          "items": [
+            {
+              "text": "Certificate of Judaism and single status (te’udat yahadut ve-ravakut)",
+              "note": "In Israel it is issued by the marriage registrar of the local rabbinate. Valid for three months."
+            },
+            {
+              "text": "Proof of Judaism",
+              "note": "For example, the parents’ marriage certificate from the rabbinate in Israel, or from a rabbi abroad recognised by the Chief Rabbinate of Israel."
+            },
+            {
+              "text": "Proof of Judaism from a rabbi abroad, if you were born outside Israel",
+              "note": "The local rabbinate sends it to the Chief Rabbinate for review."
+            }
+          ]
+        },
+        {
+          "title": "If you have been married before",
+          "items": [
+            {
+              "text": "Get: the original divorce certificate and the rabbinical court’s record",
+              "note": "for divorced partners"
+            },
+            {
+              "text": "Certificate of Judaism and free-to-marry status",
+              "note": "instead of single status, for divorced or widowed partners"
+            }
+          ]
+        }
+      ],
+      "note": "The Rabbinate certificate is valid for three months, so we plan the timing with you and agree it with the rabbi before the date is set."
+    },
+    {
+      "type": "steps",
+      "id": "how",
+      "kicker": "How it works",
+      "title": "A chuppah in Cyprus, step by step",
+      "lead": "From the first message to the chuppah. You request the Rabbinate documents yourselves; we tell you in advance what to ask for and when.",
+      "items": [
+        {
+          "title": "Message us on WhatsApp",
+          "text": "Tell us about yourselves: that you are both Jewish, whether either of you has been married before, and when you would like to marry. We tell you which documents you need."
+        },
+        {
+          "title": "Set the date with the rabbi",
+          "text": "We agree the date with the rabbi and choose the place with you, by the sea or in a garden, so that the Rabbinate certificates are valid on the wedding day."
+        },
+        {
+          "title": "Get the Rabbinate certificates",
+          "text": "Each of you goes to the marriage registration office of the local rabbinate, has your Judaism checked and receives the certificate of Judaism and single (or free-to-marry) status."
+        },
+        {
+          "title": "The chuppah in Cyprus",
+          "text": "The rabbi conducts the chuppah and kiddushin under halakha, with a ketubah and two witnesses, and issues the marriage documents. We organise the place, the design and the photography."
+        },
+        {
+          "title": "Registration in Israel",
+          "text": "We explain the route to registration in Israel in advance, before the date is set, so you know what to submit after the wedding and where."
+        }
+      ]
+    },
+    {
+      "type": "table",
+      "id": "registration",
+      "kicker": "Registration in Israel",
+      "title": "How a Jewish wedding abroad is registered in Israel",
+      "lead": "This is general information from official sources: the Chief Rabbinate of Israel’s marriage registration procedure, the rabbinical courts’ service and the procedure of the Population and Immigration Authority (often called the Ministry of Interior). We explain in advance which route fits you.",
+      "caption": "Official routes for registering in Israel a marriage held abroad, according to the Chief Rabbinate, the rabbinical courts and the Population and Immigration Authority",
+      "columns": [
+        "Route",
+        "What happens",
+        "What you receive"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Marriage file opened in Israel in advance",
+            "Israeli couples register to marry with a marriage registrar in Israel before the wedding. The registrar is responsible for the whole process, checks in advance that the rabbi conducting the chuppah abroad is recognised by the Chief Rabbinate of Israel, and the rabbi fills in a special form.",
+            "The registrar may issue an Israeli marriage certificate even though the chuppah took place abroad. The place of the chuppah is written on the certificate and on the ketubah."
+          ]
+        },
+        {
+          "cells": [
+            "Marriage approval by a rabbinical court",
+            "Couples who married abroad under Jewish law without registering in Israel first apply to the regional rabbinical court, with a form from the rabbi who conducted the chuppah.",
+            "A court ruling that approves the marriage (piskata), instead of a regular marriage certificate."
+          ]
+        },
+        {
+          "cells": [
+            "Public document from another country",
+            "The Population and Immigration Authority updates personal status on the basis of an original, authenticated public certificate (for example, with an apostille) or a declaratory judgment of a competent court.",
+            "Registration as married in the Population Registry. The service is free."
+          ]
+        }
+      ],
+      "note": "The table is general information, not legal advice. It is based on the Chief Rabbinate’s marriage registration procedure (2019), the rabbinical courts’ marriage approval service and Population and Immigration Authority procedure 2.11.0001.",
+      "more": {
+        "label": "Registering a Cyprus civil marriage in Israel",
+        "page": "registration"
+      }
+    },
+    {
+      "type": "callout",
+      "title": "A civil ceremony at the town hall as well?",
+      "text": "Some couples want a civil marriage at a Cyprus town hall as well as the chuppah, with a marriage certificate and an apostille. If that matters to you, we discuss it in advance and plan it together.",
+      "more": {
+        "label": "How to get married in Cyprus in a civil ceremony",
+        "page": "guide",
+        "fallback": "#how"
+      }
+    },
+    {
+      "type": "checklist",
+      "id": "organise",
+      "kicker": "What we organise",
+      "title": "A rabbi for a wedding in Cyprus, and everything around it",
+      "lead": "The chuppah and kiddushin are the rabbi’s. We organise everything around them and bring it together on one date.",
+      "groups": [
+        {
+          "items": [
+            {
+              "text": "Coordination with the rabbi",
+              "note": "before the date is set, in line with the validity of the Rabbinate certificates"
+            },
+            {
+              "text": "A place for the chuppah",
+              "note": "by the sea or in a garden"
+            },
+            {
+              "text": "Design of the chuppah and the venue"
+            },
+            {
+              "text": "Photography"
+            },
+            {
+              "text": "The documents and registration in Israel, explained in advance",
+              "note": "we tell you exactly what you need in your situation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "sources",
+      "id": "sources",
+      "kicker": "Sources",
+      "title": "Official sources",
+      "items": [
+        {
+          "label": "Marriage registration procedure, 2019 edition (PDF, Hebrew)",
+          "publisher": "Chief Rabbinate of Israel, gov.il",
+          "url": "https://www.gov.il/BlobFolder/policy/nohal_ishut1/he/Book%20nisuiin.pdf",
+          "checked": "2026-12-18"
+        },
+        {
+          "label": "Application for marriage approval (Hebrew)",
+          "publisher": "Rabbinical courts, gov.il",
+          "url": "https://www.gov.il/he/service/marriage-approval",
+          "checked": "2026-12-18"
+        },
+        {
+          "label": "Procedure 2.11.0001 on changes to personal status (PDF, Hebrew)",
+          "publisher": "Population and Immigration Authority, gov.il",
+          "url": "https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
+          "checked": "2026-12-18"
+        }
+      ]
+    }
+  ],
+  "faq": {
+    "kicker": "Questions",
+    "title": "Questions about the chuppah",
+    "items": [
+      {
+        "id": "recognised",
+        "q": "Is a chuppah in Cyprus recognised by the Rabbinate in Israel?",
+        "a": "The marriage documents the rabbi issues are recognised by the Chief Rabbinate of Israel. How exactly you register as married in Israel depends on your situation, and we explain the route in advance, before the date is set."
+      },
+      {
+        "id": "who-can",
+        "q": "Who can have a chuppah and kiddushin in Cyprus?",
+        "a": "Couples where both partners are Jewish under halakha. The Chief Rabbinate’s procedure requires checking that both of you are Jewish before a marriage is registered, and “Jewish” in an Israeli ID card is not enough proof on its own. If one of you is not Jewish, your route is a civil marriage in Cyprus, which Israel’s Ministry of Interior registers."
+      },
+      {
+        "id": "living-abroad",
+        "q": "One of us lives outside Israel. Where do we get the single-status certificate?",
+        "a": "In Israel the certificate is issued by the marriage registrar of the local rabbinate. Under the Chief Rabbinate’s procedure it can also come from a regional rabbinical court in Israel, or from a rabbinical court or community rabbi abroad that the Chief Rabbinate recognises. Tell us where each of you lives and we will tell you in advance what you need."
+      },
+      {
+        "id": "divorced",
+        "q": "One of us is divorced. Can we still have a chuppah?",
+        "a": "Yes, if Jewish law does not forbid the marriage. A divorced partner shows the rabbinate the get, meaning the original divorce certificate and the rabbinical court’s record, and receives a certificate of Judaism and free-to-marry status. Where halakha forbids the marriage, for example a kohen (a man from a priestly family) and a divorcee, the route is a civil marriage."
+      },
+      {
+        "id": "when-to-start",
+        "q": "When should we start?",
+        "a": "Before you request the Rabbinate certificates. They are valid for three months, so we first agree the date with you and the rabbi, and only then do you request them, so that they are valid on the wedding day."
+      },
+      {
+        "id": "civil-too",
+        "q": "Can we combine the chuppah with a civil marriage in Cyprus?",
+        "a": "If that matters to you, we discuss it in advance and plan it together. A civil marriage at a Cyprus town hall ends with a marriage certificate with an apostille, and that certificate is what you use to register the marriage in Israel."
+      },
+      {
+        "id": "where",
+        "q": "Where does the chuppah take place?",
+        "a": "By the sea or in a garden. We organise the place, the design and the photography, and agree the date with the rabbi."
+      }
+    ]
+  },
+  "related": {
+    "kicker": "Read next",
+    "title": "More to know before the wedding",
+    "pages": [
+      "mixedCouples",
+      "registration",
+      "documents",
+      "guide"
+    ]
+  }
+}

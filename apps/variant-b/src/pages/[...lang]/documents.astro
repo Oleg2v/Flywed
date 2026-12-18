@@ -1,0 +1,27 @@
+---
+/**
+ * /documents/ (+ /ru/documents/, /en/documents/): document checklists before the trip, one per
+ * situation. Content: data/<locale>/documents.json (schema/documents.ts: the inner page + picker).
+ * The picker ("which list is yours?") goes between the summary and the first section; every
+ * section it points at gets a "print this list" button (components/documents).
+ */
+import Page from '../../layouts/Page.astro';
+import DocsPicker from '../../components/documents/DocsPicker.astro';
+import PrintList from '../../components/documents/PrintList.astro';
+import { staticPaths, type Locale } from '@flywed/core/i18n';
+import { getPageCopy } from '@flywed/core/content';
+import { sectionNumbers } from '../../lib/page';
+
+export const getStaticPaths = () => staticPaths('documents');
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = getPageCopy('documents', locale);
+const picker = c.picker;
+const numbers = sectionNumbers(c.sections);
+---
+<Page locale={locale} route="documents">
+  {picker && <Fragment slot="before"><DocsPicker picker={picker} numbers={numbers} /></Fragment>}
+  {picker?.profiles.map((p) => (
+    <Fragment slot={p.section}><PrintList section={p.section} label={picker.print} /></Fragment>
+  ))}
+</Page>

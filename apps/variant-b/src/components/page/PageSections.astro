@@ -16,6 +16,7 @@ import Sources from './Sources.astro';
 import PackageCards from './PackageCards.astro';
 import Choices from './Choices.astro';
 import PagePhoto from './PagePhoto.astro';
+import MoreLink from '../MoreLink.astro';
 import PackagesGrid from '../PackagesGrid.astro';
 import PackagesAfter from '../PackagesAfter.astro';
 import { sectionNumbers, hasHead } from '../../lib/page';
@@ -26,7 +27,7 @@ const hasCards = sections.some((b) => b.type === 'packages');
 ---
 {sections.map((b) => {
   if (!hasHead(b)) {
-    if (b.type === 'callout') return <Callout block={b} />;
+    if (b.type === 'callout') return <Callout block={b} locale={locale} />;
     if (b.type === 'photo') return <PagePhoto block={b} locale={locale} />;
     return null;
   }
@@ -42,6 +43,7 @@ const hasCards = sections.some((b) => b.type === 'packages');
       {b.type === 'included' && <PackagesAfter locale={locale} class="ps__after" />}
       {b.type === 'choices' && <Choices block={b} locale={locale} cards={hasCards} />}
       {extra[b.id] && <Fragment set:html={extra[b.id]} />}
+      {b.more && <MoreLink locale={locale} page={b.more.page} hash={b.more.hash} fallback={b.more.fallback} label={b.more.label} class="ps__more" />}
     </Section>
   );
 })}

@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "ogImageAlt": "FlyWed: civil marriage in Cyprus for couples from Israel"
+  },
+  "a11y": {
+    "skip": "Skip to content",
+    "navLabel": "Main navigation",
+    "menuOpen": "Open the menu",
+    "menuClose": "Close the menu",
+    "newTab": "(opens in a new tab)",
+    "whatsappLabel": "Message us on WhatsApp",
+    "home": "FlyWed home page"
+  },
+  "nav": [
+    {
+      "label": "Packages",
+      "page": "packages",
+      "fallback": "#packages"
+    },
+    {
+      "label": "Guide",
+      "page": "guide",
+      "fallback": "#how"
+    },
+    {
+      "label": "Documents",
+      "page": "documents",
+      "fallback": "#documents"
+    },
+    {
+      "label": "Registration",
+      "page": "registration"
+    },
+    {
+      "label": "Mixed couples",
+      "page": "mixedCouples"
+    },
+    {
+      "label": "Jewish wedding",
+      "page": "jewishWedding",
+      "fallback": "#chuppah"
+    }
+  ],
+  "contact": {
+    "whatsappMessage": "Hi FlyWed, we would like to get married in Cyprus. Could you tell us more?",
+    "russianButton": "Написать по-русски",
+    "russianMessage": "Здравствуйте! Хотим пожениться на Кипре. Расскажите, пожалуйста, подробнее."
+  },
+  "cta": {
+    "h2": "Want to get married in Cyprus?",
+    "lines": [
+      "Two passports.",
+      "One certificate.",
+      "Start with a message."
+    ],
+    "text": "Message us on WhatsApp. We will go through the documents and dates with you and help you choose a package.",
+    "button": "Message us on WhatsApp",
+    "instagram": "Follow us on Instagram"
+  },
+  "footer": {
+    "tagline": "Official civil weddings and marriages in Cyprus for couples from Israel.",
+    "navTitle": "On this site",
+    "links": [
+      {
+        "label": "Why Cyprus",
+        "page": "home",
+        "hash": "#why"
+      },
+      {
+        "label": "Gallery",
+        "page": "home",
+        "hash": "#gallery"
+      },
+      {
+        "label": "Reviews",
+        "page": "home",
+        "hash": "#reviews"
+      },
+      {
+        "label": "FAQ",
+        "page": "home",
+        "hash": "#faq"
+      }
+    ],
+    "contactTitle": "Contact",
+    "whatsappHe": "Message us on WhatsApp",
+    "whatsappRu": "WhatsApp in Russian",
+    "instagram": "Instagram",
+    "disclaimer": "The information on this site is general and is not legal advice. The requirements of Cyprus town halls and of Israel's Population Authority can change, so we check the current rules with you before you travel.",
+    "copyright": "© 2026 FlyWed",
+    "route": "TLV — PFO — TLV",
+    "credit": "Design and development"
+  },
+  "languages": {
+    "label": "Languages",
+    "names": {
+      "he": "עברית",
+      "ru": "Русский",
+      "en": "English"
+    }
+  },
+  "pageUi": {
+    "home": "Wedding in Cyprus",
+    "breadcrumbs": "Breadcrumb",
+    "updated": "Updated",
+    "readingTime": "{min} min read",
+    "toc": "On this page",
+    "summary": "In short",
+    "checked": "Checked",
+    "more": "Read more",
+    "seePackage": "See the package"
+  },
+  "notFound": {
+    "title": "Page not found — FlyWed",
+    "code": "404 · TLV — ? — PFO",
+    "h1": "This page was not found",
+    "text": "The link may have changed. Everything about getting married in Cyprus, from packages and documents to frequently asked questions, is on the home page.",
+    "home": "Go to the home page",
+    "whatsapp": "Message us on WhatsApp"
+  }
+}

@@ -44,7 +44,13 @@ export const homeSchema = z.strictObject({
   facts: z.strictObject({ title: text(), items: list(valueLabel()) }),
   /** the client's own figures, as published by the client */
   stats: list(valueLabel()),
-  why: z.strictObject({ ...sectionHead, points: list(titleText()), photos: list(photoKey()) }),
+  why: z.strictObject({
+    ...sectionHead,
+    points: list(titleText()),
+    photos: list(photoKey()),
+    /** link to the mixed-couples page (shown once that page is published) */
+    more: opt(text()),
+  }),
   how: z.strictObject({
     ...sectionHead,
     steps: list(titleText()),

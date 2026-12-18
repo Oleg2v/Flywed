@@ -8,3 +8,6 @@ Self-hosted font subsets for Variant B (all SIL Open Font License 1.1).
   (`@fontsource-variable/noto-sans` 5.3.1, `noto-sans-cyrillic-wdth-normal.woff2`), subset to
   U+0400–045F, U+0490–0491, U+04B0–04B1, U+2116. The wdth axis keeps Russian headings as condensed
   as Hebrew and Latin ones. Loaded only where Cyrillic is on the page (`unicode-range`).
+- `fw-sans-quotes.woff2`: the same Noto Sans variable (`noto-sans-latin-wdth-normal.woff2`, same axes),
+  subset to the Russian quotation marks « » (U+00AB, U+00BB) only, 1.6 KB. Neither Latin file has them;
+  without it they would fall back to Arial. Never preloaded, fetched only by pages that show « ».

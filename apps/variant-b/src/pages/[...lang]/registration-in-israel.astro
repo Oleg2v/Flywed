@@ -1,0 +1,19 @@
+---
+/**
+ * /registration-in-israel/ (+ /ru/registration-in-israel/, /en/registration-in-israel/ once their content files exist).
+ * Content: data/<locale>/registration-in-israel.json.
+ *
+ * After the wedding: the Cyprus apostille on the marriage certificate (section "apostille"),
+ * registration with the Population and Immigration Authority within 30 days, the embassy in
+ * Nicosia, name change and what "registered" means. Topics owned by other pages (Israeli
+ * documents before the trip, the foreign spouse's status, the step-by-step guide, the packages)
+ * get one sentence and a "more" link in the content file (strategy §5.3).
+ */
+import Page from '../../layouts/Page.astro';
+import { staticPaths, type Locale } from '@flywed/core/i18n';
+
+export const getStaticPaths = () => staticPaths('registration');
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<Page locale={locale} route="registration" />

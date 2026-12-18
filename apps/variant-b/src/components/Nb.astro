@@ -3,11 +3,17 @@
  * Renders copy unchanged, but keeps a one-letter Hebrew prefix with the Latin word that
  * follows it ("ב-WhatsApp", "ב-Instagram"), so the prefix is never left alone at a line end,
  * keeps "€" on the line of its amount ("2,000 €"), and isolates law numbers ("104(I)/2003")
- * as LTR so RTL text does not reorder them.
+ * as LTR so RTL text does not reorder them. In Russian copy it keeps one-letter words
+ * ("с", "в", "и") with the next word and never starts a line with a spaced dash.
  */
 interface Props { text: string }
 const { text } = Astro.props;
 const LAW = /^\d+\([A-Za-z0-9]+\)(?:\/\d+)?$/;
-const parts = text.replace(/(\d) €/g, '$1\u00a0€').split(/((?<![\p{L}\p{N}])[בהוכלמש]-[A-Za-z][A-Za-z0-9]*|(?<![\p{L}\p{N}])\d+\([A-Za-z0-9]+\)(?:\/\d+)?)/u);
+const parts = text
+  .replace(/(\d) €/g, '$1\u00a0€')
+  // Russian: a one-letter word ("в", "с", "и") stays with the next word, and a spaced dash stays on the line of the word before it
+  .replace(/(?<![\p{L}\p{N}])(\p{Script=Cyrillic}) (?=\S)/gu, '$1\u00a0')
+  .replace(/(?<=\p{Script=Cyrillic}[,.)]?) (?=— )/gu, '\u00a0')
+  .split(/((?<![\p{L}\p{N}])[בהוכלמש]-[A-Za-z][A-Za-z0-9]*|(?<![\p{L}\p{N}])\d+\([A-Za-z0-9]+\)(?:\/\d+)?)/u);
 ---
 {parts.map((p, i) => (i % 2 ? (LAW.test(p) ? <span dir="ltr">{p}</span> : <span class="nobr">{p}</span>) : p))}

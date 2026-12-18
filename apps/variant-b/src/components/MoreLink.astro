@@ -1,11 +1,14 @@
 ---
-/** "Read more" link from a homepage section to its own page. Renders nothing while that page is not built. */
+/**
+ * "Read more" link from a section to its own page. Renders nothing while that page is not built
+ * (unless `fallback`, a homepage section such as "#how", is given). `hash` adds a section of the page.
+ */
 import type { Locale, RouteKey } from '@flywed/core/i18n';
 import { pageHref } from '@flywed/core/i18n';
 import Icon from './Icon.astro';
-interface Props { locale: Locale; page: RouteKey; label?: string; class?: string }
-const { locale, page, label, class: cls } = Astro.props;
-const href = label ? pageHref(page, locale) : null;
+interface Props { locale: Locale; page: RouteKey; label?: string; class?: string; hash?: string; fallback?: string }
+const { locale, page, label, class: cls, hash, fallback } = Astro.props;
+const href = label ? (pageHref(page, locale, hash) ?? (fallback ? pageHref('home', locale, fallback) : null)) : null;
 ---
 {href && (
   <p class:list={['more', cls]}>

@@ -11,13 +11,18 @@
  */
 import { z } from 'astro/zod';
 import {
-  text, opt, list, optList, slug, anchor, httpsUrl, isoDate, routeKey, photoKey, uniqueBy, pageBase, valueLabel,
+  text, opt, list, optList, slug, anchor, httpsUrl, isoDate, routeKey, photoKey, uniqueBy, pageBase, valueLabel, pageLink,
 } from './common.ts';
 
 const shown = (v: unknown) => (v === undefined ? 'nothing' : JSON.stringify(v));
 
-/** Numbered section heading: anchor id (latin, unique in the page), small kicker, H2, intro. */
-const head = { id: slug(), kicker: opt(text()), title: text(), lead: opt(text()) };
+/**
+ * Numbered section heading: anchor id (latin, unique in the page), small kicker, H2, intro, and an
+ * optional link to the page that owns a related topic, drawn after the section ("one sentence and a
+ * link to its own page", strategy §5.3). Hidden while that page is not built in the language.
+ */
+const more = opt(pageLink());
+const head = { id: slug(), kicker: opt(text()), title: text(), lead: opt(text()), more };
 
 /** Paragraphs of running text. */
 const textBlock = z.strictObject({ type: z.literal('text'), ...head, body: list(text()) });
@@ -63,6 +68,7 @@ const calloutBlock = z.strictObject({
   tone: opt(z.enum(['note', 'warning'], { error: 'must be "note" or "warning"' })),
   title: opt(text()),
   text: text(),
+  more,
 });
 
 /** Official sources with the date they were checked (also JSON-LD "citation" on guides). */

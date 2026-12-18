@@ -1,18 +1,22 @@
 ---
 /** "callout" block: a red-ruled note between sections (like the chuppah condition box). */
 import type { BlockOf } from '@flywed/core/content';
+import type { Locale } from '@flywed/core/i18n';
+import MoreLink from '../MoreLink.astro';
 import Nb from '../Nb.astro';
-interface Props { block: BlockOf<'callout'> }
-const { block } = Astro.props;
+interface Props { block: BlockOf<'callout'>; locale: Locale }
+const { block, locale } = Astro.props;
 ---
 <aside class:list={['co', { 'co--warn': block.tone === 'warning' }]}>
   {block.title && <p class="co__t">{block.title}</p>}
   <p class="co__p"><Nb text={block.text} /></p>
+  {block.more && <MoreLink locale={locale} page={block.more.page} hash={block.more.hash} fallback={block.more.fallback} label={block.more.label} class="co__more" />}
 </aside>
 
 <style>
   .co { margin-block-start: clamp(2.4rem, 1.6rem + 2.5vw, 4rem); padding: 1.1rem 1.3rem; max-inline-size: 44rem; background: var(--paper); border: 1.5px solid var(--red-ink); display: grid; gap: 0.4rem; }
   .co__t { font-weight: 800; font-stretch: 80%; font-size: var(--fs-lg); line-height: 1.2; }
   .co__p { color: var(--ink-2); }
+  .co :global(.co__more) { margin-block-start: 0.2rem; }
   .co--warn { border-inline-start-width: 6px; background: color-mix(in oklab, var(--marker) 22%, var(--paper)); }
 </style>

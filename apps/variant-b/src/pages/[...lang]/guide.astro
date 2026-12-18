@@ -1,0 +1,20 @@
+---
+/**
+ * /guide/ (+ /ru/guide/, /en/guide/ once their content files exist): how to get married in Cyprus,
+ * step by step. Content: data/<locale>/guide.json (schema/guide.ts = the shared inner page + timeline).
+ * The day-by-day plan (timeline) is drawn inside the section with id "days"; topics owned by other
+ * pages link there from their section ("more" in the JSON), per strategy §5.3.
+ */
+import Page from '../../layouts/Page.astro';
+import Timeline from '../../components/guide/Timeline.astro';
+import { getPageCopy } from '@flywed/core/content';
+import { staticPaths, type Locale } from '@flywed/core/i18n';
+
+export const getStaticPaths = () => staticPaths('guide');
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const c = getPageCopy('guide', locale);
+---
+<Page locale={locale} route="guide">
+  <Fragment slot="days"><Timeline timeline={c.timeline} /></Fragment>
+</Page>

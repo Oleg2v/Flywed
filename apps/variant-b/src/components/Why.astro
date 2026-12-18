@@ -2,6 +2,8 @@
 import { Picture } from 'astro:assets';
 import { getHome, getPhoto, HOME_SECTIONS } from '@flywed/core/content';
 import type { Locale } from '@flywed/core/i18n';
+import MoreLink from './MoreLink.astro';
+import Nb from './Nb.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const h = getHome(locale);
@@ -12,7 +14,7 @@ const photos = h.why.photos.map((k) => getPhoto(k, locale));
     <header class="section-head why__head">
       <p class="kicker">{h.why.kicker}</p>
       <h2 id="why-title" data-split>{h.why.h2}</h2>
-      <p class="lead">{h.why.intro}</p>
+      <p class="lead"><Nb text={h.why.intro} /></p>
     </header>
     <div class="why__grid">
       <ol class="why__list" role="list">
@@ -20,7 +22,7 @@ const photos = h.why.photos.map((k) => getPhoto(k, locale));
           <li class:list={['why__item', { 'is-on': i === 0 }]} data-why-item={i}>
             <span class="why__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="why__t">{p.title}</h3>
-            <p class="why__p">{p.text}</p>
+            <p class="why__p"><Nb text={p.text} /></p>
           </li>
         ))}
       </ol>
@@ -37,6 +39,7 @@ const photos = h.why.photos.map((k) => getPhoto(k, locale));
         </div>
       </div>
     </div>
+    <MoreLink locale={locale} page="mixedCouples" label={h.why.more} />
   </div>
 </section>
 

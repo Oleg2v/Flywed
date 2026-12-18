@@ -1,0 +1,10 @@
+---
+/** /jewish-wedding/ (+ /ru/jewish-wedding/, /en/jewish-wedding/ once their content files exist). Content: data/<locale>/jewish-wedding.json */
+import Page from '../../layouts/Page.astro';
+import { staticPaths, type Locale } from '@flywed/core/i18n';
+
+export const getStaticPaths = () => staticPaths('jewishWedding');
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<Page locale={locale} route="jewishWedding" />

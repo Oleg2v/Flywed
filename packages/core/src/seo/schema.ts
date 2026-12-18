@@ -16,6 +16,8 @@ export const ids = {
   logo: `${SITE_URL}/#logo`,
   service: (locale: Locale) => `${SITE_URL}${LOCALES[locale].prefix}/#service`,
   serviceChuppah: (locale: Locale) => `${SITE_URL}${LOCALES[locale].prefix}/#service-chuppah`,
+  /** Service described by an inner page (its own node, not the homepage's #service) */
+  pageService: (url: string) => `${url}#service`,
   webpage: (url: string) => `${url}#webpage`,
   breadcrumb: (url: string) => `${url}#breadcrumb`,
   article: (url: string) => `${url}#article`,
@@ -162,6 +164,8 @@ export function articleNode(a: ArticleInput): Json {
 }
 
 export interface ServiceInput {
+  /** @id of the node (default: the homepage Service of this locale, ids.service) */
+  id?: string;
   url: string;
   locale: Locale;
   name: string;
@@ -182,7 +186,7 @@ export function serviceNode(s: ServiceInput): Json {
   const prices = s.packages.map((p) => p.pkg.priceEur);
   return {
     '@type': 'Service',
-    '@id': ids.service(s.locale),
+    '@id': s.id ?? ids.service(s.locale),
     name: s.name,
     serviceType: s.serviceType,
     description: s.description,

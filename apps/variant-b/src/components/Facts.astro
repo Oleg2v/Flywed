@@ -1,6 +1,7 @@
 ---
 import { getHome } from '@flywed/core/content';
 import type { Locale } from '@flywed/core/i18n';
+import Nb from './Nb.astro';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const h = getHome(locale);
@@ -9,7 +10,7 @@ const h = getHome(locale);
   <div class="wrap">
     <div class="facts__top">
       <h2 id="facts-title" class="label">{h.facts.title}</h2>
-      <p class="facts__summary">{h.summary}</p>
+      <p class="facts__summary"><Nb text={h.summary} /></p>
     </div>
     <dl class="facts__list">
       {h.facts.items.map((f, i) => (

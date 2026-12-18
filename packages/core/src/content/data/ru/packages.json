@@ -1,0 +1,458 @@
+{
+  "packages": [
+    {
+      "id": "registration",
+      "priceEur": 500,
+      "apostille": true,
+      "name": "Регистрация в мэрии",
+      "tagline": "Только официальная часть, без дополнений. Частый выбор пар с разным гражданством.",
+      "venue": "Мэрия на Кипре",
+      "items": [
+        {
+          "text": "Все муниципальные пошлины",
+          "key": "registration"
+        },
+        {
+          "text": "Официальное свидетельство о браке с апостилем",
+          "key": "apostille"
+        },
+        {
+          "text": "Координатор, который вас сопровождает",
+          "key": "coordinator"
+        },
+        {
+          "text": "Трансфер: отель — мэрия — отель",
+          "key": "transfer"
+        },
+        {
+          "text": "Консультации и координация до дня церемонии",
+          "key": "documents"
+        }
+      ]
+    },
+    {
+      "id": "town-hall-ceremony",
+      "priceEur": 900,
+      "apostille": true,
+      "name": "Торжественная церемония в мэрии",
+      "tagline": "Официальная регистрация в атмосфере свадьбы: оформление, фотограф и шампанское.",
+      "venue": "Церемониальный зал мэрии",
+      "items": [
+        {
+          "text": "Все муниципальные пошлины",
+          "key": "registration"
+        },
+        {
+          "text": "Официальное свидетельство о браке с апостилем",
+          "key": "apostille"
+        },
+        {
+          "text": "Координатор, в том числе поездка в мэрию для проверки документов в день церемонии",
+          "key": "coordinator"
+        },
+        {
+          "text": "Трансферы",
+          "key": "transfer"
+        },
+        {
+          "text": "Официальная церемония бракосочетания",
+          "key": "ceremony"
+        },
+        {
+          "text": "Профессиональный фотограф — 2 часа",
+          "key": "photo"
+        },
+        {
+          "text": "Оформление места церемонии: две стойки с цветами и украшение стола регистрации",
+          "key": "decor"
+        },
+        {
+          "text": "Бутылка шампанского и два бокала",
+          "key": "champagne"
+        }
+      ]
+    },
+    {
+      "id": "aphrodite-gardens",
+      "priceEur": 1200,
+      "apostille": true,
+      "name": "Сады Афродиты",
+      "tagline": "Официальная церемония в Садах Афродиты, с букетом, макияжем и причёской. Один из самых востребованных пакетов.",
+      "venue": "Сады Афродиты",
+      "items": [
+        {
+          "text": "Все муниципальные пошлины",
+          "key": "registration"
+        },
+        {
+          "text": "Официальное свидетельство о браке с апостилем",
+          "key": "apostille"
+        },
+        {
+          "text": "Координатор",
+          "key": "coordinator"
+        },
+        {
+          "text": "Трансферы",
+          "key": "transfer"
+        },
+        {
+          "text": "Официальная церемония в Садах Афродиты",
+          "key": "ceremony"
+        },
+        {
+          "text": "Профессиональный фотограф — 2 часа",
+          "key": "photo"
+        },
+        {
+          "text": "Оформление места церемонии",
+          "key": "decor"
+        },
+        {
+          "text": "Букет невесты",
+          "key": "flowers"
+        },
+        {
+          "text": "Макияж и причёска от стилиста",
+          "key": "makeup"
+        },
+        {
+          "text": "Бутылка шампанского и два бокала",
+          "key": "champagne"
+        }
+      ]
+    },
+    {
+      "id": "seaside-ceremony",
+      "priceEur": 1550,
+      "apostille": true,
+      "name": "Церемония у моря",
+      "tagline": "Официальная регистрация и романтичная церемония у самой воды, во второй половине дня.",
+      "venue": "Берег моря",
+      "items": [
+        {
+          "text": "Все муниципальные пошлины",
+          "key": "registration"
+        },
+        {
+          "text": "Официальная регистрация брака и свидетельство с апостилем",
+          "key": "apostille"
+        },
+        {
+          "text": "Координатор",
+          "key": "coordinator"
+        },
+        {
+          "text": "Трансферы",
+          "key": "transfer"
+        },
+        {
+          "text": "Церемония у моря, после 15:00",
+          "key": "ceremony"
+        },
+        {
+          "text": "Текст церемонии на английском (при необходимости — и на русском)",
+          "key": "other"
+        },
+        {
+          "text": "Профессиональный фотограф — 2 часа",
+          "key": "photo"
+        },
+        {
+          "text": "Свадебная арка и букет невесты",
+          "key": "flowers"
+        },
+        {
+          "text": "Шампанское, бокалы и подушечка для колец",
+          "key": "champagne"
+        }
+      ]
+    },
+    {
+      "id": "all-inclusive",
+      "priceEur": 2000,
+      "apostille": true,
+      "name": "Всё включено у моря",
+      "tagline": "Целая свадьба без забот: церемония на берегу, три часа съёмки, свадебный торт и сезонные фрукты.",
+      "venue": "Берег моря",
+      "items": [
+        {
+          "text": "Все муниципальные пошлины",
+          "key": "registration"
+        },
+        {
+          "text": "Официальная регистрация брака и свидетельство с апостилем",
+          "key": "apostille"
+        },
+        {
+          "text": "Полное сопровождение координатора",
+          "key": "coordinator"
+        },
+        {
+          "text": "Трансферы",
+          "key": "transfer"
+        },
+        {
+          "text": "Церемония у моря",
+          "key": "ceremony"
+        },
+        {
+          "text": "Профессиональный фотограф — 3 часа",
+          "key": "photo"
+        },
+        {
+          "text": "Свадебная арка и цветочное оформление",
+          "key": "flowers"
+        },
+        {
+          "text": "Макияж и причёска",
+          "key": "makeup"
+        },
+        {
+          "text": "Свадебный торт и сезонные фрукты",
+          "key": "cake"
+        }
+      ]
+    }
+  ],
+  "compare": [
+    {
+      "id": "fees",
+      "label": "Муниципальные пошлины",
+      "values": {
+        "registration": {
+          "included": true
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "apostille",
+      "label": "Свидетельство с апостилем",
+      "values": {
+        "registration": {
+          "included": true
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "coordinator",
+      "label": "Координатор",
+      "values": {
+        "registration": {
+          "included": true
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "Полное сопровождение"
+        }
+      }
+    },
+    {
+      "id": "transfer",
+      "label": "Трансферы",
+      "values": {
+        "registration": {
+          "included": true,
+          "detail": "Отель — мэрия — отель"
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "place",
+      "label": "Место церемонии",
+      "values": {
+        "registration": {
+          "included": true,
+          "detail": "Мэрия"
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "Мэрия, с оформлением"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "Сады Афродиты"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "У моря"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "У моря"
+        }
+      }
+    },
+    {
+      "id": "photo",
+      "label": "Фотосъёмка",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "2 часа"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "2 часа"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "2 часа"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "3 часа"
+        }
+      }
+    },
+    {
+      "id": "decor",
+      "label": "Оформление и цветы",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "Стойки и стол"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "Оформление и букет"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "Арка и букет"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "Арка и цветы"
+        }
+      }
+    },
+    {
+      "id": "beauty",
+      "label": "Макияж и причёска",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": false
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": false
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "treats",
+      "label": "Шампанское и угощение",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "Шампанское"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "Шампанское"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "Шампанское"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "Торт и сезонные фрукты"
+        }
+      }
+    }
+  ],
+  "labels": {
+    "perCouple": "за пару",
+    "ask": "Спросить о пакете",
+    "included": "Входит",
+    "notIncluded": "Не входит",
+    "compareCaption": "Что входит в каждый пакет",
+    "pick": "Выберите пакет",
+    "whatsappMessage": "Здравствуйте! Нас интересует пакет «{name}» ({price} €). Расскажите, пожалуйста, подробнее."
+  },
+  "notIncluded": {
+    "title": "Не входит в пакеты",
+    "items": [
+      "Авиабилеты",
+      "Отель",
+      "Документы из Израиля: выписка из МВД (тамцит ришум), перевод и апостиль"
+    ]
+  },
+  "extras": {
+    "title": "Дополнительно по запросу",
+    "items": [
+      "Аренда автомобиля",
+      "Дополнительная фотосъёмка",
+      "Оформление",
+      "Стилист",
+      "Романтический ужин",
+      "Особые локации"
+    ]
+  },
+  "note": "Цены в евро, за пару. Перелёт и проживание не входят.",
+  "updated": "Цены обновлены в декабре 2026"
+}

@@ -1,0 +1,263 @@
+{
+  "seo": {
+    "title": "Wedding in Cyprus Cost: 5 Packages per Couple | FlyWed",
+    "description": "Wedding in Cyprus cost: Cyprus wedding packages from €500 to €2,000 per couple, with town hall fees, an apostilled certificate, a coordinator and transfers.",
+    "focusKeyword": "wedding in Cyprus cost",
+    "keywords": [
+      "Cyprus wedding packages",
+      "how much does it cost to get married in Cyprus",
+      "Cyprus wedding cost",
+      "Cyprus wedding prices",
+      "civil marriage in Cyprus cost",
+      "wedding in Cyprus packages"
+    ],
+    "ogImage": "signing-register-champagne",
+    "noindex": false
+  },
+  "updated": "2026-12-18",
+  "card": {
+    "title": "Packages and prices",
+    "text": "Five packages per couple, €500–2,000: what each includes, how they compare and the official fees in Cyprus."
+  },
+  "hero": {
+    "crumb": "Packages and prices",
+    "kicker": "Price list · per couple",
+    "h1": "Wedding in Cyprus cost: five packages per couple",
+    "lead": "How much does a wedding in Cyprus cost? With us, from €500 for official registration at the town hall to €2,000 for a full wedding by the sea. Every one of our Cyprus wedding packages includes the town hall fees, a marriage certificate with an apostille, a coordinator and transfers.",
+    "cta": "Message us on WhatsApp",
+    "whatsappMessage": "Hi FlyWed, we have looked at the packages on your site. Could you help us choose?",
+    "secondary": {
+      "label": "Compare the packages",
+      "href": "#compare"
+    },
+    "stamp": "PRICE LIST · EUR · 2026"
+  },
+  "summary": "Five packages per couple, from €500 to €2,000. Each includes the town hall fees, a marriage certificate with an apostille for registering the marriage in Israel, a coordinator and transfers. The difference is the ceremony: at the town hall, in Aphrodite Gardens or by the sea, with photography and decor to match. Flights and hotel are not included.",
+  "sections": [
+    {
+      "type": "choices",
+      "id": "choose",
+      "kicker": "How to choose",
+      "title": "Which package suits you",
+      "lead": "Every package gives you the same official marriage certificate with an apostille. What changes is the ceremony, the photography and the decor. Each row takes you to the package’s full details.",
+      "items": [
+        {
+          "title": "Just the official part",
+          "text": "The fees, the apostilled certificate, a coordinator and a transfer, with no extras. A common choice for couples of different citizenships.",
+          "package": "registration"
+        },
+        {
+          "title": "A festive ceremony at the town hall",
+          "text": "Decor with flowers, a photographer for 2 hours and a bottle of champagne.",
+          "package": "town-hall-ceremony"
+        },
+        {
+          "title": "A garden ceremony, with make-up and hair",
+          "text": "Aphrodite Gardens, a bridal bouquet, a stylist and 2 hours of photography.",
+          "package": "aphrodite-gardens"
+        },
+        {
+          "title": "A ceremony by the sea",
+          "text": "At the water’s edge after 15:00, with a wedding arch, a bridal bouquet and 2 hours of photography.",
+          "package": "seaside-ceremony"
+        },
+        {
+          "title": "Everything taken care of",
+          "text": "A ceremony by the sea, 3 hours of photography, make-up and hair, wedding cake and seasonal fruit.",
+          "package": "all-inclusive"
+        }
+      ]
+    },
+    {
+      "type": "packages",
+      "id": "packages",
+      "kicker": "Packages",
+      "title": "Our Cyprus wedding packages and what each includes",
+      "lead": "Prices are per couple, in euros. The official part is in every package; what changes is the ceremony, the photography and the decor."
+    },
+    {
+      "type": "photo",
+      "photo": "signing-register-champagne"
+    },
+    {
+      "type": "compare",
+      "id": "compare",
+      "kicker": "Comparison",
+      "title": "Compare the packages",
+      "lead": "Row by row: what you get at each price, from the fees to the photography and decor."
+    },
+    {
+      "type": "included",
+      "id": "always",
+      "kicker": "Included and not",
+      "title": "What every package includes, and what it doesn’t",
+      "lead": "All five packages include the town hall fees, an official marriage certificate with an apostille, a coordinator by your side and transfers. You book your flights and hotel yourselves, and extra services can be added to any package on request.",
+      "more": {
+        "label": "Which documents you need",
+        "page": "documents",
+        "fallback": "#documents"
+      }
+    },
+    {
+      "type": "table",
+      "id": "fees",
+      "kicker": "Official fees",
+      "title": "What Cyprus town halls charge",
+      "lead": "For reference, these are the fees that Cyprus municipalities and the Ministry of Justice publish on their websites. The amount depends mainly on the procedure: standard or fast-track.",
+      "caption": "Official fees for a civil marriage in Cyprus, in euros",
+      "columns": [
+        "Service",
+        "Official fee",
+        "Details"
+      ],
+      "rows": [
+        {
+          "cells": [
+            "Standard procedure",
+            "€128.15",
+            "The ceremony takes place at least 15 days after you file the notice at the town hall"
+          ]
+        },
+        {
+          "cells": [
+            "Fast-track procedure",
+            "About €282",
+            "The ceremony can take place within days of filing the documents. €281.92 in Paphos, €281.90 in Larnaca and per the Union of Cyprus Municipalities, €282 in Limassol"
+          ]
+        },
+        {
+          "cells": [
+            "Certified copy of the marriage certificate",
+            "€13.65–15",
+            "€15 in Paphos, €13.65 per the Union of Cyprus Municipalities, €14 in Limassol"
+          ]
+        },
+        {
+          "cells": [
+            "Apostille in Cyprus",
+            "€5",
+            "Fee of the Cyprus Ministry of Justice and Public Order"
+          ]
+        }
+      ],
+      "note": "Amounts from the websites of the municipalities and the Government of Cyprus, as checked on 8 December 2026. They may change.",
+      "more": {
+        "label": "How to get married in Cyprus",
+        "page": "guide",
+        "fallback": "#how"
+      }
+    },
+    {
+      "type": "callout",
+      "title": "Would you like a chuppah with a rabbi?",
+      "text": "The packages on this page are for a civil marriage. We also organise Jewish weddings in Cyprus according to halakha (Jewish religious law), with a rabbi who conducts the chuppah and kiddushin.",
+      "more": {
+        "label": "Jewish weddings in Cyprus",
+        "page": "jewishWedding",
+        "fallback": "#chuppah"
+      }
+    },
+    {
+      "type": "sources",
+      "id": "sources",
+      "kicker": "Sources",
+      "title": "Official sources",
+      "items": [
+        {
+          "label": "Civil marriage",
+          "publisher": "Union of Cyprus Municipalities",
+          "url": "https://ucm.org.cy/en/civil-marriage/",
+          "checked": "2026-12-08"
+        },
+        {
+          "label": "Civil wedding",
+          "publisher": "Paphos Municipality",
+          "url": "https://pafos.org.cy/en/civil-wedding",
+          "checked": "2026-12-08"
+        },
+        {
+          "label": "Services and Fees 2026 (PDF)",
+          "publisher": "Paphos Municipality",
+          "url": "https://pafos.org.cy/wp-content/uploads/2026/01/Services-and-Fees-2026.pdf",
+          "checked": "2026-12-08"
+        },
+        {
+          "label": "Civil marriage",
+          "publisher": "Larnaca Municipality",
+          "url": "https://larnaka.org.cy/en/service/civil-marriage",
+          "checked": "2026-12-08"
+        },
+        {
+          "label": "Civil weddings",
+          "publisher": "Limassol Municipality",
+          "url": "https://limassol.org.cy/en/civil-weddings",
+          "checked": "2026-12-08"
+        },
+        {
+          "label": "Apostille",
+          "publisher": "gov.cy, the Government of Cyprus portal",
+          "url": "https://www.gov.cy/en/service/apostille/",
+          "checked": "2026-12-08"
+        },
+        {
+          "label": "Cyprus: Competent Authority (Apostille)",
+          "publisher": "Hague Conference on Private International Law (HCCH)",
+          "url": "https://www.hcch.net/en/states/authorities/details3/?aid=316",
+          "checked": "2026-12-08"
+        },
+        {
+          "label": "Marriage Law 104(I)/2003 (in Greek)",
+          "publisher": "CyLaw",
+          "url": "https://www.cylaw.org/nomoi/enop/non-ind/2003_1_104/full.html",
+          "checked": "2026-12-08"
+        }
+      ]
+    }
+  ],
+  "faq": {
+    "kicker": "Questions about cost",
+    "title": "Common questions about prices",
+    "items": [
+      {
+        "id": "how-much",
+        "q": "How much does it cost to get married in Cyprus?",
+        "a": "Our packages start at €500 for official registration at the town hall, including the fees and an apostilled certificate, and go up to €2,000 for a full wedding by the sea. Prices are in euros, per couple. Flights and accommodation are extra."
+      },
+      {
+        "id": "always-included",
+        "q": "What is included in every package?",
+        "a": "All five packages include the town hall fees, an official marriage certificate with an apostille, a coordinator by your side and transfers. On top of that, each package adds a ceremony, photography, decor and flowers according to its level."
+      },
+      {
+        "id": "not-included",
+        "q": "What is not included in the price?",
+        "a": "Flights and hotel are not included, and neither are the documents from Israel: the extract from Israel’s Population Registry (tamtsit rishum), its translation and the apostille. Car hire, extra photography, decor, a stylist, a romantic dinner and special locations can be added on request."
+      },
+      {
+        "id": "difference",
+        "q": "How is town hall registration different from the ceremony packages?",
+        "a": "Town hall registration (€500) covers the official part: the fees, the apostilled certificate, a coordinator, a transfer from the hotel to the town hall and back, and advice and coordination up to the ceremony day. The ceremony packages add professional photography, decor and flowers, and some also include champagne, make-up and hair, or a wedding cake."
+      },
+      {
+        "id": "official-fees",
+        "q": "How much does a Cyprus town hall charge for a civil marriage?",
+        "a": "According to the municipalities’ websites, the standard procedure costs €128.15, and the ceremony takes place at least 15 days after you file the notice. The fast-track procedure, which lets you marry within a few days, costs about €282. A certified copy of the certificate costs €13.65–15, and the Ministry of Justice apostille €5."
+      },
+      {
+        "id": "nights",
+        "q": "How many hotel nights should we plan?",
+        "a": "With the fast-track procedure, two to three working days on the island are usually enough: filing the documents at the town hall, the ceremony itself (10–15 minutes) and the apostille. Official ceremonies usually take place Monday to Friday, so book your hotel with that in mind. Flights and hotel are not included in the packages."
+      }
+    ]
+  },
+  "related": {
+    "kicker": "Read next",
+    "title": "More to know before the wedding",
+    "pages": [
+      "guide",
+      "documents",
+      "registration",
+      "mixedCouples"
+    ]
+  }
+}

@@ -1,0 +1,458 @@
+{
+  "packages": [
+    {
+      "id": "registration",
+      "priceEur": 500,
+      "apostille": true,
+      "name": "Town hall registration",
+      "tagline": "The official part, with no extras. A common choice for couples of different citizenships.",
+      "venue": "A town hall in Cyprus",
+      "items": [
+        {
+          "text": "All town hall fees",
+          "key": "registration"
+        },
+        {
+          "text": "Official marriage certificate with an apostille",
+          "key": "apostille"
+        },
+        {
+          "text": "A coordinator by your side",
+          "key": "coordinator"
+        },
+        {
+          "text": "Transfer: hotel → town hall → hotel",
+          "key": "transfer"
+        },
+        {
+          "text": "Advice and coordination up to the ceremony day",
+          "key": "documents"
+        }
+      ]
+    },
+    {
+      "id": "town-hall-ceremony",
+      "priceEur": 900,
+      "apostille": true,
+      "name": "Town hall ceremony",
+      "tagline": "Official registration that feels like a wedding: decor, a photographer and champagne.",
+      "venue": "Town hall ceremony room",
+      "items": [
+        {
+          "text": "All town hall fees",
+          "key": "registration"
+        },
+        {
+          "text": "Official marriage certificate with an apostille",
+          "key": "apostille"
+        },
+        {
+          "text": "A coordinator by your side, including the trip to the town hall to approve your documents on the ceremony day",
+          "key": "coordinator"
+        },
+        {
+          "text": "Transfers",
+          "key": "transfer"
+        },
+        {
+          "text": "Official wedding ceremony",
+          "key": "ceremony"
+        },
+        {
+          "text": "Professional photographer, 2 hours",
+          "key": "photo"
+        },
+        {
+          "text": "Ceremony decor: two flower stands and a decorated registration table",
+          "key": "decor"
+        },
+        {
+          "text": "A bottle of champagne and two glasses",
+          "key": "champagne"
+        }
+      ]
+    },
+    {
+      "id": "aphrodite-gardens",
+      "priceEur": 1200,
+      "apostille": true,
+      "name": "Aphrodite Gardens",
+      "tagline": "An official ceremony in Aphrodite Gardens, with a bouquet, make-up and hair. One of our most requested packages.",
+      "venue": "Aphrodite Gardens",
+      "items": [
+        {
+          "text": "All town hall fees",
+          "key": "registration"
+        },
+        {
+          "text": "Official marriage certificate with an apostille",
+          "key": "apostille"
+        },
+        {
+          "text": "A coordinator by your side",
+          "key": "coordinator"
+        },
+        {
+          "text": "Transfers",
+          "key": "transfer"
+        },
+        {
+          "text": "Official wedding ceremony in Aphrodite Gardens",
+          "key": "ceremony"
+        },
+        {
+          "text": "Professional photographer, 2 hours",
+          "key": "photo"
+        },
+        {
+          "text": "Ceremony decor",
+          "key": "decor"
+        },
+        {
+          "text": "Bridal bouquet",
+          "key": "flowers"
+        },
+        {
+          "text": "Make-up and hair by a stylist",
+          "key": "makeup"
+        },
+        {
+          "text": "A bottle of champagne and two glasses",
+          "key": "champagne"
+        }
+      ]
+    },
+    {
+      "id": "seaside-ceremony",
+      "priceEur": 1550,
+      "apostille": true,
+      "name": "Seaside ceremony",
+      "tagline": "Official registration and a romantic ceremony at the water’s edge, in the afternoon.",
+      "venue": "By the sea",
+      "items": [
+        {
+          "text": "All town hall fees",
+          "key": "registration"
+        },
+        {
+          "text": "Official marriage registration and a certificate with an apostille",
+          "key": "apostille"
+        },
+        {
+          "text": "A coordinator by your side",
+          "key": "coordinator"
+        },
+        {
+          "text": "Transfers",
+          "key": "transfer"
+        },
+        {
+          "text": "Ceremony by the sea, after 15:00",
+          "key": "ceremony"
+        },
+        {
+          "text": "Ceremony text in English (and in Russian if needed)",
+          "key": "other"
+        },
+        {
+          "text": "Professional photographer, 2 hours",
+          "key": "photo"
+        },
+        {
+          "text": "Wedding arch and bridal bouquet",
+          "key": "flowers"
+        },
+        {
+          "text": "Champagne, glasses and a ring pillow",
+          "key": "champagne"
+        }
+      ]
+    },
+    {
+      "id": "all-inclusive",
+      "priceEur": 2000,
+      "apostille": true,
+      "name": "All-inclusive by the sea",
+      "tagline": "A complete wedding with nothing to think about: a beach ceremony, three hours of photography, wedding cake and seasonal fruit.",
+      "venue": "By the sea",
+      "items": [
+        {
+          "text": "All town hall fees",
+          "key": "registration"
+        },
+        {
+          "text": "Official marriage registration and a certificate with an apostille",
+          "key": "apostille"
+        },
+        {
+          "text": "Full support from a coordinator",
+          "key": "coordinator"
+        },
+        {
+          "text": "Transfers",
+          "key": "transfer"
+        },
+        {
+          "text": "Ceremony by the sea",
+          "key": "ceremony"
+        },
+        {
+          "text": "Professional photographer, 3 hours",
+          "key": "photo"
+        },
+        {
+          "text": "Wedding arch and floral design",
+          "key": "flowers"
+        },
+        {
+          "text": "Make-up and hair",
+          "key": "makeup"
+        },
+        {
+          "text": "Wedding cake and seasonal fruit",
+          "key": "cake"
+        }
+      ]
+    }
+  ],
+  "compare": [
+    {
+      "id": "fees",
+      "label": "Town hall fees",
+      "values": {
+        "registration": {
+          "included": true
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "apostille",
+      "label": "Marriage certificate with an apostille",
+      "values": {
+        "registration": {
+          "included": true
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "coordinator",
+      "label": "Coordinator",
+      "values": {
+        "registration": {
+          "included": true
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "Full support"
+        }
+      }
+    },
+    {
+      "id": "transfer",
+      "label": "Transfers",
+      "values": {
+        "registration": {
+          "included": true,
+          "detail": "Hotel–town hall–hotel"
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "place",
+      "label": "Ceremony venue",
+      "values": {
+        "registration": {
+          "included": true,
+          "detail": "Town hall"
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "Town hall, decorated"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "Aphrodite Gardens"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "By the sea"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "By the sea"
+        }
+      }
+    },
+    {
+      "id": "photo",
+      "label": "Professional photography",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "2 hours"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "2 hours"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "2 hours"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "3 hours"
+        }
+      }
+    },
+    {
+      "id": "decor",
+      "label": "Decor and flowers",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "Stands and table"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "Decor and bouquet"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "Arch and bouquet"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "Arch and flowers"
+        }
+      }
+    },
+    {
+      "id": "beauty",
+      "label": "Make-up and hair",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": false
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": false
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "treats",
+      "label": "Champagne and treats",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "Champagne"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "Champagne"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "Champagne"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "Cake and seasonal fruit"
+        }
+      }
+    }
+  ],
+  "labels": {
+    "perCouple": "per couple",
+    "ask": "Ask about it",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "compareCaption": "What each package includes",
+    "pick": "Choose a package",
+    "whatsappMessage": "Hi FlyWed, we are interested in the \"{name}\" package (€{price}). Could you send us the details?"
+  },
+  "notIncluded": {
+    "title": "Not included in the packages",
+    "items": [
+      "Flights",
+      "Hotel",
+      "Documents from Israel (registry extract, translation and apostille)"
+    ]
+  },
+  "extras": {
+    "title": "Extra services on request",
+    "items": [
+      "Car hire",
+      "Extra photography",
+      "Decor",
+      "Stylist",
+      "Romantic dinner",
+      "Special locations"
+    ]
+  },
+  "note": "Prices are in euros, per couple. Flights and accommodation are not included.",
+  "updated": "Prices updated in December 2026"
+}

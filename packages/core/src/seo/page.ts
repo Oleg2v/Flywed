@@ -5,6 +5,9 @@
  *   article -> Article with the page's official sources as citation
  *   service -> Service without prices
  * Every inner page also gets WebPage, BreadcrumbList and, when it has a FAQ, FAQPage.
+ * Service and Offer nodes of an inner page have their own @ids under the page URL
+ * (<pageUrl>#service, <pageUrl>#offer-<id>), so they never clash with the homepage's
+ * /#service, /#service-chuppah and /#offer-<id>; provider/seller is the Organization @id.
  */
 import { LOCALES, type Locale } from '../i18n/locales.ts';
 import { DEFAULT_LOCALE } from '../config/site.ts';
@@ -53,6 +56,7 @@ export function innerPageJsonLd(key: InnerRouteKey, locale: Locale, opts: InnerJ
   let main: Json | undefined;
   if (kind === 'offers') {
     main = serviceNode({
+      id: ids.pageService(url),
       url,
       locale,
       name: c.hero.h1,
@@ -68,7 +72,7 @@ export function innerPageJsonLd(key: InnerRouteKey, locale: Locale, opts: InnerJ
     });
   } else if (kind === 'service') {
     main = simpleServiceNode({
-      id: key === 'jewishWedding' ? ids.serviceChuppah(locale) : `${url}#service`,
+      id: ids.pageService(url),
       url,
       name: c.hero.h1,
       serviceType: SERVICE_TYPES[key] ?? c.hero.h1,

@@ -13,14 +13,16 @@ import { siteSchema } from './site.ts';
 import { packagesSchema } from './packages.ts';
 import { photosSchema } from './photos.ts';
 import { innerPageSchema } from './page.ts';
+import { guideSchema } from './guide.ts';
+import { documentsSchema } from './documents.ts';
 import type { RouteFile } from '../../i18n/route-keys.ts';
 
 /** One JSON file per page and locale. Every page schema has an "seo" block. */
 export const PAGE_SCHEMAS = {
   home: homeSchema,
   'packages-page': innerPageSchema,
-  guide: innerPageSchema,
-  documents: innerPageSchema,
+  guide: guideSchema,
+  documents: documentsSchema,
   'registration-in-israel': innerPageSchema,
   'mixed-couples': innerPageSchema,
   'jewish-wedding': innerPageSchema,
@@ -48,3 +50,5 @@ export * from './packages.ts';
 export * from './photos.ts';
 export * from './reviews.ts';
 export * from './page.ts';
+export * from './guide.ts';
+export * from './documents.ts';

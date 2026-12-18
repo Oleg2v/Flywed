@@ -8,10 +8,13 @@
 import { Font } from 'astro:assets';
 import { getSite } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
+import { LOCALES, siteLocales, localePath } from '@flywed/core/i18n';
 import Logo from '../components/Logo.astro';
 import '../styles/global.css';
 const s = getSite('he');
 const N = s.notFound;
+/* One file serves every language: after the Hebrew text, one line per other published language. */
+const others = siteLocales().filter((l) => l !== 'he');
 ---
 <!doctype html>
 <html lang="he" dir="rtl">
@@ -36,6 +39,14 @@ const N = s.notFound;
         <a class="btn" href="/"><span>{N.home}</span></a>
         <a class="btn btn--line" href={whatsappUrl('he')} target="_blank" rel="noopener"><span>{N.whatsapp}</span><span class="sr-only">{s.a11y.newTab}</span></a>
       </div>
+      {others.length > 0 && (
+        <ul class="nf__langs" role="list">
+          {others.map((l) => {
+            const o = getSite(l).notFound;
+            return <li lang={LOCALES[l].htmlLang} dir={LOCALES[l].dir}>{o.h1} — <a href={localePath('home', l)}>{o.home}</a></li>;
+          })}
+        </ul>
+      )}
     </main>
   </body>
 </html>
@@ -47,4 +58,6 @@ const N = s.notFound;
   .nf__title { font-size: var(--fs-xl); max-inline-size: 18ch; }
   .nf__text { color: var(--muted); max-inline-size: 36rem; font-size: var(--fs-md); }
   .nf__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-block-start: 0.6rem; }
+  .nf__langs { display: grid; gap: 0.5rem; margin-block-start: 1.4rem; padding-block-start: 1.2rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: var(--fs-sm); }
+  .nf__langs a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
 </style>

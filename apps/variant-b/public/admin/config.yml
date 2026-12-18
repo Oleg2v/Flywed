@@ -408,6 +408,12 @@ collections:
                   options: *r2
                   dropdown_threshold: 1
                 hint: "Ровно 6 фото из библиотеки. Общее для всех языков."
+              - name: more
+                label: "Ссылка на страницу «Смешанные пары» (текст ссылки)"
+                widget: string
+                required: false
+                i18n: true
+                hint: "Показывается, когда страница опубликована на этом языке. Пусто = без ссылки."
           - name: how
             label: "Раздел «Как это работает»"
             widget: object
@@ -1041,7 +1047,7 @@ collections:
                 label: "Текст (абзацы)"
                 widget: object
                 summary: "{{fields.title}}"
-                fields:
+                fields: &r6
                   - name: id
                     label: "ID раздела (латиницей)"
                     widget: string
@@ -1063,6 +1069,48 @@ collections:
                     widget: text
                     required: false
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
                   - name: body
                     label: "Абзацы"
                     widget: list
@@ -1078,7 +1126,7 @@ collections:
                 label: "Шаги по порядку"
                 widget: object
                 summary: "{{fields.title}}"
-                fields:
+                fields: &r7
                   - name: id
                     label: "ID раздела (латиницей)"
                     widget: string
@@ -1100,6 +1148,48 @@ collections:
                     widget: text
                     required: false
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
                   - name: items
                     label: "Шаги"
                     widget: list
@@ -1131,7 +1221,7 @@ collections:
                 label: "Чек-лист (документы, пункты)"
                 widget: object
                 summary: "{{fields.title}}"
-                fields:
+                fields: &r8
                   - name: id
                     label: "ID раздела (латиницей)"
                     widget: string
@@ -1153,6 +1243,48 @@ collections:
                     widget: text
                     required: false
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
                   - name: groups
                     label: "Группы (по человеку или ситуации)"
                     widget: list
@@ -1194,7 +1326,7 @@ collections:
                 label: "Таблица"
                 widget: object
                 summary: "{{fields.title}}"
-                fields: &r6
+                fields: &r9
                   - name: id
                     label: "ID раздела (латиницей)"
                     widget: string
@@ -1216,6 +1348,48 @@ collections:
                     widget: text
                     required: false
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
                   - name: caption
                     label: "Что показывает таблица (для экранного диктора)"
                     widget: string
@@ -1262,7 +1436,7 @@ collections:
                 label: "Выделенная заметка"
                 widget: object
                 summary: "{{fields.text}}"
-                fields:
+                fields: &r10
                   - name: tone
                     label: "Вид заметки"
                     widget: select
@@ -1283,11 +1457,53 @@ collections:
                     label: "Текст заметки"
                     widget: text
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
               - name: sources
                 label: "Официальные источники"
                 widget: object
                 summary: "{{fields.title}}"
-                fields: &r7
+                fields: &r11
                   - name: id
                     label: "ID раздела (латиницей)"
                     widget: string
@@ -1309,6 +1525,48 @@ collections:
                     widget: text
                     required: false
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
                   - name: items
                     label: "Источники"
                     widget: list
@@ -1343,7 +1601,7 @@ collections:
                 label: "Пакеты: карточки с ценами"
                 widget: object
                 summary: "{{fields.title}}"
-                fields:
+                fields: &r12
                   - name: id
                     label: "ID раздела (латиницей)"
                     widget: string
@@ -1365,11 +1623,53 @@ collections:
                     widget: text
                     required: false
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
               - name: compare
                 label: "Пакеты: таблица сравнения"
                 widget: object
                 summary: "{{fields.title}}"
-                fields:
+                fields: &r13
                   - name: id
                     label: "ID раздела (латиницей)"
                     widget: string
@@ -1391,11 +1691,53 @@ collections:
                     widget: text
                     required: false
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
               - name: included
                 label: "Пакеты: что не входит и доплаты"
                 widget: object
                 summary: "{{fields.title}}"
-                fields:
+                fields: &r14
                   - name: id
                     label: "ID раздела (латиницей)"
                     widget: string
@@ -1417,11 +1759,53 @@ collections:
                     widget: text
                     required: false
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
               - name: choices
                 label: "Варианты выбора"
                 widget: object
                 summary: "{{fields.title}}"
-                fields: &r8
+                fields: &r15
                   - name: id
                     label: "ID раздела (латиницей)"
                     widget: string
@@ -1443,6 +1827,48 @@ collections:
                     widget: text
                     required: false
                     i18n: true
+                  - name: more
+                    label: "Ссылка на другую страницу (под разделом)"
+                    widget: object
+                    required: false
+                    i18n: true
+                    fields:
+                      - name: label
+                        label: "Текст ссылки"
+                        widget: string
+                        i18n: true
+                      - name: page
+                        label: "Страница"
+                        widget: select
+                        i18n: true
+                        options:
+                          - label: "Главная"
+                            value: home
+                          - label: "Пакеты и цены"
+                            value: packages
+                          - label: "Как пожениться на Кипре (гид)"
+                            value: guide
+                          - label: "Документы"
+                            value: documents
+                          - label: "Регистрация брака в Израиле"
+                            value: registration
+                          - label: "Смешанные пары"
+                            value: mixedCouples
+                          - label: "Еврейская свадьба с раввином"
+                            value: jewishWedding
+                      - name: hash
+                        label: "Раздел страницы (#id, можно пусто)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                      - name: fallback
+                        label: "Если страницы ещё нет на этом языке: раздел главной (#id)"
+                        widget: string
+                        required: false
+                        i18n: true
+                        pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела главной, например #how"]
+                    hint: "Необязательно. Когда тема раздела подробно разобрана на другой странице: одно предложение в тексте и ссылка туда. Пока той страницы нет на этом языке, ссылка не показывается (или ведёт на раздел главной из последнего поля)."
                   - name: items
                     label: "Варианты"
                     widget: list
@@ -1475,13 +1901,13 @@ collections:
                             value: seaside-ceremony
                           - label: all-inclusive
                             value: all-inclusive
-                        hint: "Кнопка на карточке ведёт к этому пакету. Можно оставить пустым."
+                        hint: "Показывает название и цену пакета. Если на странице есть карточки пакетов, вся строка ведёт к карточке, а сам вариант выводится короткой строкой: пишите описание в одну-две фразы. Можно оставить пустым."
                     summary: "{{fields.title}}"
               - name: photo
                 label: "Фотография"
                 widget: object
                 summary: "{{fields.photo}}"
-                fields: &r9
+                fields: &r16
                   - name: photo
                     label: "Фотография"
                     widget: select
@@ -1582,13 +2008,516 @@ collections:
         file: "packages/core/src/content/data/{{locale}}/guide.json"
         format: json
         i18n: true
-        fields: *r4
+        fields:
+          - name: seo
+            label: "SEO: Google и превью ссылки"
+            widget: object
+            i18n: true
+            collapsed: false
+            fields: *r1
+            hint: "Как страница выглядит в Google и в превью ссылки (WhatsApp, Facebook). Адрес страницы (/, /ru/, /en/, /guide/ …) задан в коде и здесь не меняется: смена адреса ломает hreflang и ссылки из Google. Справа — проверка длины и фокусного слова."
+          - name: updated
+            label: "Дата обновления"
+            widget: string
+            i18n: true
+            pattern: ["^\\d{4}-\\d{2}-\\d{2}$", "Дата в формате 2026-12-31"]
+            hint: "Дата последнего существенного изменения (2026-12-31). Видна на странице как «обновлено», попадает в sitemap и разметку для Google. Меняйте, когда меняется суть, а не запятая."
+          - name: card
+            label: "Карточка страницы (в блоке «Связанные страницы» других страниц)"
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - name: title
+                label: "Заголовок карточки"
+                widget: string
+                i18n: true
+              - name: text
+                label: "Текст карточки"
+                widget: text
+                i18n: true
+            hint: "Так страница выглядит в карточке «Связанные страницы» на других страницах."
+          - name: hero
+            label: "Первый экран"
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - name: crumb
+                label: "Короткое название в «хлебных крошках»"
+                widget: string
+                i18n: true
+                hint: "Одно-два слова: «Главная › Документы»."
+              - name: kicker
+                label: "Надзаголовок (короткая строка над заголовком)"
+                widget: string
+                i18n: true
+              - name: h1
+                label: "Главный заголовок страницы (H1)"
+                widget: string
+                i18n: true
+                hint: "Один на страницу. Включите фокусное слово. Не путать с SEO-заголовком: H1 видят на странице, title — в Google."
+              - name: lead
+                label: "Вводный абзац"
+                widget: text
+                i18n: true
+                hint: "Первый абзац страницы: фокусное слово здесь помогает SEO."
+              - name: cta
+                label: "Текст кнопки WhatsApp"
+                widget: string
+                i18n: true
+              - name: whatsappMessage
+                label: "Готовое сообщение в WhatsApp"
+                widget: text
+                required: false
+                i18n: true
+                hint: "Пусто = сообщение по умолчанию (Общее → Шапка, подвал → WhatsApp)."
+              - name: secondary
+                label: "Вторая кнопка (к разделу этой страницы)"
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - name: label
+                    label: "Текст кнопки"
+                    widget: string
+                    i18n: true
+                  - name: href
+                    label: "Раздел (#id)"
+                    widget: string
+                    i18n: true
+                    pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                    hint: "Решётка и ID раздела этой страницы, например #faq или #documents."
+              - name: stamp
+                label: "Надпись на штампе (латиницей)"
+                widget: string
+                required: false
+                i18n: true
+                hint: "Декоративная латинская строка, например PRICE LIST · 2026. Можно оставить пустым."
+          - name: summary
+            label: "Короткий ответ (абзац под первым экраном)"
+            widget: text
+            required: false
+            i18n: true
+            hint: "Один абзац-ответ на главный вопрос страницы. Его же цитируют ИИ-поисковики. Только проверенные факты."
+          - name: facts
+            label: "Ключевые цифры рядом с коротким ответом"
+            widget: list
+            i18n: true
+            required: false
+            label_singular: "цифру"
+            collapsed: true
+            fields:
+              - name: value
+                label: "Цифра или значение"
+                widget: string
+                i18n: true
+              - name: label
+                label: "Подпись"
+                widget: string
+                i18n: true
+            summary: "{{fields.value}} — {{fields.label}}"
+            hint: "Только проверенные цифры (docs/research/facts-dossier.md). Ничего не придумывать."
+          - name: sections
+            label: "Разделы страницы"
+            widget: list
+            i18n: true
+            min: 1
+            label_singular: "раздел"
+            collapsed: true
+            typeKey: type
+            types: *r5
+            hint: "Блоки страницы по порядку. Раздел с ID и заголовком получает номер (§01) и попадает в оглавление. В каждом языке разделы свои: добавляются, удаляются и переставляются отдельно."
+          - name: faq
+            label: "Вопросы и ответы"
+            widget: object
+            required: false
+            i18n: true
+            collapsed: true
+            fields:
+              - name: kicker
+                label: "Надзаголовок (короткая строка над заголовком)"
+                widget: string
+                required: false
+                i18n: true
+              - name: title
+                label: "Заголовок"
+                widget: string
+                i18n: true
+              - name: items
+                label: "Вопросы"
+                widget: list
+                i18n: true
+                min: 1
+                label_singular: "пункт"
+                collapsed: true
+                fields:
+                  - name: id
+                    label: "ID (латиницей)"
+                    widget: string
+                    i18n: true
+                    pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Латиница в нижнем регистре, цифры и дефисы, например town-hall"]
+                    hint: "Короткий id латиницей для ссылки на вопрос (#id), уникальный на странице. У существующих вопросов не менять."
+                  - name: q
+                    label: "Вопрос"
+                    widget: string
+                    i18n: true
+                  - name: a
+                    label: "Ответ"
+                    widget: text
+                    i18n: true
+                summary: "{{fields.q}}"
+                hint: "Ответы — обычный текст. Они же попадают в разметку FAQ для Google."
+          - name: related
+            label: "Связанные страницы (карточки внизу)"
+            widget: object
+            required: false
+            i18n: true
+            collapsed: true
+            fields:
+              - name: kicker
+                label: "Надзаголовок (короткая строка над заголовком)"
+                widget: string
+                required: false
+                i18n: true
+              - name: title
+                label: "Заголовок"
+                widget: string
+                i18n: true
+              - name: pages
+                label: "Страницы"
+                widget: list
+                i18n: duplicate
+                min: 1
+                label_singular: "страницу"
+                field:
+                  name: item
+                  label: "страницу"
+                  widget: select
+                  options:
+                    - label: "Главная"
+                      value: home
+                    - label: "Пакеты и цены"
+                      value: packages
+                    - label: "Как пожениться на Кипре (гид)"
+                      value: guide
+                    - label: "Документы"
+                      value: documents
+                    - label: "Регистрация брака в Израиле"
+                      value: registration
+                    - label: "Смешанные пары"
+                      value: mixedCouples
+                    - label: "Еврейская свадьба с раввином"
+                      value: jewishWedding
+                hint: "Карточки берут заголовок и текст из «Карточки страницы» каждой страницы. Страница, которой ещё нет на этом языке, не показывается."
+          - name: timeline
+            label: "План поездки по дням (в разделе с ID days)"
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - name: stages
+                label: "Этапы (где вы находитесь)"
+                widget: list
+                i18n: true
+                min: 1
+                collapsed: true
+                fields:
+                  - name: label
+                    label: "Название этапа"
+                    widget: string
+                    i18n: true
+                  - name: place
+                    label: "Код места латиницей (TLV, PFO · LCA)"
+                    widget: string
+                    required: false
+                    i18n: true
+                    hint: "Необязательно. Декоративная подпись латиницей, например коды аэропортов."
+                  - name: days
+                    label: "Дни этапа"
+                    widget: list
+                    i18n: true
+                    min: 1
+                    label_singular: "день"
+                    collapsed: true
+                    fields:
+                      - name: when
+                        label: "Когда (День 1, До 30 дней)"
+                        widget: string
+                        i18n: true
+                      - name: title
+                        label: "Что делаете (коротко)"
+                        widget: string
+                        i18n: true
+                      - name: text
+                        label: "Подробнее"
+                        widget: text
+                        i18n: true
+                    summary: "{{fields.title}}"
+                summary: "{{fields.label}}"
+              - name: note
+                label: "Примечание под планом (что здесь оценка)"
+                widget: text
+                required: false
+                i18n: true
+                hint: "Честно: что здесь наша оценка, а что из официальных источников."
+            hint: "Лента по дням рисуется внутри раздела страницы с ID days (обычно «Сколько дней нужно провести на Кипре»). Если такого раздела нет, план не показывается. Средний этап (на Кипре) выделен синим."
       - name: documents
         label: "Документы"
         file: "packages/core/src/content/data/{{locale}}/documents.json"
         format: json
         i18n: true
-        fields: *r4
+        fields:
+          - name: seo
+            label: "SEO: Google и превью ссылки"
+            widget: object
+            i18n: true
+            collapsed: false
+            fields: *r1
+            hint: "Как страница выглядит в Google и в превью ссылки (WhatsApp, Facebook). Адрес страницы (/, /ru/, /en/, /guide/ …) задан в коде и здесь не меняется: смена адреса ломает hreflang и ссылки из Google. Справа — проверка длины и фокусного слова."
+          - name: updated
+            label: "Дата обновления"
+            widget: string
+            i18n: true
+            pattern: ["^\\d{4}-\\d{2}-\\d{2}$", "Дата в формате 2026-12-31"]
+            hint: "Дата последнего существенного изменения (2026-12-31). Видна на странице как «обновлено», попадает в sitemap и разметку для Google. Меняйте, когда меняется суть, а не запятая."
+          - name: card
+            label: "Карточка страницы (в блоке «Связанные страницы» других страниц)"
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - name: title
+                label: "Заголовок карточки"
+                widget: string
+                i18n: true
+              - name: text
+                label: "Текст карточки"
+                widget: text
+                i18n: true
+            hint: "Так страница выглядит в карточке «Связанные страницы» на других страницах."
+          - name: hero
+            label: "Первый экран"
+            widget: object
+            i18n: true
+            collapsed: true
+            fields:
+              - name: crumb
+                label: "Короткое название в «хлебных крошках»"
+                widget: string
+                i18n: true
+                hint: "Одно-два слова: «Главная › Документы»."
+              - name: kicker
+                label: "Надзаголовок (короткая строка над заголовком)"
+                widget: string
+                i18n: true
+              - name: h1
+                label: "Главный заголовок страницы (H1)"
+                widget: string
+                i18n: true
+                hint: "Один на страницу. Включите фокусное слово. Не путать с SEO-заголовком: H1 видят на странице, title — в Google."
+              - name: lead
+                label: "Вводный абзац"
+                widget: text
+                i18n: true
+                hint: "Первый абзац страницы: фокусное слово здесь помогает SEO."
+              - name: cta
+                label: "Текст кнопки WhatsApp"
+                widget: string
+                i18n: true
+              - name: whatsappMessage
+                label: "Готовое сообщение в WhatsApp"
+                widget: text
+                required: false
+                i18n: true
+                hint: "Пусто = сообщение по умолчанию (Общее → Шапка, подвал → WhatsApp)."
+              - name: secondary
+                label: "Вторая кнопка (к разделу этой страницы)"
+                widget: object
+                required: false
+                i18n: true
+                fields:
+                  - name: label
+                    label: "Текст кнопки"
+                    widget: string
+                    i18n: true
+                  - name: href
+                    label: "Раздел (#id)"
+                    widget: string
+                    i18n: true
+                    pattern: ["^#[A-Za-z][\\w-]*$", "Решётка и ID раздела, например #faq"]
+                    hint: "Решётка и ID раздела этой страницы, например #faq или #documents."
+              - name: stamp
+                label: "Надпись на штампе (латиницей)"
+                widget: string
+                required: false
+                i18n: true
+                hint: "Декоративная латинская строка, например PRICE LIST · 2026. Можно оставить пустым."
+          - name: summary
+            label: "Короткий ответ (абзац под первым экраном)"
+            widget: text
+            required: false
+            i18n: true
+            hint: "Один абзац-ответ на главный вопрос страницы. Его же цитируют ИИ-поисковики. Только проверенные факты."
+          - name: facts
+            label: "Ключевые цифры рядом с коротким ответом"
+            widget: list
+            i18n: true
+            required: false
+            label_singular: "цифру"
+            collapsed: true
+            fields:
+              - name: value
+                label: "Цифра или значение"
+                widget: string
+                i18n: true
+              - name: label
+                label: "Подпись"
+                widget: string
+                i18n: true
+            summary: "{{fields.value}} — {{fields.label}}"
+            hint: "Только проверенные цифры (docs/research/facts-dossier.md). Ничего не придумывать."
+          - name: sections
+            label: "Разделы страницы"
+            widget: list
+            i18n: true
+            min: 1
+            label_singular: "раздел"
+            collapsed: true
+            typeKey: type
+            types: *r5
+            hint: "Блоки страницы по порядку. Раздел с ID и заголовком получает номер (§01) и попадает в оглавление. В каждом языке разделы свои: добавляются, удаляются и переставляются отдельно."
+          - name: faq
+            label: "Вопросы и ответы"
+            widget: object
+            required: false
+            i18n: true
+            collapsed: true
+            fields:
+              - name: kicker
+                label: "Надзаголовок (короткая строка над заголовком)"
+                widget: string
+                required: false
+                i18n: true
+              - name: title
+                label: "Заголовок"
+                widget: string
+                i18n: true
+              - name: items
+                label: "Вопросы"
+                widget: list
+                i18n: true
+                min: 1
+                label_singular: "пункт"
+                collapsed: true
+                fields:
+                  - name: id
+                    label: "ID (латиницей)"
+                    widget: string
+                    i18n: true
+                    pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Латиница в нижнем регистре, цифры и дефисы, например town-hall"]
+                    hint: "Короткий id латиницей для ссылки на вопрос (#id), уникальный на странице. У существующих вопросов не менять."
+                  - name: q
+                    label: "Вопрос"
+                    widget: string
+                    i18n: true
+                  - name: a
+                    label: "Ответ"
+                    widget: text
+                    i18n: true
+                summary: "{{fields.q}}"
+                hint: "Ответы — обычный текст. Они же попадают в разметку FAQ для Google."
+          - name: related
+            label: "Связанные страницы (карточки внизу)"
+            widget: object
+            required: false
+            i18n: true
+            collapsed: true
+            fields:
+              - name: kicker
+                label: "Надзаголовок (короткая строка над заголовком)"
+                widget: string
+                required: false
+                i18n: true
+              - name: title
+                label: "Заголовок"
+                widget: string
+                i18n: true
+              - name: pages
+                label: "Страницы"
+                widget: list
+                i18n: duplicate
+                min: 1
+                label_singular: "страницу"
+                field:
+                  name: item
+                  label: "страницу"
+                  widget: select
+                  options:
+                    - label: "Главная"
+                      value: home
+                    - label: "Пакеты и цены"
+                      value: packages
+                    - label: "Как пожениться на Кипре (гид)"
+                      value: guide
+                    - label: "Документы"
+                      value: documents
+                    - label: "Регистрация брака в Израиле"
+                      value: registration
+                    - label: "Смешанные пары"
+                      value: mixedCouples
+                    - label: "Еврейская свадьба с раввином"
+                      value: jewishWedding
+                hint: "Карточки берут заголовок и текст из «Карточки страницы» каждой страницы. Страница, которой ещё нет на этом языке, не показывается."
+          - name: picker
+            label: "Блок «Какой список ваш?» (под «Коротко»)"
+            widget: object
+            required: false
+            i18n: true
+            collapsed: true
+            fields:
+              - name: kicker
+                label: "Надзаголовок"
+                widget: string
+                required: false
+                i18n: true
+              - name: title
+                label: "Заголовок блока"
+                widget: string
+                i18n: true
+              - name: text
+                label: "Пояснение"
+                widget: text
+                required: false
+                i18n: true
+              - name: profiles
+                label: "Карточки ситуаций"
+                widget: list
+                i18n: true
+                min: 2
+                collapsed: true
+                fields:
+                  - name: section
+                    label: "ID раздела со списком (латиницей)"
+                    widget: string
+                    i18n: true
+                    pattern: ["^[a-z0-9]+(?:-[a-z0-9]+)*$", "Латиница в нижнем регистре, цифры и дефисы, например town-hall"]
+                    hint: "ID раздела этой страницы (без решётки), например divorced. Раздел с таким ID должен быть в «Разделах страницы»."
+                  - name: label
+                    label: "Ситуация (заголовок карточки)"
+                    widget: string
+                    i18n: true
+                  - name: text
+                    label: "Что в списке (коротко)"
+                    widget: text
+                    required: false
+                    i18n: true
+                summary: "{{fields.label}}"
+              - name: print
+                label: "Кнопка «распечатать этот список»"
+                widget: string
+                i18n: true
+            hint: "Необязательно. Карточки ведут к разделам-спискам этой страницы; под каждым таким разделом появляется кнопка печати только этого списка."
       - name: registration-in-israel
         label: "Регистрация брака в Израиле"
         file: "packages/core/src/content/data/{{locale}}/registration-in-israel.json"
@@ -2239,7 +3168,7 @@ collections:
                 widget: string
                 i18n: true
               - name: seePackage
-                label: "Кнопка «к пакету» на карточках вариантов"
+                label: "Подсказка для экранного диктора «к пакету» у вариантов выбора"
                 widget: string
                 i18n: true
           - name: notFound
