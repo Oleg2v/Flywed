@@ -40,6 +40,23 @@ import ringsGlassBoxRoses from '../photos/rings-glass-box-roses.jpg';
 import bouquetLisianthus from '../photos/bouquet-lisianthus.jpg';
 import ringsHusbandCard from '../photos/rings-husband-card.jpg';
 import ringsSeashellSand from '../photos/rings-seashell-sand.jpg';
+// Client photos for the new site (Drive folder SAIT-NEW26, Dec 2026), added by hand.
+import cliffArchPetalsWalk from '../photos/cliff-arch-petals-walk.jpg';
+import brideVeilWhiteArchRocks from '../photos/bride-veil-white-arch-rocks.jpg';
+import brideWhiteArchSeaCloseup from '../photos/bride-white-arch-sea-closeup.jpg';
+import aislePetalsCoupleSmile from '../photos/aisle-petals-couple-smile.jpg';
+import cliffWhiteArchCeremonyGuests from '../photos/cliff-white-arch-ceremony-guests.jpg';
+import bohoArchCliffKissPortrait from '../photos/boho-arch-cliff-kiss-portrait.jpg';
+import signingTableEmbrace from '../photos/signing-table-embrace.jpg';
+import whiteColonnadeEmbrace from '../photos/white-colonnade-embrace.jpg';
+import whiteColonnadeWalkPortrait from '../photos/white-colonnade-walk-portrait.jpg';
+import whiteRocksCoastWalk from '../photos/white-rocks-coast-walk.jpg';
+import rockyCoastEmbracePortrait from '../photos/rocky-coast-embrace-portrait.jpg';
+import ringsOnSeashells from '../photos/rings-on-seashells.jpg';
+import cliffArchKissPortrait from '../photos/cliff-arch-kiss-portrait.jpg';
+import guestsPetalsStringLights from '../photos/guests-petals-string-lights.jpg';
+import seasideDinnerTableArch from '../photos/seaside-dinner-table-arch.jpg';
+import terraceCanopyKissPalms from '../photos/terrace-canopy-kiss-palms.jpg';
 
 export interface Photo {
   key: string;
@@ -90,6 +107,22 @@ export const PHOTOS = {
   'bouquet-lisianthus': { key: 'bouquet-lisianthus', src: bouquetLisianthus, alt: { he: "זר כלה של ליזיאנטוס לבן ועלי אקליפטוס מונח על שולחן" }, orientation: 'landscape', setting: "detail / bouquet", quality: 3 },
   'rings-husband-card': { key: 'rings-husband-card', src: ringsHusbandCard, alt: { he: "שתי טבעות נישואין על כרטיס עם הכיתוב Today I get to call you my husband" }, orientation: 'landscape', setting: "detail / rings & card", quality: 4 },
   'rings-seashell-sand': { key: 'rings-seashell-sand', src: ringsSeashellSand, alt: { he: "טבעות נישואין בקערית בצורת צדף מלאה חול, לצד פרחים לבנים עדינים" }, orientation: 'landscape', setting: "detail / rings in seashell", quality: 4 },
+  'cliff-arch-petals-walk': { key: 'cliff-arch-petals-walk', src: cliffArchPetalsWalk, alt: { he: "חתן וכלה יוצאים מתחת לקשת פרחים על צוק מעל הים, והאורחים מפזרים עליהם עלי כותרת" }, orientation: 'landscape', setting: "cliff / sea / flower arch / petals", quality: 5 },
+  'bride-veil-white-arch-rocks': { key: 'bride-veil-white-arch-rocks', src: brideVeilWhiteArchRocks, alt: { he: "כלה בשמלה עם שובל והינומה ארוכה עומדת מתחת לקשת פרחים לבנה על סלעים לבנים מול הים" }, orientation: 'portrait', setting: "white rocks / sea / white arch", quality: 5 },
+  'bride-white-arch-sea-closeup': { key: 'bride-white-arch-sea-closeup', src: brideWhiteArchSeaCloseup, alt: { he: "כלה עם זר והינומה מביטה הצידה מתחת לקשת ורדים לבנים, הים ברקע" }, orientation: 'portrait', setting: "white arch / sea", quality: 4 },
+  'aisle-petals-couple-smile': { key: 'aisle-petals-couple-smile', src: aislePetalsCoupleSmile, alt: { he: "חתן וכלה צוחקים בדרכם לאורך המעבר, והאורחים זורקים עליהם עלי כותרת בטקס בגינה" }, orientation: 'landscape', setting: "garden ceremony / guests / petals", quality: 5 },
+  'cliff-white-arch-ceremony-guests': { key: 'cliff-white-arch-ceremony-guests', src: cliffWhiteArchCeremonyGuests, alt: { he: "חתן וכלה עומדים מתחת לקשת פרחים לבנה על צוק מעל הים בזמן הטקס, והאורחים יושבים מולם" }, orientation: 'landscape', setting: "cliff / sea / ceremony with guests", quality: 4 },
+  'boho-arch-cliff-kiss-portrait': { key: 'boho-arch-cliff-kiss-portrait', src: bohoArchCliffKissPortrait, alt: { he: "חתן וכלה מתנשקים מתחת לקשת בד בסגנון בוהו עם עשב פמפס, על צוק מול הים" }, orientation: 'portrait', setting: "cliff / sea / boho drape arch", quality: 5 },
+  'signing-table-embrace': { key: 'signing-table-embrace', src: signingTableEmbrace, alt: { he: "חתן מחבק את הכלה ומנשק את לחייה ליד שולחן מקושט בפרחים ושמפניה, בחצר עם קשת אבן" }, orientation: 'landscape', setting: "stone arch courtyard / table with champagne", quality: 5 },
+  'white-colonnade-embrace': { key: 'white-colonnade-embrace', src: whiteColonnadeEmbrace, alt: { he: "חתן מחבק את הכלה מאחור במסדרון לבן מקומר, הכלה מחזיקה זר ורדים בהירים ואקליפטוס" }, orientation: 'portrait', setting: "white arched colonnade", quality: 5 },
+  'white-colonnade-walk-portrait': { key: 'white-colonnade-walk-portrait', src: whiteColonnadeWalkPortrait, alt: { he: "חתן וכלה מחייכים זה לזה במסדרון לבן ארוך עם פנסים תלויים" }, orientation: 'portrait', setting: "white arched colonnade", quality: 4 },
+  'white-rocks-coast-walk': { key: 'white-rocks-coast-walk', src: whiteRocksCoastWalk, alt: { he: "חתן וכלה הולכים יד ביד לאורך חוף של סלעים לבנים, אי קטן באופק" }, orientation: 'landscape', setting: "white rocks coast / sea / islet", quality: 5 },
+  'rocky-coast-embrace-portrait': { key: 'rocky-coast-embrace-portrait', src: rockyCoastEmbracePortrait, alt: { he: "חתן וכלה מחובקים על חוף סלעי, הים ואי קטן ברקע" }, orientation: 'portrait', setting: "rocky coast / sea / islet", quality: 4 },
+  'rings-on-seashells': { key: 'rings-on-seashells', src: ringsOnSeashells, alt: { he: "טבעות נישואין מונחות על ערימת צדפים, לצד ורדים לבנים ואקליפטוס" }, orientation: 'portrait', setting: "detail / rings on seashells", quality: 4 },
+  'cliff-arch-kiss-portrait': { key: 'cliff-arch-kiss-portrait', src: cliffArchKissPortrait, alt: { he: "חתן וכלה מתנשקים מתחת לקשת פרחים על צוק, הים והסלעים במפרץ מאחוריהם" }, orientation: 'portrait', setting: "cliff / sea / flower arch", quality: 5 },
+  'guests-petals-string-lights': { key: 'guests-petals-string-lights', src: guestsPetalsStringLights, alt: { he: "האורחים זורקים עלי כותרת על החתן והכלה מתחת לקשת פרחים לבנה ושרשרת נורות, מול הים" }, orientation: 'landscape', setting: "seaside arch / string lights / guests", quality: 4 },
+  'seaside-dinner-table-arch': { key: 'seaside-dinner-table-arch', src: seasideDinnerTableArch, alt: { he: "שולחן ארוך ערוך לארוחת חתונה על דק עץ ליד הים, עם קשת פרחים לבנה ושרשרת נורות" }, orientation: 'portrait', setting: "seaside deck / dinner table", quality: 4 },
+  'terrace-canopy-kiss-palms': { key: 'terrace-canopy-kiss-palms', src: terraceCanopyKissPalms, alt: { he: "חתן וכלה מתנשקים מתחת לקשת בד לבנה עם פרחים במרפסת אבן, עצי דקל ברקע" }, orientation: 'portrait', setting: "stone terrace / drape canopy / palms", quality: 4 },
 } satisfies Record<string, Photo>;
 
 export type PhotoKey = keyof typeof PHOTOS;
