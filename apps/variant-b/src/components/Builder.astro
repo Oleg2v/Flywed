@@ -1,19 +1,22 @@
 ---
-import { getHome } from '@flywed/core/content';
+import { getSite, getHome, fill, HOME_SECTIONS } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import Icon from './Icon.astro';
-import { B_HE } from '../content/b.he';
+import MoreLink from './MoreLink.astro';
 import Nb from './Nb.astro';
-const h = getHome('he');
-const D = B_HE.builder;
+import type { Locale } from '@flywed/core/i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const site = getSite(locale);
+const D = getHome(locale).documents;
 const L = D.labels;
 const DEF = { c: 'il', s: 'single' } as const;
-const describe = (c: string, s: string) => `${L[c as keyof typeof L]}, ${L[s as keyof typeof L]}`;
-const defMsg = D.message(describe(DEF.c, DEF.s), describe(DEF.c, DEF.s));
-const match = (it: (typeof D.items)[number], c: string, s: string) => (it.c === 'any' || it.c === c) && (it.s === 'any' || it.s === s);
+const describe = (c: keyof typeof L, s: keyof typeof L) => `${L[c]}, ${L[s]}`;
+const defMsg = fill(D.message, { a: describe(DEF.c, DEF.s), b: describe(DEF.c, DEF.s) });
+const match = (it: (typeof D.items)[number], c: string, s: string) => (it.citizenship === 'any' || it.citizenship === c) && (it.status === 'any' || it.status === s);
 const defCount = D.items.filter((it) => match(it, DEF.c, DEF.s)).length;
 ---
-<section class="doc section" id={D.id} aria-labelledby="doc-title" data-builder data-labels={JSON.stringify(L)} data-tpl={D.message('{a}', '{b}')} data-names={JSON.stringify(D.passport)}>
+<section class="doc section" id={HOME_SECTIONS.documents} aria-labelledby="doc-title" data-builder data-labels={JSON.stringify(L)} data-tpl={D.message} data-names={JSON.stringify(D.passports)} data-live={D.liveTemplate}>
   <div class="wrap">
     <header class="section-head doc__head">
       <p class="kicker">{D.kicker}</p>
@@ -22,37 +25,37 @@ const defCount = D.items.filter((it) => match(it, DEF.c, DEF.s)).length;
     </header>
 
     <div class="doc__grid">
-      {D.passport.map((name, p) => (
+      {D.passports.map((name, p) => (
         <fieldset class:list={['doc__pp', p === 0 ? 'doc__pp--a' : 'doc__pp--b']} data-pp-form={p}>
           <legend class="doc__legend"><span class="doc__code num">{`P<0${p + 1}`}</span><span>{name}</span></legend>
           <div class="doc__qs">
             <fieldset class="doc__q">
-              <legend class="label">{D.q.citizenship}</legend>
+              <legend class="label">{D.questions.citizenship}</legend>
               <div class="doc__chips">
                 {D.citizenship.map((o) => (
-                  <label class="chip"><input type="radio" name={`p${p}-c`} value={o.v} checked={o.v === DEF.c} data-q="c" /><span>{o.l}</span></label>
+                  <label class="chip"><input type="radio" name={`p${p}-c`} value={o.value} checked={o.value === DEF.c} data-q="c" /><span>{o.label}</span></label>
                 ))}
               </div>
             </fieldset>
             <fieldset class="doc__q">
-              <legend class="label">{D.q.status}</legend>
+              <legend class="label">{D.questions.status}</legend>
               <div class="doc__chips">
                 {D.status.map((o) => (
-                  <label class="chip"><input type="radio" name={`p${p}-s`} value={o.v} checked={o.v === DEF.s} data-q="s" /><span>{o.l}</span></label>
+                  <label class="chip"><input type="radio" name={`p${p}-s`} value={o.value} checked={o.value === DEF.s} data-q="s" /><span>{o.label}</span></label>
                 ))}
               </div>
             </fieldset>
           </div>
           <div class="doc__list">
-            <p class="doc__list-t"><span>{D.listTitle}</span><span class="doc__count"><span class="num" data-count>{String(defCount).padStart(2, '0')}</span> מסמכים</span></p>
+            <p class="doc__list-t"><span>{D.listTitle}</span><span class="doc__count"><span class="num" data-count>{String(defCount).padStart(2, '0')}</span> {D.countLabel}</span></p>
             <p class="doc__nojs">{D.noJs}</p>
             <ul role="list">
               {D.items.map((it) => {
-                const tags = [it.c !== 'any' ? L[it.c] : null, it.s !== 'any' ? L[it.s] : null].filter(Boolean);
+                const tags = [it.citizenship !== 'any' ? L[it.citizenship] : null, it.status !== 'any' ? L[it.status] : null].filter(Boolean);
                 return (
-                  <li class="doc__item" data-c={it.c} data-s={it.s}>
+                  <li class="doc__item" data-c={it.citizenship} data-s={it.status}>
                     <span class="doc__box" aria-hidden="true"><Icon name="check" size={16} /></span>
-                    <span class="doc__txt">{it.t}{tags.length > 0 && <span class="doc__tag">{tags.join(' · ')}</span>}</span>
+                    <span class="doc__txt">{it.text}{tags.length > 0 && <span class="doc__tag">{tags.join(' · ')}</span>}</span>
                   </li>
                 );
               })}
@@ -68,11 +71,12 @@ const defCount = D.items.filter((it) => match(it, DEF.c, DEF.s)).length;
         <p class="doc__other" data-other hidden>{D.otherNote}</p>
         <p class="doc__validity">{D.validity}</p>
       </div>
-      <a class="btn" href={whatsappUrl('he', defMsg)} target="_blank" rel="noopener" data-builder-send data-magnetic data-cursor="WhatsApp">
-        <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span><span><Nb text={D.send} /></span></span><span class="sr-only">{h.a11y.newTab}</span>
+      <a class="btn" href={whatsappUrl(locale, defMsg)} target="_blank" rel="noopener" data-builder-send data-magnetic data-cursor="WhatsApp">
+        <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span><span><Nb text={D.send} /></span></span><span class="sr-only">{site.a11y.newTab}</span>
       </a>
     </div>
     <p class="sr-only" aria-live="polite" data-doc-live></p>
+    <MoreLink locale={locale} page="documents" label={D.more} />
   </div>
 </section>
 

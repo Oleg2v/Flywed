@@ -1,0 +1,12 @@
+---
+/** "text" block: paragraphs of running text. */
+import type { BlockOf } from '@flywed/core/content';
+import Nb from '../Nb.astro';
+interface Props { block: BlockOf<'text'> }
+const { block } = Astro.props;
+---
+<div class="prose">{block.body.map((p) => <p><Nb text={p} /></p>)}</div>
+
+<style>
+  .prose { display: grid; gap: 1em; max-inline-size: 44rem; color: var(--ink-2); }
+</style>

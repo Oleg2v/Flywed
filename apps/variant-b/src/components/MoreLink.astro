@@ -1,0 +1,25 @@
+---
+/** "Read more" link from a homepage section to its own page. Renders nothing while that page is not built. */
+import type { Locale, RouteKey } from '@flywed/core/i18n';
+import { pageHref } from '@flywed/core/i18n';
+import Icon from './Icon.astro';
+interface Props { locale: Locale; page: RouteKey; label?: string; class?: string }
+const { locale, page, label, class: cls } = Astro.props;
+const href = label ? pageHref(page, locale) : null;
+---
+{href && (
+  <p class:list={['more', cls]}>
+    <a class="more__a" href={href}><span>{label}</span><Icon name="arrow" size={20} class="i-fwd" /></a>
+  </p>
+)}
+
+<style>
+  .more { margin-block-start: clamp(1.8rem, 1.2rem + 2vw, 3rem); }
+  .more__a {
+    display: inline-flex; align-items: center; gap: 0.6rem; min-block-size: 44px; font-weight: 700; font-size: var(--fs-md);
+    text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; text-decoration-color: var(--red-ink);
+  }
+  .more__a :global(svg) { flex: none; transition: translate 0.3s var(--ease-out); }
+  .more__a:hover :global(svg) { translate: calc(-4px * var(--flip)) 0; }
+  :global(.on-night) .more__a { text-decoration-color: var(--marker); }
+</style>

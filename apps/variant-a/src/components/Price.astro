@@ -6,7 +6,7 @@
  * amount, exactly like the plain-text prices in the copy ("מ-500 €").
  * `from` prefixes "מ-" for "starting at" prices.
  */
-import { formatPrice } from '@flywed/core/content';
+import { formatPrice } from '@flywed/core/content/legacy';
 interface Props { value: number; from?: boolean; class?: string }
 const { value, from = false, class: cls } = Astro.props;
 ---

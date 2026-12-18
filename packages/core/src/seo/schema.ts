@@ -6,7 +6,7 @@
 import { BRAND, SITE_URL } from '../config/site.ts';
 import { INSTAGRAM, WHATSAPP_NUMBERS, WHATSAPP_LANGUAGES, formatPhone } from '../config/contacts.ts';
 import { LOCALES, type Locale } from '../i18n/locales.ts';
-import type { FaqItem, PackageDef, Review } from '../content/types.ts';
+import type { FaqItem, Review } from '../content/types.ts';
 
 type Json = Record<string, unknown>;
 
@@ -17,6 +17,8 @@ export const ids = {
   service: (locale: Locale) => `${SITE_URL}${LOCALES[locale].prefix}/#service`,
   serviceChuppah: (locale: Locale) => `${SITE_URL}${LOCALES[locale].prefix}/#service-chuppah`,
   webpage: (url: string) => `${url}#webpage`,
+  breadcrumb: (url: string) => `${url}#breadcrumb`,
+  article: (url: string) => `${url}#article`,
   faq: (url: string) => `${url}#faq`,
   offer: (url: string, id: string) => `${url}#offer-${id}`,
 };
@@ -64,6 +66,16 @@ export function organizationNode(input: OrganizationInput): Json {
   };
 }
 
+/** Short Organization node for inner pages: the full one lives on the homepage (same @id). */
+export function orgRefNode(): Json {
+  return { '@type': 'Organization', '@id': ids.organization, name: BRAND.name, url: `${SITE_URL}/` };
+}
+
+/** Short WebSite node for inner pages (same @id as the homepage's full node). */
+export function websiteRefNode(): Json {
+  return { '@type': 'WebSite', '@id': ids.website, url: `${SITE_URL}/`, name: BRAND.name, publisher: { '@id': ids.organization } };
+}
+
 export function websiteNode(locales: Locale[], name = BRAND.name): Json {
   return {
     '@type': 'WebSite',
@@ -83,6 +95,10 @@ export interface WebPageInput {
   primaryImage?: { url: string; width: number; height: number; caption?: string };
   dateModified?: string;
   aboutIds?: string[];
+  /** @id of the page's BreadcrumbList (inner pages) */
+  breadcrumbId?: string;
+  /** @id of the page's main entity (Service, Article ...) */
+  mainEntityId?: string;
 }
 
 export function webPageNode(p: WebPageInput): Json {
@@ -94,7 +110,7 @@ export function webPageNode(p: WebPageInput): Json {
     description: p.description,
     inLanguage: LOCALES[p.locale].htmlLang,
     isPartOf: { '@id': ids.website },
-    about: (p.aboutIds ?? [ids.organization]).map((id) => ({ '@id': id })),
+    ...((p.aboutIds ?? [ids.organization]).length ? { about: (p.aboutIds ?? [ids.organization]).map((id) => ({ '@id': id })) } : {}),
     ...(p.primaryImage
       ? {
           primaryImageOfPage: {
@@ -106,7 +122,42 @@ export function webPageNode(p: WebPageInput): Json {
           },
         }
       : {}),
+    ...(p.breadcrumbId ? { breadcrumb: { '@id': p.breadcrumbId } } : {}),
+    ...(p.mainEntityId ? { mainEntity: { '@id': p.mainEntityId } } : {}),
     ...(p.dateModified ? { dateModified: p.dateModified } : {}),
+  };
+}
+
+export interface ArticleInput {
+  url: string;
+  locale: Locale;
+  headline: string;
+  description: string;
+  dateModified: string;
+  datePublished?: string;
+  image?: string;
+  /** official sources the page relies on */
+  citation?: { name: string; url: string }[];
+}
+
+/** Reference guide (inner "article" pages): written and published by the organization. */
+export function articleNode(a: ArticleInput): Json {
+  return {
+    '@type': 'Article',
+    '@id': ids.article(a.url),
+    headline: a.headline,
+    description: a.description,
+    inLanguage: LOCALES[a.locale].htmlLang,
+    mainEntityOfPage: { '@id': ids.webpage(a.url) },
+    isPartOf: { '@id': ids.webpage(a.url) },
+    author: { '@id': ids.organization },
+    publisher: { '@id': ids.organization },
+    dateModified: a.dateModified,
+    ...(a.datePublished ? { datePublished: a.datePublished } : {}),
+    ...(a.image ? { image: a.image } : {}),
+    ...(a.citation && a.citation.length
+      ? { citation: a.citation.map((c) => ({ '@type': 'CreativeWork', name: c.name, url: c.url })) }
+      : {}),
   };
 }
 
@@ -116,9 +167,13 @@ export interface ServiceInput {
   name: string;
   serviceType: string;
   description: string;
-  packages: { pkg: PackageDef; name: string; description: string }[];
+  packages: { pkg: { id: string; priceEur: number }; name: string; description: string }[];
   /** ISO date until which the listed prices are valid (shown on page) */
   priceValidUntil?: string;
+  /** URL of one offer (default: the homepage packages section) */
+  offerUrl?: (packageId: string) => string;
+  /** page that describes the service */
+  pageUrl?: string;
   aggregateRating?: { ratingValue: number; reviewCount: number; bestRating?: number };
   reviews?: Review[];
 }
@@ -131,6 +186,7 @@ export function serviceNode(s: ServiceInput): Json {
     name: s.name,
     serviceType: s.serviceType,
     description: s.description,
+    ...(s.pageUrl ? { url: s.pageUrl } : {}),
     provider: { '@id': ids.organization },
     areaServed: [
       { '@type': 'Country', name: 'Israel' },
@@ -149,7 +205,7 @@ export function serviceNode(s: ServiceInput): Json {
         description,
         price: pkg.priceEur,
         priceCurrency: 'EUR',
-        url: `${s.url}#packages`,
+        url: s.offerUrl ? s.offerUrl(pkg.id) : `${s.url}#packages`,
         availability: 'https://schema.org/InStock',
         ...(s.priceValidUntil ? { priceValidUntil: s.priceValidUntil } : {}),
         seller: { '@id': ids.organization },
@@ -225,7 +281,7 @@ export function faqNode(url: string, items: FaqItem[], locale: Locale): Json {
 export function breadcrumbNode(url: string, trail: { name: string; url: string }[]): Json {
   return {
     '@type': 'BreadcrumbList',
-    '@id': `${url}#breadcrumb`,
+    '@id': ids.breadcrumb(url),
     itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
   };
 }

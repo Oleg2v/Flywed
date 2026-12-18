@@ -1,30 +1,37 @@
 ---
-import { getHome } from '@flywed/core/content';
+/** Closing call-to-action band of every page (WhatsApp, the Russian-speaking line, Instagram). */
+import { getSite, HOME_SECTIONS } from '@flywed/core/content';
 import { whatsappUrl, INSTAGRAM } from '@flywed/core/contacts';
+import { LOCALES, type Locale } from '@flywed/core/i18n';
 import Icon from './Icon.astro';
-import { B_HE } from '../content/b.he';
 import Nb from './Nb.astro';
-const h = getHome('he');
+interface Props { locale: Locale; message?: string }
+const { locale, message } = Astro.props;
+const s = getSite(locale);
+const C = s.cta;
+const pageLang = LOCALES[locale].htmlLang;
 ---
-<section class="cta on-night" id={h.cta.id} aria-labelledby="cta-title">
+<section class="cta on-night" id={HOME_SECTIONS.contact} aria-labelledby="cta-title">
   <div class="cta__band airmail" aria-hidden="true"></div>
   <div class="wrap cta__in">
-    <h2 id="cta-title" class="cta__h2">{h.cta.h2}</h2>
+    <h2 id="cta-title" class="cta__h2">{C.h2}</h2>
     <p class="cta__display" aria-hidden="true">
-      {B_HE.cta.lines.map((l, i) => <span class:list={['cta__line', { 'is-last': i === B_HE.cta.lines.length - 1 }]} data-cta-line>{l}</span>)}
+      {C.lines.map((l, i) => <span class:list={['cta__line', { 'is-last': i === C.lines.length - 1 }]} data-cta-line>{l}</span>)}
     </p>
     <div class="cta__row">
-      <p class="cta__text"><Nb text={h.cta.text} /></p>
+      <p class="cta__text"><Nb text={C.text} /></p>
       <div class="cta__btns">
-        <a class="btn btn--paper" href={whatsappUrl('he', h.hero.whatsappMessage)} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
-          <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>{h.cta.button}</span><span class="sr-only">{h.a11y.newTab}</span>
+        <a class="btn btn--paper" href={whatsappUrl(locale, message ?? s.contact.whatsappMessage)} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
+          <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>{C.button}</span><span class="sr-only">{s.a11y.newTab}</span>
         </a>
-        <a class="btn cta__ru" href={whatsappUrl('ru', h.cta.russianMessage)} target="_blank" rel="noopener" lang="ru" data-magnetic>
-          <span data-magnetic-inner>{h.cta.russian}</span><span class="sr-only" lang="he">{h.a11y.newTab}</span>
-        </a>
+        {locale !== 'ru' && (
+          <a class="btn cta__ru" href={whatsappUrl('ru', s.contact.russianMessage)} target="_blank" rel="noopener" lang="ru" data-magnetic>
+            <span data-magnetic-inner>{s.contact.russianButton}</span><span class="sr-only" lang={pageLang}>{s.a11y.newTab}</span>
+          </a>
+        )}
       </div>
       <a class="cta__ig" href={INSTAGRAM.url} target="_blank" rel="noopener">
-        <Icon name="instagram" size={20} /><span><Nb text={h.cta.instagram} /></span><span class="cta__handle" lang="en" dir="ltr">@{INSTAGRAM.handle}</span><span class="sr-only">{h.a11y.newTab}</span>
+        <Icon name="instagram" size={20} /><span><Nb text={C.instagram} /></span><span class="cta__handle" lang="en" dir="ltr">@{INSTAGRAM.handle}</span><span class="sr-only">{s.a11y.newTab}</span>
       </a>
     </div>
   </div>

@@ -18,23 +18,34 @@ interface Props {
   ogImage: OgImage;
   themeColor: string;
   jsonLd?: unknown;
+  /** page-level noindex (the page's seo.noindex); PREVIEW_NOINDEX hides every page */
+  noindex?: boolean;
+  /** limit hreflang / og:locale:alternate to these locales (a deployment that builds fewer languages) */
+  locales?: Locale[];
   /** absolute or root-relative path of the icon set (per brand) */
   icons?: { svg?: string; ico?: string; apple?: string; manifest?: string; maskColor?: string };
 }
 
-const { locale, route, title, description, ogImage, themeColor, jsonLd, icons = {} } = Astro.props;
+const { locale, route, title, description, ogImage, themeColor, jsonLd, noindex = false, locales, icons = {} } = Astro.props;
 const canonical = absoluteUrl(localePath(route, locale));
-const alts = alternates(route);
+const inScope = (l: Locale) => !locales || locales.includes(l);
+const scoped = alternates(route).filter((a) => a.hreflang === 'x-default' || (Object.keys(LOCALES) as Locale[]).some((l) => inScope(l) && LOCALES[l].hreflang === a.hreflang));
+// x-default alone (or one language + x-default) is not worth emitting
+const alts = scoped.length > 2 ? scoped : [];
 const ogImageUrl = ogImage.src.startsWith('http') ? ogImage.src : absoluteUrl(ogImage.src);
-const otherLocales = routeLocales(route).filter((l) => l !== locale);
+const otherLocales = routeLocales(route).filter((l) => l !== locale && inScope(l));
+// Preview hosts hide everything; a page hidden by its editor (seo.noindex) still passes its links on.
+const robots = NOINDEX
+  ? 'noindex, nofollow'
+  : noindex
+    ? 'noindex, follow'
+    : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 ---
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
-{NOINDEX
-  ? <meta name="robots" content="noindex, nofollow" />
-  : <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />}
-{alts.length > 1 && alts.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
+<meta name="robots" content={robots} />
+{alts.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 <meta name="theme-color" content={themeColor} />
 <meta name="format-detection" content="telephone=no" />
 

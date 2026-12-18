@@ -1,0 +1,203 @@
+{
+ "facts": [
+  {
+   "claim": "Israel's Chief Rabbinate procedure lets Israeli couples who are registered for marriage in Israel in advance hold the chuppah abroad. The local registrar (רב רושם נישואין) can then issue an Israeli Rabbinate marriage certificate (תעודת נישואין) even though the ceremony took place abroad. Conditions: the registrar handles the whole process (personal-status check, query to the Ministry of Religious Services); the registrar must make sure in advance that the officiating rabbi abroad is recognised by the Chief Rabbinate for conducting chuppot (s.65); the rabbi fills in a special form, which is a condition for issuing the certificate; and the place of the chuppah is written on the certificate and the ketubah.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.gov.il/BlobFolder/policy/nohal_ishut1/he/Book%20nisuiin.pdf (נוהל רישום נישואין, הרבנות הראשית לישראל, updated edition Tammuz 5779, approved 15.7.2019, s.87ה)"
+   ],
+   "note": "This is the cleanest official route to a Rabbinate-recognised chuppah in Cyprus. I read the procedure PDF directly; it is the 2019 edition and I found no newer one. We do not know whether the client works this way (see client questions)."
+  },
+  {
+   "claim": "Without prior registration in Israel, the local registrar cannot issue a certificate for a marriage held abroad (or a private one). The couple is referred to the regional rabbinical court for a ruling approving the marriage. After that ruling they get a 'תעודה על ידי אישור נישואין – פסיקתא' from the Rabbinical Courts Administration, not a regular marriage certificate.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.gov.il/BlobFolder/policy/nohal_ishut1/he/Book%20nisuiin.pdf (s.87ה, 87ו, 87ז)",
+    "https://www.gov.il/he/service/marriage-approval (search snippet; page itself returned 403)"
+   ],
+   "note": "The gov.il service 'בקשה לקבלת אישור נישואין' (Rabbinical Courts) covers marriages performed abroad 'כדת משה וישראל'. A fee is charged to open a file. Required: fee receipt, copy of the ketubah, and for marriages abroad 'טופס הודעת הרב שערך נישואין פרטיים'. Info line *5889."
+  },
+  {
+   "claim": "Under the Chief Rabbinate procedure, a rabbi may conduct chuppah and kiddushin if he (1) has approval from the Chief Rabbinate Council's committee for chuppah officiants, valid 'בכל אתר ואתר' (anywhere) with no time limit, or (2) has one-time approval from the local registrar, only for files opened in that registrar's city.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.gov.il/BlobFolder/policy/nohal_ishut1/he/Book%20nisuiin.pdf (s.65)"
+   ],
+   "note": "This is the official meaning behind 'a rabbi recognised by the Chief Rabbinate'. The Rabbinate's own term for an authorised officiant is 'מורשה לעריכת חופה וקידושין'."
+  },
+  {
+   "claim": "The Chief Rabbinate of Israel does not publish a list of recognised rabbis abroad for proof of Judaism or marriage; each case is examined individually.",
+   "status": "likely",
+   "sources": [
+    "https://www.kipa.co.il/חדשות/%d7%94%d7%a8%d7%91%d7%a0%d7%95%d7%aa-%d7%94%d7%a8%d7%90%d7%a9%d7%99%d7%aa-%d7%90%d7%99%d7%9f-%d7%9c%d7%a0%d7%95-%d7%a8%d7%a9%d7%99%d7%9e%d7%95%d7%aa-%d7%a9%d7%97%d7%95%d7%a8%d7%95%d7%aa/",
+    "https://forward.com/fast-forward/414815/ivankas-rabbi-makes-israels-list-of-recognized-overseas-rabbis/"
+   ],
+   "note": "News sources (Kipa quoting the Rabbinate spokesman; Forward 2017: the conversion and divorce court lists were published, the marriage list was not). So the client's recognition claim cannot be checked against a public list; written proof has to come from the client."
+  },
+  {
+   "claim": "Neither a chuppah file nor a single-status file may be approved without verifying that both partners are Jewish. 'לאום – יהודי' in the Israeli ID is not sufficient proof. Accepted proof includes the parents' marriage certificate from an Israeli registrar or from a rabbi abroad recognised by the Chief Rabbinate. A ketubah from abroad is only part of the proof and goes for approval under s.93.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.gov.il/BlobFolder/policy/nohal_ishut1/he/Book%20nisuiin.pdf (s.17, s.37, s.93)"
+   ],
+   "note": "Israeli residents born abroad need proof of Judaism from a rabbi abroad, which is forwarded to the Chief Rabbinate (s.37)."
+  },
+  {
+   "claim": "Only the local marriage registrar issues a 'תעודת יהדות ורווקות' in Israel (for divorced or widowed partners: 'תעודת יהדות ופנוי/ה'). When it is intended for a wedding abroad, the registrar must also check the data with the Ministry of Religious Services and note this on the certificate. He may refuse to issue it until shown proof that a marriage file was opened 'ברבנות מוכרת, בארץ או בחו\"ל'. It is valid for three months.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.gov.il/BlobFolder/policy/nohal_ishut1/he/Book%20nisuiin.pdf (s.55, 56ב, 59, 60ג-ה)"
+   ],
+   "note": "s.56ב: the certificate is presented no earlier than three months and no later than 45 days before the wedding. Divorced partners must show the original divorce certificate and 'מעשה בית דין' (s.59)."
+  },
+  {
+   "claim": "The Chief Rabbinate of Cyprus describes itself as 'the only recognized authority for orthodox Jewish Marriages in Cyprus', and says its chief rabbi officiates each marriage himself. Its document list: birth certificates of bride and groom; birth certificates and/or ketubah of both mothers; letters from synagogues; a letter from your rabbis that you are both single. If the parents did not marry in an Orthodox synagogue, earlier maternal-line ketubot are needed.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.chabadcyprus.com/templates/articlecco_cdo/aid/5526377/jewish/Jewish-Marriages-in-Cyprus.htm"
+   ],
+   "note": "Background only. This is the organisation's own statement, the page is undated, and the page must NOT name this rabbi or organisation unless the client names them."
+  },
+  {
+   "claim": "The Rabbinate of Cyprus website says its Marriage Department 'is recognized by the Chief Rabbinate of Israel and rabbinates around the world', and that 'Rabbis approved by the Chief Rabbinate are available across Cyprus to officiate at your wedding'.",
+   "status": "unclear",
+   "sources": [
+    "https://rabbinatecyprus.org/en/departments/about-en/",
+    "https://rabbinatecyprus.org/?p=5482",
+    "https://rabbinatecyprus.org/?p=5511"
+   ],
+   "note": "Self-description only. I found no independent Israeli government confirmation. It fits with the client's claim but does not prove it."
+  },
+  {
+   "claim": "Under Cyprus law, a marriage exists only if solemnised by a municipal Marriage Officer or by a 'registered priest' of the Greek Orthodox Church or of the religious groups recognised by the Constitution (Armenians, Maronites, Latins). The Minister of Interior may register priests of any other religion on request.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.visitcyprus.com/files/weddings/2003_1_104_EN_FINAL.pdf (Marriage Law 104(I)/2003, official EN translation: s.3(1), s.19(1)(b), s.40(3))"
+   ],
+   "note": "A marriage not solemnised by a Marriage Officer or registered priest is 'non-existent' (s.19(1)(b))."
+  },
+  {
+   "claim": "As of end-2023, Cyprus had not authorised the Chief Rabbinate of Cyprus to sign marriage certificates or to register Jewish marriages in the national civil registry. So a chuppah alone does not create a civil marriage in Cyprus, and couples need a civil ceremony at a municipality to get a Cypriot marriage certificate.",
+   "status": "likely",
+   "sources": [
+    "https://www.ecoi.net/de/dokument/2092197.html (US State Dept, 2022 International Religious Freedom Report: Cyprus, published 15.05.2023)",
+    "https://www.ecoi.net/de/dokument/2111849.html (2023 report, published 26.06.2024)"
+   ],
+   "note": "2023 report: Israel's Chief Rabbi David Lau asked for 'authorization to register Jewish marriages in the national civil registry', and Cyprus 'did not respond ... by year's end'. I found no 2024–2026 update, so the client must confirm whether their rabbi is now a registered officiant."
+  },
+  {
+   "claim": "In Cyprus a civil ceremony and a religious ceremony can both be held for the same couple, and the law treats them as one marriage.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.visitcyprus.com/files/weddings/2003_1_104_EN_FINAL.pdf (s.9(2))"
+   ]
+  },
+  {
+   "claim": "A mixed couple (one partner not Jewish by halacha) cannot have a chuppah recognised by the Chief Rabbinate of Israel. Same-sex couples cannot either.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.gov.il/BlobFolder/policy/nohal_ishut1/he/Book%20nisuiin.pdf (s.17: Judaism of both partners must be verified)",
+    "https://www.chabadcyprus.com/templates/articlecco_cdo/aid/5526377/jewish/Jewish-Marriages-in-Cyprus.htm (proof of Judaism required for both bride and groom)",
+    "https://www.jta.org/2013/06/13/ny/married-on-the-mediterranean-but-not-in-israel"
+   ],
+   "note": "For these couples, the civil wedding in Cyprus that the site already covers is the route. Also relevant (halachic restrictions such as a kohen marrying a divorcee): 'פסולי חיתון' cannot have a Rabbinate chuppah either (dossier S29)."
+  },
+  {
+   "claim": "The Population Authority updates marital status on the basis of an original, authenticated public certificate with a notarised Hebrew translation (Arabic exempt), or a declaratory judgment of a competent court. The service is free.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf (PIBA procedure 2.11.0001, updated 20/07/2021, s.3.5, s.3.9)"
+   ],
+   "note": "I read this directly. A rabbinical-court approval ruling (route B) counts as such a judgment. A ketubah from a Cyprus rabbi is not a Cypriot public document, so I would not claim it can be apostilled and registered at the Population Authority on its own."
+  },
+  {
+   "claim": "For a chuppah abroad under route A (marriage file opened in Israel and an Israeli Rabbinate certificate issued), the Population Registry is updated the way it is for any Rabbinate marriage, without the couple going to a Population Authority office.",
+   "status": "unclear",
+   "sources": [
+    "https://www.kolzchut.org.il/he/רישום_נישואים_אזרחיים_שנערכו_מחוץ_לישראל (states Rabbinate marriages in Israel update automatically; does not address chuppah abroad)"
+   ],
+   "note": "Likely, but I found no source that addresses this case explicitly. Do not publish."
+  },
+  {
+   "claim": "gov.il (service 'שינוי במצב אישי') says a marriage certificate issued abroad must be original, authenticated (apostille for Hague states) and translated into Hebrew by a notary; certificates in Arabic need no translation.",
+   "status": "confirmed",
+   "sources": [
+    "https://www.gov.il/he/service/change_personal_status",
+    "https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf"
+   ],
+   "note": "The gov.il HTML page returned 403 to automated fetch today. Its wording comes from the dossier (S16, read 08.12.2026) plus two search snippets from 18.12.2026. The PIBA procedure (s.3.5) says the same and I read it directly."
+  },
+  {
+   "claim": "At the Israeli Embassy in Nicosia, a translation is needed only if the certificate is not in English or Hebrew, so an English Cypriot certificate is accepted there without translation.",
+   "status": "likely",
+   "sources": [
+    "https://embassies.gov.il/cyprus/he/services/israeli-citizens/hwdh-l-synwy-mzb-ysy-nyswym-gyrwsym"
+   ],
+   "note": "Verified in the dossier (S18, 08.12.2026; page updated 17.06.2026). The page returned 503 today; a search snippet says 'translated if needed'."
+  },
+  {
+   "claim": "Client claim / current site copy: 'an English certificate is accepted at the Population Authority without a Hebrew translation'.",
+   "status": "unclear",
+   "sources": [
+    "https://www.gov.il/he/service/change_personal_status",
+    "https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf",
+    "https://www.kolzchut.org.il/he/רישום_נישואים_אזרחיים_שנערכו_מחוץ_לישראל",
+    "https://embassies.gov.il/cyprus/he/services/israeli-citizens/hwdh-l-synwy-mzb-ysy-nyswym-gyrwsym"
+   ],
+   "note": "As an absolute statement about Population Authority offices in Israel, gov.il and the PIBA procedure contradict it. It is true at the embassy in Nicosia, and Kol Zchut says clerks may waive the translation for short English documents. It currently appears without qualification in packages/core/src/content/home.he.ts lines 90, 127, 173 and 203."
+  },
+  {
+   "claim": "About 120 destination weddings of Israelis take place in Cyprus each year, usually held after an Orthodox ceremony.",
+   "status": "likely",
+   "sources": [
+    "https://www.calcalist.co.il/magazine/article/s1lcezhuc (Calcalist, 18.7.2024)"
+   ],
+   "note": "A journalistic estimate, for background only. Do not publish it as the client's figure."
+  }
+ ],
+ "safeToPublish": [
+  "We organise religious Jewish weddings in Cyprus – chuppah and kiddushin with a rabbi whose marriage documents are recognised by the Chief Rabbinate of Israel. (Client's own claim; publish it as the company's statement and keep the wording no stronger than this.)",
+  "A religious chuppah is for couples where both partners are Jewish by halacha: the Chief Rabbinate's procedure requires verifying the Judaism of both partners before a marriage is registered.",
+  "The process starts in Israel, at the marriage registration office (לשכת רישום נישואין) of your local rabbinate, which checks proof of Judaism and personal status. A 'Jewish' entry in the ID card alone is not enough.",
+  "If you marry abroad, the rabbinate issues a 'certificate of Judaism and single status' (תעודת יהדות ורווקות; for divorced or widowed partners, תעודת יהדות ופנוי/ה). It is valid for three months, so timing matters.",
+  "Divorced partners need a Jewish divorce (get) – the original divorce certificate and 'מעשה בית דין'.",
+  "Couples where one partner is not Jewish, and same-sex couples, cannot have a chuppah recognised by the Rabbinate. For them, a civil wedding in Cyprus that is registered in Israel is the route (already on the site).",
+  "Under Cypriot law, a civil ceremony and a religious ceremony can both be held for the same couple and count as one marriage. (Use only if the client confirms they combine the two.)",
+  "A marriage in Cyprus is legally valid there only when performed by the municipal Marriage Officer or by a registered minister of religion. (FAQ-level context; use only if the client confirms whether a civil ceremony is part of their religious package.)",
+  "General procedure info (safe as such, but do not say the client uses it until confirmed): Israeli couples who open a marriage file at their rabbinate in Israel can hold the chuppah abroad with a rabbi recognised by the Chief Rabbinate; the Israeli rabbinate then issues the marriage certificate.",
+  "General procedure info: couples who married abroad according to Jewish law without registering in Israel first can apply to the regional rabbinical court for marriage approval (אישור נישואין), with a form from the rabbi who performed the wedding.",
+  "We'll tell you in advance exactly which documents you need for your situation. (Service statement in line with 'we organise'.)"
+ ],
+ "avoid": [
+  "Naming any rabbi or body (e.g. the Chief Rabbi of Cyprus, Chabad Cyprus, the Rabbinate of Cyprus): the client named no one. These appear here as background only.",
+  "'Guaranteed', 'automatic', '100%' or 'fully recognised by the Rabbinate and the State': the client gave no guarantee, recognition depends on each couple's proof of Judaism and status, and the Rabbinate decides case by case.",
+  "'You'll receive an Israeli Rabbinate marriage certificate' or 'registered at the Rabbinate automatically': this is true only for route A (marriage file opened in Israel in advance), and we do not know the client's route.",
+  "'The chuppah alone is a legal marriage in Cyprus' or 'no civil ceremony needed': the Cyprus Marriage Law requires a Marriage Officer or a registered priest, and the US State Department 2022–2023 reports say Cyprus had not authorised the rabbinate to sign or register Jewish marriages.",
+  "'Register the chuppah at the Population Authority with the rabbi's ketubah plus an apostille': unverified. A private ketubah is not a Cypriot public document, and PIBA requires a public certificate or a court judgment.",
+  "'No proof of Judaism needed', 'skip the Rabbinate bureaucracy', 'without the Rabbinate': false for the religious route. The Judaism check and the single-status check are mandatory. Keep this separate from the civil-wedding copy 'למי שלא מתחתנים דרך הרבנות'.",
+  "Offering a religious chuppah to mixed couples (one partner not Jewish), same-sex couples, or couples barred from marrying each other under halacha (פסולי חיתון): impossible under Rabbinate rules.",
+  "Any price, number of couples, years of experience, '120 weddings a year' or similar figures: the client did not provide them (the 120 figure is a Calcalist estimate for all destination weddings).",
+  "Claims about kosher catering, mikveh, kosher venues, minyan or Shabbat arrangements, or wedding locations: the client said nothing about these.",
+  "Reform, Conservative or 'private' (non-Rabbinate) chuppah options presented as Rabbinate-recognised: the Israeli Rabbinate recognises only Orthodox marriages under its rules.",
+  "Saying the Cyprus Rabbinate 'is recognised by the Chief Rabbinate of Israel' as an independent fact: this is only that body's self-description.",
+  "In civil-wedding copy, the flat 'תעודה באנגלית מתקבלת בלי תרגום' about Population Authority offices: gov.il and PIBA procedure 2.11.0001 require a notarised Hebrew translation (Arabic exempt). Qualify it: true at the embassy in Nicosia, and often waived in practice."
+ ],
+ "clientQuestions": [
+  "Кто именно проводит хупу: один раввин или несколько? Это Главный раввинат Кипра или другой раввин/организация? Можно ли называть его имя или организацию на сайте? (Пока мы никого не называем.)",
+  "Есть ли письменное подтверждение, что раввин признан Главным раввинатом Израиля (מורשה לעריכת חופה וקידושין)? Например, письмо или решение раввината, или обезличенный пример израильской תעודת נישואין, выданной после хупы на Кипре.",
+  "По какой схеме работаете? (а) Пара заранее открывает תיק נישואין в своей מועצה דתית в Израиле, хупа на Кипре, после неё израильский раввинат выдаёт תעודת נישואין. (б) Сначала хупа на Кипре, потом утверждение брака в региональном раввинском суде (אישור נישואין / פסיקתא). (в) Другая схема — какая?",
+  "Делается ли вместе с хупой гражданская регистрация брака в муниципалитете Кипра? Входит ли она в пакет? Зарегистрирован ли раввин в МВД Кипра как registered priest, то есть регистрируется ли хупа в гражданском реестре Кипра?",
+  "Какие документы нужны от пары: תעודת יהדות ורווקות из местного раввината, документы о еврействе матерей (כתובה родителей) и т.д.? Помогаете ли вы с בירור יהדות и сбором документов?",
+  "Что пара получает после хупы: כתובה, письмо или форму раввина, израильскую תעודת נישואין, кипрское свидетельство о браке? На каком языке?",
+  "Как такая пара регистрируется как женатая в רשות האוכלוסין: на основании израильской תעודת נישואין, решения раввинского суда или кипрского гражданского свидетельства?",
+  "За какой срок до свадьбы нужно начинать? Учитываете ли вы, что תעודת יהדות ורווקות действует 3 месяца?",
+  "Есть ли отдельный пакет или цена для религиозной свадьбы? Можно ли её публиковать? Что входит: раввин, хупа, миньян, кошерное угощение?",
+  "Что вы предлагаете паре, если один из партнёров не еврей по галахе, либо если есть галахические ограничения (например, коэн и разведённая)? Можно ли прямо написать на сайте, что религиозная хупа возможна только когда оба партнёра евреи?",
+  "Разведённые: подтверждаете ли вы, что нужен גט (תעודת גירושין и מעשה בית דין) и תעודת יהדות ופנוי/ה?",
+  "В каких городах или на каких площадках проводятся хупы? Можно ли это указывать?",
+  "Есть ли фото и отзывы с религиозных свадеб, которые можно разместить на сайте (с согласия пар)?",
+  "По переводу: gov.il и процедура רשות האוכלוסין 2.11.0001 требуют нотариальный перевод свидетельства на иврит (исключение только для арабского). Без перевода английское свидетельство точно принимают в посольстве Израиля в Никосии. Согласны ли вы смягчить формулировку на сайте, например: «в посольстве в Никосии принимают без перевода, в лишкот в Израиле — по ситуации, проверим заранее»? Или у вас есть подтверждение, что лишкот в Израиле принимают английский без перевода?"
+ ],
+ "hebrewTerms": "Correct terms and how Israelis actually say them:\n- חופה וקידושין: the halachic ceremony (the Rabbinate's own term). In everyday speech and search: 'חתונה דתית', 'חופה', 'חתונה יהודית', 'חתונה עם רב'. For SEO and headings, 'חתונה דתית בקפריסין', 'חופה בקפריסין', 'חתונה יהודית בקפריסין' and 'חופה וקידושין בקפריסין' read naturally. I did not check search volumes in this task; see the keyword research.\n- כדת משה וישראל (abbreviated כדמו\"י): formal and legal phrasing ('נישואין כדת משה וישראל'). Good for a FAQ or body sentence, not for a headline.\n- הרבנות הראשית לישראל: the full official name; colloquially 'הרבנות'. Write it in full the first time ('מוכר על ידי הרבנות הראשית לישראל'), then 'הרבנות'.\n- Rabbi wording: the procedure says 'רב המוכר מטעם הרבנות הראשית לישראל לעריכת חופות'; the authorisation is called 'מורשה לעריכת חופה וקידושין'. 'רב מוסמך' is common in speech but means ordained in general, so it is weaker and vaguer. Closest to the client's claim: 'רב שמסמכי הנישואין שלו מוכרים על ידי הרבנות הראשית לישראל' or 'רב עורך חופה וקידושין המוכר על ידי הרבנות הראשית לישראל'. Officiant: 'עורך החופה' / 'מסדר הקידושין'.\n- רושם נישואין / לשכת רישום נישואין: the registrar and the marriage registration office at the local religious council (מועצה דתית). 'פתיחת תיק נישואין' = opening a marriage file.\n- תעודת יהדות ורווקות: the official name (for divorced or widowed partners, 'תעודת יהדות ופנוי/ה'). Israelis usually say 'תעודת רווקות'. Use the colloquial form plus the official one in brackets once.\n- בירור יהדות / אישור יהדות: proof of Judaism (בירור = the check; אישור = the confirmation document).\n- כתובה vs תעודת נישואין: the ketubah is the halachic contract signed under the chuppah. 'תעודת נישואין' is the official certificate, which only the Israeli registrar issues; for a chuppah abroad that requires route A. Do not use them interchangeably.\n- אישור נישואין (בית הדין הרבני) / פסיקתא: rabbinical-court approval of a marriage performed abroad without prior registration.\n- Related: גט / תעודת גירושין / מעשה בית דין (Jewish divorce); פסולי חיתון (people barred from marrying under halacha); הדרכת כלות / הדרכת חתנים (pre-wedding instruction, mentioned on the Cyprus Rabbinate site; mention it only if the client offers it).\n- Avoid 'חתונה אורתודוקסית': it is unusual in Israeli Hebrew. Avoid 'נישואין פרטיים' for this service: in Rabbinate language it means a marriage NOT done through the registrar.\n- Background only, never on the page: 'הרב הראשי לקפריסין', 'הרבנות הראשית של קפריסין'.",
+ "hebrewTranslationCheck": "gov.il does require a notarised Hebrew translation for registration at Population Authority offices in Israel. The only exception is Arabic; there is none for English.\n\n1) gov.il service 'שינוי במצב אישי' (https://www.gov.il/he/service/change_personal_status): a marriage certificate issued abroad must be 'מקורית, מאומתת ומתורגמת לעברית בתרגום נוטריוני' (original, authenticated with an apostille for Hague states, and notarially translated into Hebrew). 'בשפה הערבית אין צורך לתרגם.' Both spouses attend in person; the service is free. Caveat: this page returned 403 to automated fetching today. The wording comes from the dossier (S16, read directly on 08.12.2026) and matching search snippets from 18.12.2026.\n\n2) PIBA procedure 2.11.0001 'נוהל ביצוע שינויים ותיקונים במצב אישי', updated 20/07/2021, which I read directly (https://www.gov.il/BlobFolder/policy/procedure_changes_to_personal_status_married_divorced_widowed/he/2.11.0001.pdf). s.3.5: 'תעודה ציבורית מקורית מאומתת כנדרש ומתורגמת נוטוריונית לעברית (אין לבקש תרגום לתעודה בשפה הערבית)'. s.3.9: no fee.\n\n3) The Israeli Embassy in Nicosia page (https://embassies.gov.il/cyprus/he/services/israeli-citizens/hwdh-l-synwy-mzb-ysy-nyswym-gyrwsym, dossier S18, read 08.12.2026, page updated 17.06.2026; it returned 503 today): a translation is needed only if the certificate is not in English or Hebrew. So an English Cypriot certificate is accepted without translation when registering AT THE EMBASSY.\n\n4) Kol Zchut (dossier S17), not official: for English certificates a notarised translation is 'as a rule' required, but a clerk may waive it for short texts.\n\nConclusion: the client's statement ('English is accepted without translation') holds for the embassy in Nicosia and often happens in practice, but it is not what gov.il or the PIBA procedure say for Population Authority offices in Israel. The current site copy states it as an absolute fact in packages/core/src/content/home.he.ts lines 90, 127, 173 and 203. Suggested safe wording: 'בשגרירות ישראל בניקוסיה תעודה באנגלית מתקבלת בלי תרגום. בלשכות רשות האוכלוסין בישראל הנוהל הרשמי דורש תרגום נוטריוני לעברית, ולעיתים מוותרים עליו בתעודה באנגלית — נבדוק איתכם מראש.' Alternatively, the client can supply evidence for the absolute claim."
+}

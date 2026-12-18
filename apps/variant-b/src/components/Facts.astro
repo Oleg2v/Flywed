@@ -1,6 +1,9 @@
 ---
 import { getHome } from '@flywed/core/content';
-const h = getHome('he');
+import type { Locale } from '@flywed/core/i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const h = getHome(locale);
 ---
 <section class="facts" aria-labelledby="facts-title">
   <div class="wrap">

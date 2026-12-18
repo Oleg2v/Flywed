@@ -10,6 +10,7 @@
     "./i18n": "./src/i18n/index.ts",
     "./seo": "./src/seo/index.ts",
     "./content": "./src/content/index.ts",
+    "./content/legacy": "./src/content/legacy.ts",
     "./endpoints": "./src/seo/endpoints.ts",
     "./motion": "./src/lib/motion/index.ts",
     "./components/*": "./src/components/*",

@@ -1,0 +1,121 @@
+{
+  "seo": {
+    "ogImageAlt": "FlyWed — חתונה בקפריסין לזוגות מישראל"
+  },
+  "a11y": {
+    "skip": "דלגו לתוכן",
+    "navLabel": "ניווט ראשי",
+    "menuOpen": "פתיחת התפריט",
+    "menuClose": "סגירת התפריט",
+    "newTab": "(נפתח בחלון חדש)",
+    "whatsappLabel": "כתבו לנו ב-WhatsApp",
+    "home": "FlyWed — לעמוד הבית"
+  },
+  "nav": [
+    {
+      "label": "חבילות ומחירים",
+      "page": "packages",
+      "fallback": "#packages"
+    },
+    {
+      "label": "איך מתחתנים",
+      "page": "guide",
+      "fallback": "#how"
+    },
+    {
+      "label": "מסמכים",
+      "page": "documents",
+      "fallback": "#documents"
+    },
+    {
+      "label": "רישום בישראל",
+      "page": "registration"
+    },
+    {
+      "label": "זוגות מעורבים",
+      "page": "mixedCouples"
+    },
+    {
+      "label": "חתונה יהודית",
+      "page": "jewishWedding",
+      "fallback": "#chuppah"
+    }
+  ],
+  "contact": {
+    "whatsappMessage": "היי FlyWed, אנחנו רוצים להתחתן בקפריסין. אפשר לקבל פרטים?",
+    "russianButton": "Написать по-русски",
+    "russianMessage": "Здравствуйте! Хотим пожениться на Кипре. Расскажите, пожалуйста, подробнее."
+  },
+  "cta": {
+    "h2": "רוצים להתחתן בקפריסין?",
+    "lines": [
+      "שני דרכונים.",
+      "תעודה אחת.",
+      "מתחילים בהודעה."
+    ],
+    "text": "כתבו לנו ב-WhatsApp. נענה בעברית, נעבור איתכם על המסמכים והתאריכים ונעזור לבחור חבילה.",
+    "button": "כתבו לנו ב-WhatsApp",
+    "instagram": "עקבו אחרינו ב-Instagram"
+  },
+  "footer": {
+    "tagline": "חתונות ונישואין אזרחיים רשמיים בקפריסין לזוגות מישראל.",
+    "navTitle": "באתר",
+    "links": [
+      {
+        "label": "למה קפריסין",
+        "page": "home",
+        "hash": "#why"
+      },
+      {
+        "label": "גלריה",
+        "page": "home",
+        "hash": "#gallery"
+      },
+      {
+        "label": "המלצות",
+        "page": "home",
+        "hash": "#reviews"
+      },
+      {
+        "label": "שאלות נפוצות",
+        "page": "home",
+        "hash": "#faq"
+      }
+    ],
+    "contactTitle": "יצירת קשר",
+    "whatsappHe": "WhatsApp בעברית",
+    "whatsappRu": "WhatsApp ברוסית",
+    "instagram": "Instagram",
+    "disclaimer": "המידע באתר הוא מידע כללי ואינו ייעוץ משפטי. דרישות העיריות ומשרד הפנים עשויות להשתנות — נבדוק איתכם את המצב העדכני לפני הנסיעה.",
+    "copyright": "© 2026 FlyWed",
+    "route": "TLV — PFO — TLV",
+    "credit": "עיצוב ופיתוח"
+  },
+  "languages": {
+    "label": "שפות",
+    "names": {
+      "he": "עברית",
+      "ru": "Русский",
+      "en": "English"
+    }
+  },
+  "pageUi": {
+    "home": "חתונה בקפריסין",
+    "breadcrumbs": "נתיב הדף",
+    "updated": "עודכן",
+    "readingTime": "{min} דקות קריאה",
+    "toc": "בדף הזה",
+    "summary": "בקצרה",
+    "checked": "נבדק",
+    "more": "לקריאה",
+    "seePackage": "לחבילה"
+  },
+  "notFound": {
+    "title": "הדף לא נמצא — FlyWed",
+    "code": "404 · TLV — ? — PFO",
+    "h1": "הדף הזה לא נמצא",
+    "text": "ייתכן שהקישור השתנה. כל המידע על חתונה בקפריסין — חבילות, מסמכים ושאלות נפוצות — נמצא בדף הבית.",
+    "home": "לדף הבית",
+    "whatsapp": "כתבו לנו ב-WhatsApp"
+  }
+}

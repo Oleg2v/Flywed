@@ -11,13 +11,21 @@ export function t<T>(value: L10n<T>, locale: Locale): T {
   return v as T;
 }
 
+/** What a package item is about (used to group items in comparisons). Same in every locale. */
+export const PACKAGE_ITEM_KEYS = [
+  'apostille', 'registration', 'translation', 'ceremony', 'photo', 'video', 'flowers', 'transfer', 'venue',
+  'music', 'coordinator', 'documents', 'witnesses', 'decor', 'cake', 'champagne', 'makeup', 'other',
+] as const;
+export type PackageItemKey = (typeof PACKAGE_ITEM_KEYS)[number];
+
 export interface PackageItem {
   /** visible text */
   text: string;
   /** marks inclusions worth emphasising in comparisons (e.g. apostille) */
-  key?: 'apostille' | 'registration' | 'translation' | 'ceremony' | 'photo' | 'video' | 'flowers' | 'transfer' | 'venue' | 'music' | 'coordinator' | 'documents' | 'witnesses' | 'decor' | 'cake' | 'champagne' | 'makeup' | 'other';
+  key?: PackageItemKey;
 }
 
+/** Legacy (variant A) package shape with per-locale values; new code uses getPackages(locale). */
 export interface PackageDef {
   id: string;
   priceEur: number;
@@ -38,7 +46,7 @@ export interface PackageDef {
 
 export interface Review {
   id: string;
-  /** author exactly as shown on the source (never invented) */
+  /** author exactly as shown on the source (never invented); empty when the source shows none */
   author: string;
   /** verbatim text, original language */
   text: string;

@@ -21,13 +21,11 @@ export const BRAND = {
 } as const;
 
 /**
- * Locales that are actually built and published. hreflang, sitemap and the
- * language switcher only ever point at published locales, so we never link
- * to a page that does not exist yet. Stage 1: Hebrew only.
- * To publish Russian/English later: add 'ru' / 'en' here and create
- * src/pages/ru/index.astro and src/pages/en/index.astro in each app.
+ * Locales the site may be built in. A locale only produces the pages that have a content
+ * file in it (data/<locale>/<page>.json, see i18n/routes.ts isPublished()), so listing a
+ * language here never creates an empty or untranslated page. Remove a locale to switch it off.
  */
-export const PUBLISHED_LOCALES: readonly Locale[] = ['he'];
+export const PUBLISHED_LOCALES: readonly Locale[] = ['he', 'ru', 'en'];
 
 export const DEFAULT_LOCALE: Locale = 'he';
 

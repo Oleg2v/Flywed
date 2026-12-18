@@ -1,0 +1,104 @@
+---
+/**
+ * Inner page hero: breadcrumb trail, kicker, H1, lead, "updated · reading time", WhatsApp button
+ * and a second button to a section of the page, beside a quiet document-with-stamp motif.
+ */
+import { getSite, fill, type InnerPageCopy } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import { localePath, type Locale, type RouteKey } from '@flywed/core/i18n';
+import Icon from '../Icon.astro';
+import Nb from '../Nb.astro';
+import { formatDate, readingMinutes } from '../../lib/page';
+interface Props { locale: Locale; route: RouteKey; page: InnerPageCopy }
+const { locale, route, page: c } = Astro.props;
+const s = getSite(locale);
+const U = s.pageUi;
+const H = c.hero;
+const minutes = readingMinutes(c, locale);
+const lines = [86, 64, 92, 48, 74, 58];
+---
+<header class="ph">
+  <div class="wrap ph__in">
+    <nav class="crumbs" aria-label={U.breadcrumbs}>
+      <ol role="list">
+        <li><a href={localePath('home', locale)}>{U.home}</a></li>
+        <li><a href={localePath(route, locale)} aria-current="page">{H.crumb}</a></li>
+      </ol>
+    </nav>
+    <div class="ph__grid">
+      <div class="ph__copy">
+        <p class="kicker">{H.kicker}</p>
+        <h1 class="ph__h1">{H.h1}</h1>
+        <p class="ph__lead"><Nb text={H.lead} /></p>
+        <p class="ph__meta">
+          <span>{U.updated} <time datetime={c.updated}>{formatDate(c.updated, locale)}</time></span>
+          <span class="ph__sep" aria-hidden="true"></span>
+          <span>{fill(U.readingTime, { min: minutes })}</span>
+        </p>
+        <div class="ph__cta">
+          <a class="btn" href={whatsappUrl(locale, H.whatsappMessage ?? s.contact.whatsappMessage)} target="_blank" rel="noopener" data-wa>
+            <span><span class="wa-dot"><Icon name="whatsapp" /></span><Nb text={H.cta} /></span><span class="sr-only">{s.a11y.newTab}</span>
+          </a>
+          {H.secondary && <a class="btn btn--line" href={H.secondary.href}><span>{H.secondary.label}</span></a>}
+        </div>
+      </div>
+      <div class="ph__doc" aria-hidden="true">
+        <div class="doc">
+          <p class="doc__top" lang="en"><span>FlyWed</span><span class="doc__no">No. {route.toUpperCase()}</span></p>
+          <div class="doc__lines">{lines.map((w) => <span style={`--w:${w}%`}></span>)}</div>
+          {H.stamp && (
+            <svg class="doc__stamp" viewBox="0 0 140 140" lang="en">
+              <defs><path id={`stamp-${route}`} d="M70 70 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0" /></defs>
+              <circle cx="70" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="2.5" />
+              <circle cx="70" cy="70" r="40" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <text font-size="11.5" letter-spacing="2.2" fill="currentColor"><textPath href={`#stamp-${route}`} textLength="324" lengthAdjust="spacing">{H.stamp} ·</textPath></text>
+              <text x="70" y="78" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">CY</text>
+            </svg>
+          )}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ph__band airmail" aria-hidden="true"></div>
+</header>
+
+<style>
+  .ph { padding-block-start: calc(var(--header-h) + clamp(1.2rem, 0.8rem + 2vw, 2.6rem)); background: var(--paper); overflow-x: clip; }
+  .ph__in { display: grid; gap: clamp(1.4rem, 1rem + 2vw, 2.6rem); padding-block-end: clamp(2.4rem, 1.6rem + 3vw, 4.5rem); }
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0; font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+  .crumbs li { display: inline-flex; align-items: center; }
+  .crumbs li + li::before { content: "/"; padding-inline: 0.6rem; color: var(--line-strong); }
+  .crumbs a { display: inline-flex; align-items: center; min-block-size: 32px; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs a[aria-current] { color: var(--ink); }
+  .ph__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 19rem); gap: clamp(2rem, 5vw, 6rem); align-items: end; }
+  .ph__copy { display: grid; gap: 1.1rem; justify-items: start; }
+  .ph__h1 { font-size: var(--fs-2xl); font-stretch: 68%; font-weight: 850; line-height: 0.95; max-inline-size: 22ch; }
+  .ph__lead { font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-2); max-inline-size: 44rem; }
+  .ph__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.3rem 0.8rem; font-size: var(--fs-sm); color: var(--muted); }
+  .ph__meta time { color: var(--ink); font-weight: 600; }
+  .ph__sep { inline-size: 1.4rem; block-size: 4px; background: var(--airmail); background-size: 36px 36px; }
+  .ph__cta { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-block-start: 0.4rem; }
+  .ph__band { block-size: 8px; }
+
+  /* Decorative sheet: a typed document with an air-mail edge and a round stamp */
+  .ph__doc { align-self: center; }
+  .doc {
+    position: relative; aspect-ratio: 4 / 5; background: var(--white); box-shadow: 0 0 0 1px var(--line), 0 24px 48px -28px rgb(17 17 20 / 0.35);
+    padding: 1.4rem 1.3rem; display: grid; align-content: start; gap: 1.2rem; rotate: calc(-2deg * var(--flip));
+  }
+  .doc::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 8px; background: var(--airmail); background-size: 36px 36px; }
+  .doc__top { display: flex; justify-content: space-between; gap: 1rem; margin-block-start: 0.4rem; font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); direction: ltr; }
+  .doc__no { color: var(--red-ink); }
+  .doc__lines { display: grid; gap: 0.75rem; }
+  .doc__lines span { display: block; block-size: 6px; inline-size: var(--w); background: var(--paper-2); border-radius: 3px; }
+  .doc__stamp {
+    position: absolute; inline-size: 62%; inset-inline-end: -6%; inset-block-end: 6%; color: var(--red-ink); opacity: 0.88;
+    rotate: -14deg; font-family: var(--mono); mix-blend-mode: multiply; direction: ltr;
+  }
+  @media (max-width: 860px) {
+    .ph__grid { grid-template-columns: 1fr; }
+    .ph__doc { display: none; }
+    .ph__cta .btn { flex: 1 1 100%; }
+  }
+</style>

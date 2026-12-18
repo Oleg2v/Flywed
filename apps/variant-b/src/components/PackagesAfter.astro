@@ -1,0 +1,33 @@
+---
+/** What the packages do not include, extra services on request, and the price note (packages.json). */
+import type { Locale } from '@flywed/core/i18n';
+import { getPackages } from '@flywed/core/content';
+interface Props { locale: Locale; class?: string }
+const { locale, class: cls } = Astro.props;
+const P = getPackages(locale);
+---
+<div class:list={['pk__after', cls]}>
+  <div class="pk__not">
+    <h3 class="pk__after-t">{P.notIncluded.title}</h3>
+    <ul role="list">{P.notIncluded.items.map((x) => <li><span class="pk__x" aria-hidden="true"></span>{x}</li>)}</ul>
+  </div>
+  <div class="pk__extra">
+    <h3 class="pk__after-t">{P.extras.title}</h3>
+    <ul role="list" class="pk__extra-l">{P.extras.items.map((x) => <li>{x}</li>)}</ul>
+  </div>
+  <p class="pk__note"><span>{P.note}</span> <span>{P.updated}.</span></p>
+</div>
+
+<style>
+  .pk__after { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem clamp(2rem, 4vw, 4rem); margin-block-start: clamp(2.5rem, 1.5rem + 3vw, 4rem); }
+  .pk__after-t { font-size: var(--fs-lg); font-stretch: 76%; margin-block-end: 0.8rem; }
+  .pk__not ul { display: grid; gap: 0.45rem; }
+  .pk__not li { display: flex; gap: 0.7rem; align-items: baseline; }
+  .pk__x { inline-size: 0.8rem; block-size: 2px; background: var(--red-ink); flex: none; translate: 0 -0.3em; }
+  .pk__extra-l { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .pk__extra-l li { padding: 0.35rem 0.85rem; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line-strong); font-size: var(--fs-sm); }
+  .pk__note { grid-column: 1 / -1; font-size: var(--fs-sm); color: var(--muted); border-block-start: 1px solid var(--line); padding-block-start: 1rem; }
+  @media (max-width: 980px) {
+    .pk__after { grid-template-columns: 1fr; }
+  }
+</style>

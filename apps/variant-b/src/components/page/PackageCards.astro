@@ -1,0 +1,62 @@
+---
+/**
+ * "packages" block: every package of packages.json as a full card (price, venue, every item,
+ * WhatsApp button). Each card's id is the package id: the JSON-LD offers link to /packages/#<id>.
+ */
+import { getSite, getPackages, formatPrice } from '@flywed/core/content';
+import { whatsappUrl } from '@flywed/core/contacts';
+import type { Locale } from '@flywed/core/i18n';
+import Icon from '../Icon.astro';
+import Nb from '../Nb.astro';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const s = getSite(locale);
+const P = getPackages(locale);
+const L = P.labels;
+---
+<div class="pc">
+  {P.packages.map((p, i) => (
+    <article class:list={['pc__c', { 'is-featured': p.featured }]} id={p.id} aria-labelledby={`${p.id}-name`}>
+      <header class="pc__h">
+        <p class="pc__idx"><span class="num">{String(i + 1).padStart(2, '0')}</span><span>{p.venue}</span></p>
+        <h3 class="pc__name" id={`${p.id}-name`}>{p.name}</h3>
+        <p class="pc__price"><span class="num">{formatPrice(p.priceEur, locale)}</span><span class="pc__cur">€</span><span class="pc__per">{L.perCouple}</span></p>
+        <p class="pc__tag"><Nb text={p.tagline} /></p>
+      </header>
+      <ul role="list" class="pc__items">
+        {p.items.map((it) => (
+          <li class:list={['pc__it', { 'is-key': it.key === 'apostille' }]}><Icon name="check" size={18} class="pc__ok" /><span><Nb text={it.text} /></span></li>
+        ))}
+      </ul>
+      <div class="pc__cta">
+        <a class="btn btn--sm" href={whatsappUrl(locale, p.whatsapp)} target="_blank" rel="noopener">
+          <span class="wa-dot"><Icon name="whatsapp" /></span>{L.ask}<span class="sr-only"> — {p.name} {s.a11y.newTab}</span>
+        </a>
+      </div>
+    </article>
+  ))}
+</div>
+
+<style>
+  .pc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 1rem; }
+  .pc__c { position: relative; display: grid; grid-template-rows: auto 1fr auto; background: var(--white); box-shadow: 0 0 0 1px var(--line); scroll-margin-block-start: calc(var(--header-h) + 1rem); }
+  .pc__c::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 6px; background: var(--airmail); background-size: 36px 36px; opacity: 0; transition: opacity 0.3s; }
+  .pc__c:hover::before, .pc__c:target::before, .pc__c.is-featured::before { opacity: 1; }
+  .pc__c:target { box-shadow: 0 0 0 2px var(--ink); }
+  .pc__h { display: grid; gap: 0.35rem; padding: 1.3rem 1.2rem 1rem; border-block-end: 1px solid var(--line); }
+  .pc__idx { display: flex; gap: 0.5rem; align-items: baseline; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+  .pc__idx .num { font-family: var(--mono); color: var(--red-ink); }
+  .pc__name { font-size: var(--fs-xl); font-stretch: 72%; line-height: 1.02; }
+  .pc__price { display: flex; align-items: baseline; gap: 0.2rem; margin-block-start: 0.3rem; font-weight: 850; font-stretch: 62%; line-height: 0.9; }
+  .pc__price .num { font-size: clamp(2.8rem, 2rem + 2vw, 3.8rem); letter-spacing: -0.02em; }
+  .pc__cur { font-size: var(--fs-xl); }
+  .pc__per { margin-inline-start: 0.5rem; font-size: var(--fs-xs); font-weight: 600; font-stretch: 100%; color: var(--muted); }
+  .pc__tag { font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.45; margin-block-start: 0.3rem; }
+  .pc__items { display: grid; align-content: start; gap: 0.1rem; padding: 0.8rem 1.2rem; }
+  .pc__it { display: grid; grid-template-columns: 1.2rem minmax(0, 1fr); gap: 0.6rem; align-items: start; padding-block: 0.35rem; font-size: var(--fs-sm); line-height: 1.4; }
+  .pc__it :global(.pc__ok) { color: var(--ink); margin-block-start: 0.1rem; }
+  .pc__it.is-key { font-weight: 700; }
+  .pc__it.is-key :global(.pc__ok) { color: var(--red-ink); }
+  .pc__cta { padding: 0.4rem 1.2rem 1.3rem; }
+  .pc__cta .btn { inline-size: 100%; white-space: normal; text-align: center; }
+</style>

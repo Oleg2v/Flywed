@@ -2,38 +2,39 @@
 /**
  * Technical 404 (not a content page). Without it Cloudflare Pages answers every unknown
  * URL with the homepage and status 200 (a "soft 404" that duplicates the homepage).
- * noindex, not in the sitemap.
+ * noindex, not in the sitemap. One file for the whole site (Cloudflare Pages serves the root
+ * 404.html for every unknown URL), so it is in the default language.
  */
 import { Font } from 'astro:assets';
-import { getHome } from '@flywed/core/content';
+import { getSite } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import Logo from '../components/Logo.astro';
 import '../styles/global.css';
-const h = getHome('he');
+const s = getSite('he');
+const N = s.notFound;
 ---
 <!doctype html>
 <html lang="he" dir="rtl">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>הדף לא נמצא — FlyWed</title>
+    <title>{N.title}</title>
     <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#fafaf7" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <Font cssVariable="--font-sans" preload />
-    <Font cssVariable="--font-cyr" />
+    <Font cssVariable="--font-sans" />
     <Font cssVariable="--font-mono" />
   </head>
   <body>
     <main class="nf wrap">
-      <a class="nf__logo" href="/" aria-label={h.a11y.home}><Logo /></a>
-      <p class="nf__code label label--latin" lang="en" aria-hidden="true">404 · TLV — ? — PFO</p>
-      <h1 class="nf__title">הדף הזה לא נמצא</h1>
-      <p class="nf__text">ייתכן שהקישור השתנה. כל המידע על חתונה בקפריסין — חבילות, מסמכים ושאלות נפוצות — נמצא בדף הבית.</p>
+      <a class="nf__logo" href="/" aria-label={s.a11y.home}><Logo /></a>
+      {N.code && <p class="nf__code label label--latin" lang="en" aria-hidden="true">{N.code}</p>}
+      <h1 class="nf__title">{N.h1}</h1>
+      <p class="nf__text">{N.text}</p>
       <div class="nf__actions">
-        <a class="btn" href="/"><span>לדף הבית</span></a>
-        <a class="btn btn--line" href={whatsappUrl('he')} target="_blank" rel="noopener"><span>כתבו לנו ב-WhatsApp</span><span class="sr-only">{h.a11y.newTab}</span></a>
+        <a class="btn" href="/"><span>{N.home}</span></a>
+        <a class="btn btn--line" href={whatsappUrl('he')} target="_blank" rel="noopener"><span>{N.whatsapp}</span><span class="sr-only">{s.a11y.newTab}</span></a>
       </div>
     </main>
   </body>

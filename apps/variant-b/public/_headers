@@ -16,6 +16,15 @@
 /og.jpg
   Cache-Control: public, max-age=86400
 
+# Content admin (Sveltia CMS at /admin/, panels at /admin/start/ and /admin/seo/): never indexed on any
+# host (robots.txt also disallows /admin/), and revalidated on every visit so a new build shows at once.
+/admin
+  X-Robots-Tag: noindex, nofollow
+
+/admin/*
+  X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-cache
+
 https://:project.pages.dev/*
   X-Robots-Tag: noindex, nofollow
 

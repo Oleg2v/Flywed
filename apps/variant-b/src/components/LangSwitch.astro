@@ -1,0 +1,53 @@
+---
+/**
+ * Compact language switcher (עב / RU / EN): the same page in each language when it exists there,
+ * else that language's homepage. Hidden while the site has a single language.
+ * Labels in another script use the system font, so a Hebrew page never downloads the Cyrillic
+ * file (and the reverse) just for a two-letter label.
+ */
+import { LOCALES, languageLinks, type Locale, type RouteKey } from '@flywed/core/i18n';
+import { getSite } from '@flywed/core/content';
+interface Props { locale: Locale; route: RouteKey; class?: string }
+const { locale, route, class: cls } = Astro.props;
+const s = getSite(locale);
+const links = languageLinks(route, locale);
+---
+{links.length > 1 && (
+  <nav class:list={['ls', cls]} aria-label={s.languages.label}>
+    <ul role="list">
+      {links.map((l) => {
+        const L = LOCALES[l.locale];
+        return (
+          <li>
+            <a
+              href={l.href}
+              hreflang={L.hreflang}
+              lang={L.htmlLang}
+              class:list={['ls__a', { 'ls__sys': l.locale !== locale }]}
+              aria-current={l.current ? 'true' : undefined}
+            >
+              <span aria-hidden="true">{L.short}</span><span class="sr-only">{s.languages.names[l.locale]}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </nav>
+)}
+
+<style>
+  .ls { flex: none; }
+  .ls ul { display: flex; align-items: center; }
+  .ls li { display: flex; align-items: center; }
+  .ls li + li::before { content: "/"; color: var(--line-strong); padding-inline: 0.1rem; }
+  .ls__a {
+    display: inline-grid; place-items: center; min-inline-size: 40px; min-block-size: 44px; padding-inline: 0.35rem;
+    font-size: 0.8rem; font-weight: 700; letter-spacing: 0.04em; text-decoration: none; color: var(--muted);
+  }
+  .ls__a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 6px; }
+  .ls__a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--red-ink); text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .ls__sys { font-family: Arial, system-ui, sans-serif; }
+  :global(.on-night) .ls__a { color: var(--on-night-muted); }
+  :global(.on-night) .ls__a:hover, :global(.on-night) .ls__a[aria-current] { color: var(--paper); }
+  :global(.on-night) .ls li + li::before { color: rgb(255 255 255 / 0.3); }
+</style>

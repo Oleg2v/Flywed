@@ -1,0 +1,84 @@
+---
+/**
+ * Inner page template (/packages/, /guide/ ...). Everything comes from the page's content file
+ * (data/<locale>/<file>.json, shape in core schema/page.ts):
+ *   hero -> breadcrumbs, H1, lead, updated date, reading time, buttons
+ *   summary + facts -> "in short" box; sections -> numbered blocks with a table of contents
+ *   faq -> accordion + FAQPage JSON-LD; related -> cards to other pages; then the final CTA.
+ *
+ * Page files may add markup without touching the template:
+ *   <Fragment slot="<section id>">...</Fragment>  appended inside that numbered section
+ *   <Fragment slot="before">...</Fragment>        between the summary box and the first section
+ *   default slot                                  after the last section
+ */
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Faq from '../components/Faq.astro';
+import PageHero from '../components/page/PageHero.astro';
+import Summary from '../components/page/Summary.astro';
+import Toc from '../components/page/Toc.astro';
+import PageSections from '../components/page/PageSections.astro';
+import RelatedPages from '../components/page/RelatedPages.astro';
+import { getSite } from '@flywed/core/content';
+import { SITE_URL } from '@flywed/core/config';
+import type { Locale } from '@flywed/core/i18n';
+import { innerPageCopy, innerPageJsonLd, type InnerRouteKey } from '@flywed/core/seo';
+import { ogImageFor } from '../lib/og';
+import { tocItems, hasHead } from '../lib/page';
+
+interface Props {
+  locale: Locale;
+  route: InnerRouteKey;
+  /** extra JSON-LD nodes for this page's @graph */
+  jsonLdExtra?: Record<string, unknown>[];
+}
+const { locale, route, jsonLdExtra } = Astro.props;
+const c = innerPageCopy(route, locale);
+const U = getSite(locale).pageUi;
+const og = await ogImageFor(c.seo, locale);
+const jsonLd = innerPageJsonLd(route, locale, {
+  ogImage: { url: new URL(og.src, SITE_URL).href, width: og.width, height: og.height, caption: og.alt },
+  extra: jsonLdExtra,
+});
+const extra: Record<string, string> = {};
+for (const b of c.sections) {
+  if (hasHead(b) && Astro.slots.has(b.id)) extra[b.id] = await Astro.slots.render(b.id);
+}
+---
+<Base locale={locale} route={route} title={c.seo.title} description={c.seo.description} noindex={c.seo.noindex} ogImage={og} jsonLd={jsonLd}>
+  <Header slot="header" locale={locale} route={route} whatsappMessage={c.hero.whatsappMessage} />
+  <PageHero locale={locale} route={route} page={c} />
+  <div class="wrap pg">
+    <aside class="pg__aside">
+      <Toc label={U.toc} items={tocItems(c)} />
+    </aside>
+    <div class="pg__main">
+      <Summary label={U.summary} page={c} />
+      <slot name="before" />
+      <PageSections locale={locale} sections={c.sections} extra={extra} />
+      <slot />
+    </div>
+  </div>
+  {c.faq && <Faq locale={locale} kicker={c.faq.kicker} title={c.faq.title} items={c.faq.items} />}
+  {c.related && <RelatedPages locale={locale} route={route} kicker={c.related.kicker} title={c.related.title} pages={c.related.pages} />}
+  <FinalCta locale={locale} message={c.hero.whatsappMessage} />
+  <Footer slot="footer" locale={locale} route={route} />
+</Base>
+
+<script>
+  import '../scripts/page.ts';
+</script>
+
+<style>
+  .pg {
+    display: grid; grid-template-columns: minmax(12rem, 15rem) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4.5rem);
+    align-items: start; padding-block: clamp(2rem, 1.4rem + 2vw, 3.2rem) clamp(1rem, 0.5rem + 2vw, 2rem);
+  }
+  .pg__aside { align-self: stretch; }
+  .pg__main { min-inline-size: 0; }
+  @media (max-width: 1080px) {
+    .pg { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  }
+</style>

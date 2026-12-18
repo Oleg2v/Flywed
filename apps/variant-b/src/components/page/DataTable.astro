@@ -1,0 +1,54 @@
+---
+/**
+ * "table" block. The first cell of each row is its heading. Wide screens: a ruled table;
+ * narrow screens: every row becomes a small card with the column names as labels (no sideways scroll).
+ */
+import type { BlockOf } from '@flywed/core/content';
+import Nb from '../Nb.astro';
+interface Props { block: BlockOf<'table'> }
+const { block } = Astro.props;
+const [first, ...rest] = block.columns;
+/* Short figures ("128.15 €", "13.65–15 €") never wrap inside the number */
+const isFigure = (cell: string) => cell.length <= 16 && /\d/.test(cell);
+---
+<div class="dt">
+  <table class="dt__t">
+    <caption class="sr-only">{block.caption}</caption>
+    <thead>
+      <tr><th scope="col">{first}</th>{rest.map((c) => <th scope="col">{c}</th>)}</tr>
+    </thead>
+    <tbody>
+      {block.rows.map((r) => (
+        <tr>
+          <th scope="row">{r.cells[0]}</th>
+          {r.cells.slice(1).map((cell, i) => <td data-label={rest[i]} class:list={{ 'dt__fig': isFigure(cell) }}><Nb text={cell} /></td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
+{block.note && <p class="dt__note"><Nb text={block.note} /></p>}
+
+<style>
+  .dt { background: var(--white); box-shadow: 0 0 0 1px var(--line); }
+  .dt__t { inline-size: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+  .dt__t thead th { text-align: start; font-weight: 700; font-size: var(--fs-xs); color: var(--muted); padding: 0.9rem 1rem; border-block-end: 2px solid var(--ink); }
+  .dt__t tbody th, .dt__t td { text-align: start; vertical-align: baseline; padding: 0.95rem 1rem; border-block-end: 1px solid var(--line); }
+  .dt__t tbody tr:last-child > * { border-block-end: 0; }
+  .dt__t tbody th { font-weight: 750; inline-size: 30%; }
+  .dt__t td { color: var(--ink-2); font-variant-numeric: tabular-nums lining-nums; }
+  .dt__t td.dt__fig { white-space: nowrap; }
+  .dt__note { margin-block-start: 0.9rem; font-size: var(--fs-sm); color: var(--muted); max-inline-size: 44rem; }
+  @media (max-width: 720px) {
+    .dt { background: transparent; box-shadow: none; }
+    .dt__t thead { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .dt__t, .dt__t tbody, .dt__t tr, .dt__t tbody th, .dt__t td { display: block; inline-size: auto; }
+    .dt__t tr { background: var(--white); box-shadow: 0 0 0 1px var(--line); padding: 0.4rem 1rem 0.6rem; }
+    .dt__t tr + tr { margin-block-start: 0.7rem; }
+    .dt__t tbody th { padding: 0.6rem 0; font-size: var(--fs-md); border-block-end: 1px solid var(--line); }
+    .dt__t td { padding: 0.55rem 0; border: 0; }
+    .dt__t td::before { content: attr(data-label); display: block; font-size: var(--fs-xs); font-weight: 600; color: var(--muted); margin-block-end: 0.1rem; }
+    .dt__t tbody tr:last-child > * { border-block-end: 0; }
+    .dt__t tbody tr > th { border-block-end: 1px solid var(--line) !important; }
+  }
+</style>

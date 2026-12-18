@@ -19,7 +19,7 @@
   --night: #111114;
   --on-night-muted: #b9b9c0;
 
-  --sans: var(--font-sans), var(--font-cyr), Arial, sans-serif;
+  --sans: var(--font-sans), Arial, sans-serif;
   /* "FW Hebrew UI" is the Hebrew-only face of FW Sans (declared in Base.astro, unicode-range
      limited to Hebrew). Listed first so any Hebrew that lands in a mono run uses the Hebrew
      UI font instead of Courier New or a system monospace; Latin and digits skip it. */
@@ -46,8 +46,17 @@
   color-scheme: light;
 }
 
+/* Direction helpers. Hebrew is RTL, Russian and English LTR: anything that is not a logical
+   property (transform-origin, background-position, arrow icons) reads these. */
+[dir="rtl"] { --x-start: right; --x-end: left; --flip: 1; }
+[dir="ltr"] { --x-start: left; --x-end: right; --flip: -1; }
+/* The arrow icon points left: forward in RTL, back in LTR */
+.i-fwd { scale: var(--flip) 1; }
+.i-back { scale: calc(-1 * var(--flip)) 1; }
+
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 12px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
@@ -74,7 +83,6 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 p, h1, h2, h3, h4, dl, dd, figure, blockquote { margin: 0; }
 h1, h2, h3, h4 { font-weight: 800; line-height: 0.98; letter-spacing: -0.012em; text-wrap: balance; font-stretch: 72%; }
 p { text-wrap: pretty; }
-[lang="ru"] { font-family: var(--font-cyr), var(--font-sans), Arial, sans-serif; }
 
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 3px; }
 .on-night :focus-visible { outline-color: var(--marker); }
@@ -105,10 +113,10 @@ p { text-wrap: pretty; }
 .kicker::before { content: ""; inline-size: 2.2rem; block-size: 6px; background: var(--airmail); background-size: 36px 36px; }
 .lead { font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-2); max-inline-size: 40rem; }
 /* LTR-isolated digits. As a grid item it would stretch and its own LTR "start" would push it
-   to the far (left) edge of the cell, so it hugs the RTL inline-start instead. */
+   to the far edge of an RTL cell, so it hugs the cell's inline-start instead. */
 .num { font-variant-numeric: tabular-nums lining-nums; direction: ltr; unicode-bidi: isolate; display: inline-block; justify-self: start; }
 .mark { background: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%); padding-inline: 0.06em; }
-.js .mark[data-mark] { background-size: 0% 100%; background-repeat: no-repeat; background-position: right; transition: background-size 1.1s var(--ease-out) 0.2s; background-image: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%); background-color: transparent; }
+.js .mark[data-mark] { background-size: 0% 100%; background-repeat: no-repeat; background-position: var(--x-start); transition: background-size 1.1s var(--ease-out) 0.2s; background-image: linear-gradient(transparent 58%, var(--marker) 58% 92%, transparent 92%); background-color: transparent; }
 .js .mark[data-mark].is-in { background-size: 100% 100%; }
 
 /* Buttons */

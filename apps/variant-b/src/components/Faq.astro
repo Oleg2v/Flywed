@@ -1,22 +1,37 @@
 ---
-import { getHome } from '@flywed/core/content';
+/**
+ * FAQ accordion. Homepage by default; inner pages pass their own questions (same look,
+ * and the same items go to the page's FAQPage JSON-LD).
+ */
+import type { Locale } from '@flywed/core/i18n';
+import { getSite, getHome, HOME_SECTIONS } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import Icon from './Icon.astro';
-import { B_HE } from '../content/b.he';
 import Nb from './Nb.astro';
-const h = getHome('he');
+interface Props {
+  locale: Locale;
+  kicker?: string;
+  title?: string;
+  items?: readonly { id: string; q: string; a: string }[];
+}
+const { locale, ...p } = Astro.props;
+const site = getSite(locale);
+const h = getHome(locale);
+const kicker = p.kicker ?? h.faq.kicker;
+const title = p.title ?? h.faq.h2;
+const items = p.items ?? h.faq.items;
 ---
-<section class="faq section" id={h.faq.id} aria-labelledby="faq-title">
+<section class="faq section" id={HOME_SECTIONS.faq} aria-labelledby="faq-title">
   <div class="wrap faq__grid">
     <header class="faq__head">
-      <p class="kicker">{B_HE.faq.kicker}</p>
-      <h2 id="faq-title" data-split>{h.faq.h2}</h2>
-      <a class="btn btn--line faq__ask" href={whatsappUrl('he', h.hero.whatsappMessage)} target="_blank" rel="noopener" data-magnetic data-cursor="WhatsApp">
-        <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>שאלה אחרת? כתבו לנו</span><span class="sr-only">{h.a11y.newTab}</span>
+      {kicker && <p class="kicker">{kicker}</p>}
+      <h2 id="faq-title" data-split>{title}</h2>
+      <a class="btn btn--line faq__ask" href={whatsappUrl(locale, site.contact.whatsappMessage)} target="_blank" rel="noopener" data-magnetic data-cursor="WhatsApp">
+        <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>{h.faq.ask}</span><span class="sr-only">{site.a11y.newTab}</span>
       </a>
     </header>
     <div class="faq__list">
-      {h.faq.items.map((f, i) => (
+      {items.map((f, i) => (
         <details class="faq__item" name="faq" open={i === 0} id={`faq-${f.id}`}>
           <summary>
             <span class="faq__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>

@@ -3,6 +3,10 @@
  * with semantic names, max 2400px long edge, and generate a typed registry
  * (packages/core/src/content/photos.ts) with Hebrew alt texts from the manifest.
  * Usage: node tools/curate-photos.mjs
+ *
+ * OUTDATED: photos.ts now exports PHOTO_FILES/PHOTO_KEYS without alt texts, and
+ * alt texts live in packages/core/src/content/data/<locale>/photos.json.
+ * Update the registry output below before running this again.
  */
 import sharp from 'sharp';
 import fs from 'node:fs';

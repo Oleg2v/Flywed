@@ -1,0 +1,39 @@
+---
+/** "checklist" block: a document-style list with check boxes, optionally in groups. */
+import type { BlockOf } from '@flywed/core/content';
+import Icon from '../Icon.astro';
+import Nb from '../Nb.astro';
+interface Props { block: BlockOf<'checklist'> }
+const { block } = Astro.props;
+---
+<div class:list={['cl', { 'cl--groups': block.groups.length > 1 }]}>
+  {block.groups.map((g) => (
+    <div class="cl__g">
+      {g.title && <h3 class="cl__gt">{g.title}</h3>}
+      <ul role="list" class="cl__l">
+        {g.items.map((it) => (
+          <li class="cl__i">
+            <span class="cl__box" aria-hidden="true"><Icon name="check" size={16} /></span>
+            <span class="cl__txt"><span class="cl__main"><Nb text={it.text} /></span>{it.note && <span class="cl__note"><Nb text={it.note} /></span>}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  ))}
+</div>
+{block.note && <p class="cl__foot"><Nb text={block.note} /></p>}
+
+<style>
+  .cl { display: grid; gap: 1.6rem; }
+  .cl--groups { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); }
+  .cl__g { background: var(--white); box-shadow: 0 0 0 1px var(--line); padding: clamp(1rem, 0.8rem + 1vw, 1.6rem); position: relative; }
+  .cl__g::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 6px; background: var(--airmail); background-size: 36px 36px; }
+  .cl__gt { font-size: var(--fs-lg); font-stretch: 76%; margin-block: 0.5rem 0.8rem; }
+  .cl__i { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr); gap: 0.8rem; align-items: start; padding-block: 0.75rem; border-block-end: 1px dashed var(--line-strong); }
+  .cl__i:last-child { border-block-end: 0; }
+  .cl__box { display: grid; place-items: center; inline-size: 1.6rem; block-size: 1.6rem; border: 1.5px solid var(--ink); color: var(--red-ink); margin-block-start: 0.05rem; }
+  .cl__txt { display: grid; gap: 0.2rem; }
+  .cl__main { font-weight: 650; }
+  .cl__note { font-size: var(--fs-sm); color: var(--muted); }
+  .cl__foot { margin-block-start: 1.2rem; font-size: var(--fs-sm); color: var(--muted); max-inline-size: 44rem; }
+</style>

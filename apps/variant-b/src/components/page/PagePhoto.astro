@@ -1,0 +1,29 @@
+---
+/** "photo" block: a library photo across the text column (lazy, AVIF/WebP), with an optional caption. */
+import { Picture } from 'astro:assets';
+import type { BlockOf } from '@flywed/core/content';
+import { getPhoto } from '@flywed/core/content';
+import type { Locale } from '@flywed/core/i18n';
+interface Props { block: BlockOf<'photo'>; locale: Locale }
+const { block, locale } = Astro.props;
+const ph = getPhoto(block.photo, locale);
+const tall = ph.orientation === 'portrait';
+---
+<figure class:list={['pp', { 'pp--tall': tall }]}>
+  <div class="pp__frame">
+    <Picture
+      src={ph.src} alt={ph.alt} formats={['avif', 'webp']} widths={tall ? [420, 640, 860] : [560, 900, 1280]}
+      sizes={tall ? '(max-width: 720px) 100vw, 26rem' : '(max-width: 1080px) 100vw, 60vw'} loading="lazy" decoding="async"
+    />
+  </div>
+  {block.caption && <figcaption class="pp__cap">{block.caption}</figcaption>}
+</figure>
+
+<style>
+  .pp { margin: clamp(2.6rem, 1.8rem + 3vw, 4.6rem) 0 0; }
+  .pp__frame { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: var(--paper-2); }
+  .pp--tall .pp__frame { aspect-ratio: 4 / 5; max-inline-size: 26rem; }
+  .pp__frame :global(picture) { display: contents; }
+  .pp__frame :global(img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; }
+  .pp__cap { margin-block-start: 0.7rem; font-size: var(--fs-sm); color: var(--muted); }
+</style>

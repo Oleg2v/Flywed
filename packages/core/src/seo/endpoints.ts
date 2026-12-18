@@ -4,7 +4,8 @@
  * time (static files, no JS at runtime).
  */
 import { SITE_URL, NOINDEX } from '../config/site.ts';
-import { ROUTES, routeLocales, localePath, absoluteUrl, alternates, type RouteKey } from '../i18n/routes.ts';
+import { ROUTES, ROUTE_KEYS, isIndexable, localePath, absoluteUrl, alternates, routeLastmod, type RouteKey } from '../i18n/routes.ts';
+import { ALL_LOCALES, type Locale } from '../i18n/locales.ts';
 
 /** Crawlers explicitly welcomed (search + AI answer engines). */
 export const AI_AND_SEARCH_BOTS = [
@@ -31,9 +32,13 @@ export const AI_AND_SEARCH_BOTS = [
   'CCBot',
 ];
 
+/** The content admin (Sveltia CMS and its panels, apps/variant-b/public/admin): never crawled. Repeated in
+    every group, because a crawler obeys only the group that names it. */
+const ADMIN_DISALLOW = 'Disallow: /admin/';
+
 export function robotsTxt(): string {
   if (NOINDEX) {
-    return ['User-agent: *', 'Allow: /', ''].join('\n');
+    return ['User-agent: *', 'Allow: /', ADMIN_DISALLOW, ''].join('\n');
   }
   const lines = [
     '# FlyWed — civil weddings in Cyprus for couples from Israel',
@@ -41,24 +46,40 @@ export function robotsTxt(): string {
     '',
     'User-agent: *',
     'Allow: /',
+    ADMIN_DISALLOW,
     '',
   ];
   for (const bot of AI_AND_SEARCH_BOTS) {
-    lines.push(`User-agent: ${bot}`, 'Allow: /', '');
+    lines.push(`User-agent: ${bot}`, 'Allow: /', ADMIN_DISALLOW, '');
   }
   lines.push(`Sitemap: ${SITE_URL}/sitemap.xml`, '');
   return lines.join('\n');
 }
 
-export function sitemapXml(lastmod: string): string {
+export interface SitemapOptions {
+  /** only these pages (default: every route) */
+  routes?: readonly RouteKey[];
+  /** only these locales (default: every locale) */
+  locales?: readonly Locale[];
+}
+
+/**
+ * Every indexable page in every language, with xhtml:link hreflang alternates.
+ * lastmod: the page's own "updated" date when it has one, else `fallbackLastmod` (the build date).
+ */
+export function sitemapXml(fallbackLastmod: string, opts: SitemapOptions = {}): string {
+  const routes = opts.routes ?? ROUTE_KEYS;
+  const locales = opts.locales ?? ALL_LOCALES;
   const urls: string[] = [];
-  for (const key of Object.keys(ROUTES) as RouteKey[]) {
-    const alts = alternates(key);
-    for (const locale of routeLocales(key)) {
+  for (const key of routes) {
+    const alts = alternates(key).filter((a) => a.hreflang === 'x-default' || locales.some((l) => absoluteUrl(localePath(key, l)) === a.href));
+    for (const locale of locales) {
+      if (!isIndexable(key, locale)) continue;
       const loc = absoluteUrl(localePath(key, locale));
-      const altXml = alts.length > 1
+      const altXml = alts.length > 2
         ? alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`).join('\n') + '\n'
         : '';
+      const lastmod = routeLastmod(key, locale) ?? fallbackLastmod;
       urls.push(
         `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${ROUTES[key].changefreq}</changefreq>\n    <priority>${ROUTES[key].priority.toFixed(1)}</priority>\n${altXml}  </url>`,
       );

@@ -1,0 +1,47 @@
+---
+/**
+ * Draws the "sections" of an inner page, block by block (schema/page.ts). Headed blocks are wrapped
+ * in a numbered <Section>. A page can add its own markup to any section through `extra`: HTML keyed
+ * by section id (Page.astro fills it from a named slot of the same id).
+ */
+import type { Block } from '@flywed/core/content';
+import type { Locale } from '@flywed/core/i18n';
+import Section from './Section.astro';
+import Prose from './Prose.astro';
+import Steps from './Steps.astro';
+import Checklist from './Checklist.astro';
+import DataTable from './DataTable.astro';
+import Callout from './Callout.astro';
+import Sources from './Sources.astro';
+import PackageCards from './PackageCards.astro';
+import Choices from './Choices.astro';
+import PagePhoto from './PagePhoto.astro';
+import PackagesGrid from '../PackagesGrid.astro';
+import PackagesAfter from '../PackagesAfter.astro';
+import { sectionNumbers, hasHead } from '../../lib/page';
+interface Props { locale: Locale; sections: readonly Block[]; extra?: Record<string, string> }
+const { locale, sections, extra = {} } = Astro.props;
+const nums = sectionNumbers(sections);
+const hasCards = sections.some((b) => b.type === 'packages');
+---
+{sections.map((b) => {
+  if (!hasHead(b)) {
+    if (b.type === 'callout') return <Callout block={b} />;
+    if (b.type === 'photo') return <PagePhoto block={b} locale={locale} />;
+    return null;
+  }
+  return (
+    <Section id={b.id} n={nums.get(b.id)!} kicker={b.kicker} title={b.title} lead={b.lead} class={`ps--${b.type}`}>
+      {b.type === 'text' && <Prose block={b} />}
+      {b.type === 'steps' && <Steps block={b} />}
+      {b.type === 'checklist' && <Checklist block={b} />}
+      {b.type === 'table' && <DataTable block={b} />}
+      {b.type === 'sources' && <Sources block={b} locale={locale} />}
+      {b.type === 'packages' && <PackageCards locale={locale} />}
+      {b.type === 'compare' && <PackagesGrid locale={locale} />}
+      {b.type === 'included' && <PackagesAfter locale={locale} class="ps__after" />}
+      {b.type === 'choices' && <Choices block={b} locale={locale} cards={hasCards} />}
+      {extra[b.id] && <Fragment set:html={extra[b.id]} />}
+    </Section>
+  );
+})}

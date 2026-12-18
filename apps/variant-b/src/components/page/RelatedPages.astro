@@ -1,0 +1,57 @@
+---
+/** Cards to other pages of the site. Pages not built in this language (and the current page) are skipped. */
+import { getSite } from '@flywed/core/content';
+import { pageHref, type Locale, type RouteKey } from '@flywed/core/i18n';
+import { pageCard } from '@flywed/core/seo';
+import Icon from '../Icon.astro';
+import Nb from '../Nb.astro';
+interface Props { locale: Locale; route: RouteKey; kicker?: string; title: string; pages: readonly RouteKey[] }
+const { locale, route, kicker, title, pages } = Astro.props;
+const U = getSite(locale).pageUi;
+const cards = pages
+  .filter((k) => k !== route)
+  .flatMap((k) => {
+    const href = pageHref(k, locale);
+    return href ? [{ key: k, href, card: pageCard(k, locale) }] : [];
+  });
+---
+{cards.length > 0 && (
+  <section class="rel" id="related" aria-labelledby="related-t">
+    <div class="wrap">
+      <header class="rel__head">
+        {kicker && <p class="kicker">{kicker}</p>}
+        <h2 id="related-t" class="rel__h2">{title}</h2>
+      </header>
+      <ul role="list" class="rel__l">
+        {cards.map((c, i) => (
+          <li>
+            <a class="rel__c" href={c.href}>
+              <span class="rel__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="rel__t">{c.card.title}</span>
+              <span class="rel__p"><Nb text={c.card.text} /></span>
+              <span class="rel__more">{U.more}<Icon name="arrow" size={18} class="i-fwd" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
+
+<style>
+  .rel { padding-block: clamp(3.5rem, 2.5rem + 4vw, 6rem); border-block-start: 1px solid var(--line); }
+  .rel__head { display: grid; gap: 1rem; margin-block-end: clamp(1.6rem, 1rem + 2vw, 2.6rem); }
+  .rel__h2 { font-size: var(--fs-2xl); font-stretch: 70%; }
+  .rel__l { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+  .rel__c {
+    position: relative; block-size: 100%; display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.6rem; padding: 1.3rem 1.2rem;
+    background: var(--white); box-shadow: 0 0 0 1px var(--line); text-decoration: none; transition: box-shadow 0.25s;
+  }
+  .rel__c::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 6px; background: var(--airmail); background-size: 36px 36px; transform: scaleX(0); transform-origin: var(--x-start); transition: transform 0.45s var(--ease-out); }
+  .rel__c:hover { box-shadow: 0 0 0 1.5px var(--ink); }
+  .rel__c:hover::before { transform: scaleX(1); }
+  .rel__n { font-family: var(--mono); font-size: var(--fs-xs); color: var(--red-ink); }
+  .rel__t { font-size: var(--fs-lg); font-weight: 800; font-stretch: 74%; line-height: 1.1; }
+  .rel__p { font-size: var(--fs-sm); color: var(--ink-2); }
+  .rel__more { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); font-weight: 700; text-decoration: underline; text-decoration-color: var(--red-ink); text-underline-offset: 5px; }
+</style>

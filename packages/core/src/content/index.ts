@@ -1,31 +1,31 @@
-import type { Locale } from '../i18n/locales.ts';
-import { HOME_HE, type HomeCopy } from './home.he.ts';
-import { PACKAGES, COMPARE_ROWS, EXTRA_SERVICES } from './packages.ts';
-import { REVIEWS_HE } from './reviews.ts';
-import type { Review } from './types.ts';
-
+/**
+ * Public content API (@flywed/core/content). All visible copy comes from the JSON files in
+ * ./data (editable in the CMS), validated at build time. See loader.ts and schema/index.ts.
+ * Variant A (frozen) uses the old shapes from ./legacy.ts (@flywed/core/content/legacy).
+ */
+export {
+  getSite, getHome, getPageCopy, getInnerPage, getPackages, getPhoto, getPhotoAlts, photoAlt, getReviews,
+  formatPrice, resolveOgImage, isPhotoKey, hasContent, contentLocales, validateContent,
+  ContentError, CONTENT_DIR,
+  type PageCopy, type LocalizedPackage, type PackagesCopy, type CompareRow, type CompareCell, type Photo, type OgImage,
+} from './loader.ts';
+export {
+  PAGE_SCHEMAS, SHARED_SCHEMAS, FILE_SCHEMAS, CITIZENSHIP, MARITAL_STATUS, BLOCK_TYPES, RESERVED_IDS, fill,
+  type PageKey, type InnerPageKey, type InnerPageCopy, type Block, type BlockOf, type ContentFile, type SiteCopy, type HomeCopy,
+  type SeoCopy, type PackagesFile, type PhotosFile,
+} from './schema/index.ts';
+export { PHOTO_FILES, PHOTO_KEYS, type PhotoFile, type PhotoKey } from './photos.ts';
 export * from './types.ts';
-export { PACKAGES, COMPARE_ROWS, EXTRA_SERVICES } from './packages.ts';
-export { PHOTOS, type Photo, type PhotoKey } from './photos.ts';
 
-const HOME: Partial<Record<Locale, HomeCopy>> = { he: HOME_HE };
-const REVIEWS: Partial<Record<Locale, Review[]>> = { he: REVIEWS_HE };
-
-export function getHome(locale: Locale): HomeCopy {
-  const h = HOME[locale];
-  if (!h) throw new Error(`Homepage copy for "${locale}" is not written yet`);
-  return h;
-}
-
-export function getReviews(locale: Locale): Review[] {
-  return REVIEWS[locale] ?? [];
-}
-
-/** "1,550" style number for a locale */
-export function formatPrice(value: number, locale: Locale): string {
-  const intl = locale === 'he' ? 'he-IL' : locale === 'ru' ? 'ru-RU' : 'en-US';
-  return new Intl.NumberFormat(intl, { maximumFractionDigits: 0 }).format(value);
-}
-
-export { HOME_HE };
-export type { HomeCopy };
+/** Section anchors of the homepage (code, not copy: nav links and llms.txt point at them). */
+export const HOME_SECTIONS = {
+  why: 'why',
+  how: 'how',
+  documents: 'documents',
+  packages: 'packages',
+  chuppah: 'chuppah',
+  gallery: 'gallery',
+  reviews: 'reviews',
+  faq: 'faq',
+  contact: 'contact',
+} as const;

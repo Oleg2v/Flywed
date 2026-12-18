@@ -1,14 +1,17 @@
 ---
-import { getHome } from '@flywed/core/content';
-import { B_HE } from '../content/b.he';
+import { getHome, HOME_SECTIONS } from '@flywed/core/content';
 import Nb from './Nb.astro';
-const h = getHome('he');
-const T = B_HE.timeline;
+import MoreLink from './MoreLink.astro';
+import type { Locale } from '@flywed/core/i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const h = getHome(locale);
+const T = h.how.timeline;
 ---
-<section class="how section" id={h.how.id} aria-labelledby="how-title">
+<section class="how section" id={HOME_SECTIONS.how} aria-labelledby="how-title">
   <div class="wrap">
     <header class="section-head how__head">
-      <p class="kicker">איך זה עובד</p>
+      <p class="kicker">{h.how.kicker}</p>
       <h2 id="how-title" data-split>{h.how.h2}</h2>
       <p class="lead">{h.how.intro}</p>
     </header>
@@ -27,7 +30,7 @@ const T = B_HE.timeline;
 
     <div class="how__bottom">
       <div class="how__plan">
-        <h3 class="how__plan-title"><span class="label">{T.kicker}</span> כמה זמן זה לוקח, באמת</h3>
+        <h3 class="how__plan-title"><span class="label">{T.kicker}</span> {T.title}</h3>
         <table class="how__table">
           <caption class="sr-only">{T.kicker}</caption>
           <tbody>
@@ -36,14 +39,15 @@ const T = B_HE.timeline;
             ))}
           </tbody>
         </table>
-        <p class="how__honest">{T.honest}</p>
+        <p class="how__honest">{T.note}</p>
       </div>
       <aside class="how__after" aria-labelledby="how-after">
-        <p class="label label--latin how__after-k" lang="en">TLV · ISRAEL</p>
+        {h.how.after.kicker && <p class="label label--latin how__after-k" lang="en">{h.how.after.kicker}</p>}
         <h3 id="how-after" class="how__after-t">{h.how.after.title}</h3>
         <p><Nb text={h.how.after.text} /></p>
       </aside>
     </div>
+    <MoreLink locale={locale} page="guide" label={h.how.more} />
   </div>
 </section>
 
@@ -51,7 +55,7 @@ const T = B_HE.timeline;
   .how { background: var(--paper-2); }
   .how__steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.2rem, 2.4vw, 2.8rem); padding-block-start: 2.6rem; }
   .how__rail { position: absolute; inset-inline: 0; inset-block-start: 0.55rem; block-size: 2px; background: var(--line-strong); }
-  .how__rail-fill { position: absolute; inset: -2px 0; transform-origin: right; transform: scaleX(var(--p, 1)); }
+  .how__rail-fill { position: absolute; inset: -2px 0; transform-origin: var(--x-start); transform: scaleX(var(--p, 1)); }
   :global(.mo) .how__rail-fill { --p: 0; }
   .how__step { position: relative; display: grid; gap: 0.6rem; align-content: start; }
   .how__dot { position: absolute; inset-block-start: calc(-2.6rem + 0.1rem); inset-inline-start: 0; inline-size: 1rem; block-size: 1rem; border-radius: 50%; background: var(--paper-2); border: 2px solid var(--ink); }

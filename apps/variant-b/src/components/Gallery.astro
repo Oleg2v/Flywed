@@ -1,40 +1,36 @@
 ---
 import { Picture } from 'astro:assets';
-import { getHome, PHOTOS, type PhotoKey } from '@flywed/core/content';
-import { B_HE } from '../content/b.he';
-const h = getHome('he');
-const pairs: { a: PhotoKey; b: PhotoKey; cap: string; place: string }[] = [
-  { a: 'bride-veil-white-arch-rocks', b: 'rocky-coast-embrace-portrait', cap: 'מול הים', place: 'SEASIDE' },
-  { a: 'signing-register-champagne', b: 'signing-table-embrace', cap: 'החתימה, ואחריה', place: 'REGISTRATION' },
-  { a: 'white-colonnade-embrace', b: 'terrace-canopy-kiss-palms', cap: 'קשתות לבנות ומרפסות', place: 'CYPRUS' },
-  { a: 'rose-arch-certificate-kiss', b: 'cliff-arch-petals-walk', cap: 'עם התעודה ביד', place: 'CERTIFICATE' },
-  { a: 'cliff-white-arch-ceremony-guests', b: 'aisle-petals-couple-smile', cap: 'בזמן הטקס ואחריו', place: 'CEREMONY' },
-];
+import { getHome, getPhoto, HOME_SECTIONS } from '@flywed/core/content';
+import type { Locale } from '@flywed/core/i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const h = getHome(locale);
+const pairs = h.gallery.items;
 ---
-<section class="gal section" id={h.gallery.id} aria-labelledby="gal-title">
+<section class="gal section" id={HOME_SECTIONS.gallery} aria-labelledby="gal-title">
   <div class="wrap">
     <header class="section-head gal__head">
-      <p class="kicker">{B_HE.gallery.kicker}</p>
+      <p class="kicker">{h.gallery.kicker}</p>
       <h2 id="gal-title" data-split>{h.gallery.h2}</h2>
       <p class="lead">{h.gallery.intro}</p>
     </header>
     <ul class="gal__list" role="list">
       {pairs.map((pr, i) => {
-        const A = PHOTOS[pr.a];
-        const B = PHOTOS[pr.b];
+        const A = getPhoto(pr.photos[0], locale);
+        const B = getPhoto(pr.photos[1], locale);
         const land = A.orientation === 'landscape';
         return (
           <li class:list={['dip', land ? 'dip--land' : 'dip--port', `dip--${i % 2 ? 'r' : 'l'}`]} data-dip>
             <figure>
               <div class="dip__pair">
                 <div class="dip__half dip__half--a" data-dip-a>
-                  <Picture src={A.src} alt={A.alt.he} formats={['avif', 'webp']} widths={land ? [480, 720, 960, 1280] : [360, 540, 720, 900]} sizes={land ? '(max-width: 760px) 50vw, 42vw' : '(max-width: 760px) 50vw, 30vw'} loading="lazy" decoding="async" />
+                  <Picture src={A.src} alt={A.alt} formats={['avif', 'webp']} widths={land ? [480, 720, 960, 1280] : [360, 540, 720, 900]} sizes={land ? '(max-width: 760px) 50vw, 42vw' : '(max-width: 760px) 50vw, 30vw'} loading="lazy" decoding="async" />
                 </div>
                 <div class="dip__half dip__half--b" data-dip-b>
-                  <Picture src={B.src} alt={B.alt.he} formats={['avif', 'webp']} widths={land ? [480, 720, 960, 1280] : [360, 540, 720, 900]} sizes={land ? '(max-width: 760px) 50vw, 42vw' : '(max-width: 760px) 50vw, 30vw'} loading="lazy" decoding="async" />
+                  <Picture src={B.src} alt={B.alt} formats={['avif', 'webp']} widths={land ? [480, 720, 960, 1280] : [360, 540, 720, 900]} sizes={land ? '(max-width: 760px) 50vw, 42vw' : '(max-width: 760px) 50vw, 30vw'} loading="lazy" decoding="async" />
                 </div>
               </div>
-              <figcaption class="dip__cap"><span class="num">{String(i + 1).padStart(2, '0')} / {String(pairs.length).padStart(2, '0')}</span><span>{pr.cap}</span><span class="dip__place" lang="en">{pr.place}</span></figcaption>
+              <figcaption class="dip__cap"><span class="num">{String(i + 1).padStart(2, '0')} / {String(pairs.length).padStart(2, '0')}</span><span>{pr.caption}</span>{pr.place && <span class="dip__place" lang="en">{pr.place}</span>}</figcaption>
             </figure>
           </li>
         );

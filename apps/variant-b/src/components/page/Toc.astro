@@ -1,0 +1,57 @@
+---
+/**
+ * Table of contents built from the numbered sections. Desktop: a sticky list beside the text
+ * (the section in view is marked by scripts/ui/toc.ts). Mobile: a collapsed <details> above the text.
+ */
+import type { TocItem } from '../../lib/page';
+interface Props { label: string; items: TocItem[] }
+const { label, items } = Astro.props;
+---
+{items.length > 1 && (
+  <>
+    <nav class="toc toc--side" aria-labelledby="toc-t" data-toc>
+      <p id="toc-t" class="toc__t">{label}</p>
+      <ol role="list" class="toc__l">
+        {items.map((t) => <li><a href={`#${t.id}`} data-toc-link={t.id}><span class="num" aria-hidden="true">§{t.n}</span><span>{t.title}</span></a></li>)}
+      </ol>
+    </nav>
+    <details class="toc toc--fold">
+      <summary><span>{label}</span><span class="toc__count num" aria-hidden="true">{String(items.length).padStart(2, '0')}</span></summary>
+      <nav aria-label={label}>
+        <ol role="list" class="toc__l">
+          {items.map((t) => <li><a href={`#${t.id}`}><span class="num" aria-hidden="true">§{t.n}</span><span>{t.title}</span></a></li>)}
+        </ol>
+      </nav>
+    </details>
+  </>
+)}
+
+<style>
+  .toc__t { font-size: var(--fs-sm); font-weight: 700; color: var(--red-ink); margin-block-end: 0.8rem; }
+  .toc__l { border-block-start: 2px solid var(--ink); }
+  .toc__l li { border-block-end: 1px solid var(--line); }
+  .toc__l a {
+    display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.5rem; align-items: baseline; padding-block: 0.6rem;
+    font-size: var(--fs-sm); line-height: 1.35; text-decoration: none; color: var(--ink-2); transition: color 0.2s;
+  }
+  .toc__l .num { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); }
+  .toc__l a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .toc__l a.is-on { color: var(--ink); font-weight: 650; }
+  .toc__l a.is-on .num { color: var(--red-ink); }
+  .toc--side { position: sticky; inset-block-start: calc(var(--header-h) + 1.6rem); max-block-size: calc(100vh - var(--header-h) - 3rem); overflow: auto; }
+  .toc--fold { display: none; }
+  @media (max-width: 1080px) {
+    .toc--side { display: none; }
+    .toc--fold { display: block; background: var(--white); box-shadow: 0 0 0 1px var(--line); }
+    .toc--fold summary {
+      display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-block-size: 52px; padding-inline: 1.1rem;
+      font-weight: 700; cursor: pointer; list-style: none;
+    }
+    .toc--fold summary::-webkit-details-marker { display: none; }
+    .toc--fold summary::after { content: "+"; font-family: var(--mono); font-size: 1.3rem; line-height: 1; color: var(--red-ink); transition: rotate 0.3s var(--ease-out); }
+    .toc--fold[open] summary::after { rotate: 45deg; }
+    .toc__count { margin-inline-start: auto; font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+    .toc--fold .toc__l { margin-inline: 1.1rem; margin-block-end: 0.6rem; border-block-start-width: 1px; }
+    .toc--fold .toc__l li:last-child { border-block-end: 0; }
+  }
+</style>

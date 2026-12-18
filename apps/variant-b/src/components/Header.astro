@@ -1,28 +1,47 @@
 ---
-import { getHome } from '@flywed/core/content';
+import { getSite } from '@flywed/core/content';
 import { whatsappUrl, WHATSAPP_NUMBERS, formatPhone } from '@flywed/core/contacts';
+import { LOCALES, localePath, resolvePageLink, type Locale, type RouteKey } from '@flywed/core/i18n';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-const h = getHome('he');
-const wa = whatsappUrl('he', h.hero.whatsappMessage);
-const waRu = whatsappUrl('ru', h.cta.russianMessage);
+import LangSwitch from './LangSwitch.astro';
+interface Props { locale: Locale; route: RouteKey; whatsappMessage?: string }
+const { locale, route, whatsappMessage } = Astro.props;
+const s = getSite(locale);
+const wa = whatsappUrl(locale, whatsappMessage ?? s.contact.whatsappMessage);
+const waRu = whatsappUrl('ru', s.contact.russianMessage);
+/* Menu: pages of the site; a page not built yet in this language shows its homepage section, or is left out. */
+const nav = s.nav
+  .map((n) => ({ label: n.label, link: resolvePageLink(n, locale, route) }))
+  .filter((n): n is { label: string; link: NonNullable<typeof n.link> } => n.link !== null);
+const home = localePath('home', locale);
+const pageLang = LOCALES[locale].htmlLang;
+const num = (i: number) => String(i + 1).padStart(2, '0');
+/* The bar shows the menu inline only where it fits, by the length of its labels: up to 50
+   characters from 1181px, up to 72 (six Hebrew items + language switcher) from 1321px,
+   longer menus (Russian, English) from 1561px. Below that, the menu button. */
+const navChars = nav.reduce((n, x) => n + x.label.length, 0);
+const navSize = navChars > 72 ? 'hd--long' : navChars > 50 ? 'hd--mid' : null;
 ---
-<header class="hd" data-header>
+<header class:list={['hd', navSize]} data-header>
   <div class="wrap hd__in">
-    <a class="hd__logo" href="/" aria-label={h.a11y.home}><Logo /></a>
-    <nav class="hd__nav" aria-label={h.a11y.navLabel}>
+    <a class="hd__logo" href={home} aria-label={s.a11y.home}><Logo /></a>
+    <nav class="hd__nav" aria-label={s.a11y.navLabel}>
       <ul role="list">
-        {h.nav.map((n, i) => <li><a href={n.href}><span class="hd__n num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{n.label}</a></li>)}
+        {nav.map((n, i) => (
+          <li><a href={n.link.href} aria-current={n.link.current ? 'page' : undefined}><span class="hd__n num" aria-hidden="true">{num(i)}</span>{n.label}</a></li>
+        ))}
       </ul>
     </nav>
     <div class="hd__act">
+      <LangSwitch locale={locale} route={route} class="hd__ls" />
       <a class="btn btn--sm hd__wa" href={wa} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
         <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span><span class="hd__wa-l">WhatsApp</span></span>
-        <span class="sr-only">{h.a11y.whatsappLabel} {h.a11y.newTab}</span>
+        <span class="sr-only">{s.a11y.whatsappLabel} {s.a11y.newTab}</span>
       </a>
       <button class="hd__menu" type="button" aria-expanded="false" aria-controls="mnav" data-menu-toggle>
         <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" />
-        <span class="sr-only" data-menu-label data-open={h.a11y.menuOpen} data-close={h.a11y.menuClose}>{h.a11y.menuOpen}</span>
+        <span class="sr-only" data-menu-label data-open={s.a11y.menuOpen} data-close={s.a11y.menuClose}>{s.a11y.menuOpen}</span>
       </button>
     </div>
   </div>
@@ -30,12 +49,17 @@ const waRu = whatsappUrl('ru', h.cta.russianMessage);
   <div class="mnav" id="mnav" data-mobile-nav hidden>
     <div class="wrap">
       <ul role="list" class="mnav__list">
-        {h.nav.map((n, i) => <li><a href={n.href} data-menu-link><span class="num">{String(i + 1).padStart(2, '0')}</span>{n.label}</a></li>)}
+        {nav.map((n, i) => (
+          <li><a href={n.link.href} aria-current={n.link.current ? 'page' : undefined} data-menu-link><span class="num">{num(i)}</span>{n.label}</a></li>
+        ))}
       </ul>
+      <LangSwitch locale={locale} route={route} class="mnav__ls" />
       <div class="mnav__c">
-        <a class="btn" href={wa} target="_blank" rel="noopener" data-wa><span class="wa-dot"><Icon name="whatsapp" /></span>{h.footer.whatsappHe}<span class="sr-only">{h.a11y.newTab}</span></a>
-        <a class="btn btn--line" href={waRu} target="_blank" rel="noopener" lang="ru">{h.cta.russian}<span class="sr-only" lang="he">{h.a11y.newTab}</span></a>
-        <p class="mnav__ph"><span class="num">{formatPhone(WHATSAPP_NUMBERS.he)}</span></p>
+        <a class="btn" href={wa} target="_blank" rel="noopener" data-wa><span class="wa-dot"><Icon name="whatsapp" /></span>{locale === 'ru' ? s.footer.whatsappRu : s.footer.whatsappHe}<span class="sr-only">{s.a11y.newTab}</span></a>
+        {locale !== 'ru' && (
+          <a class="btn btn--line" href={waRu} target="_blank" rel="noopener" lang="ru">{s.contact.russianButton}<span class="sr-only" lang={pageLang}>{s.a11y.newTab}</span></a>
+        )}
+        <p class="mnav__ph"><span class="num">{formatPhone(WHATSAPP_NUMBERS[locale])}</span></p>
       </div>
     </div>
   </div>
@@ -51,10 +75,11 @@ const waRu = whatsappUrl('ru', h.cta.russianMessage);
   .hd__in { display: flex; align-items: center; gap: 1.5rem; block-size: var(--header-h); }
   .hd__logo { display: inline-flex; block-size: 32px; flex: none; text-decoration: none; }
   .hd__nav { margin-inline: auto; }
-  .hd__nav ul { display: flex; gap: clamp(0.9rem, 1.8vw, 2rem); }
-  .hd__nav a { display: inline-flex; align-items: baseline; gap: 0.35rem; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; padding-block: 0.5rem; }
+  .hd__nav ul { display: flex; gap: clamp(0.9rem, 1.6vw, 1.8rem); }
+  .hd__nav a { display: inline-flex; align-items: baseline; gap: 0.35rem; font-size: var(--fs-sm); font-weight: 500; text-decoration: none; padding-block: 0.5rem; white-space: nowrap; }
   .hd__n { font-family: var(--mono); font-size: 0.68rem; color: #a81e16; } /* deeper than --red-ink: the glass header also passes over dark sections */
-  .hd__nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .hd__nav a:hover, .hd__nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+  .hd__nav a[aria-current] { text-decoration-color: var(--red-ink); }
   .hd__act { display: flex; align-items: center; gap: 0.5rem; }
   .hd__menu {
     display: none; inline-size: 44px; block-size: 44px; border-radius: 50%; border: 1.5px solid var(--line-strong); background: transparent;
@@ -64,7 +89,7 @@ const waRu = whatsappUrl('ru', h.cta.russianMessage);
   .hd__menu[aria-expanded="true"] :global(.i-close) { display: block; }
   .hd__menu[aria-expanded="true"] :global(.i-open) { display: none; }
   .hd__progress {
-    position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 3px; transform-origin: right; transform: scaleX(0);
+    position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 3px; transform-origin: var(--x-start); transform: scaleX(0);
   }
   @supports (animation-timeline: scroll()) {
     .hd__progress { animation: prog linear both; animation-timeline: scroll(root); }
@@ -77,13 +102,27 @@ const waRu = whatsappUrl('ru', h.cta.russianMessage);
   }
   .mnav__list { padding-block: 1rem; }
   .mnav__list a { display: flex; align-items: baseline; gap: 0.8rem; padding-block: 0.65rem; font-size: var(--fs-xl); font-weight: 800; font-stretch: 72%; text-decoration: none; border-block-end: 1px solid var(--line); }
+  .mnav__list a[aria-current] { text-decoration: underline; text-decoration-color: var(--red-ink); text-decoration-thickness: 3px; text-underline-offset: 8px; }
   .mnav__list .num { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; color: var(--red-ink); }
+  .mnav__ls { margin-block-end: 0.8rem; }
+  .mnav__ls :global(.ls__a) { font-size: 0.95rem; min-inline-size: 48px; }
   .mnav__c { display: grid; gap: 0.6rem; padding-block: 0.5rem 1.6rem; }
   .mnav__ph { color: var(--muted); text-align: center; }
-  @media (max-width: 1080px) {
+  @media (max-width: 1180px) {
     .hd__nav { display: none; }
     .hd__menu { display: grid; }
     .hd__act { margin-inline-start: auto; }
   }
+  @media (max-width: 1320px) {
+    .hd--mid .hd__nav { display: none; }
+    .hd--mid .hd__menu { display: grid; }
+    .hd--mid .hd__act { margin-inline-start: auto; }
+  }
+  @media (max-width: 1560px) {
+    .hd--long .hd__nav { display: none; }
+    .hd--long .hd__menu { display: grid; }
+    .hd--long .hd__act { margin-inline-start: auto; }
+  }
+  @media (max-width: 520px) { .hd__ls { display: none; } }
   @media (max-width: 420px) { .hd__wa-l { display: none; } .hd__wa { padding-inline: 0.6rem; } }
 </style>

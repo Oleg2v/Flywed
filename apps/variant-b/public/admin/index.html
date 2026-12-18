@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <!-- Written by scripts/cms-update.mjs: the Sveltia version served from this folder. -->
+  <meta name="sveltia-version" content="0.229.0" />
+  <title>FlyWed · управление сайтом</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <!-- The site's own fonts (FW Sans, IBM Plex Mono), written after each build by scripts/admin-panels.mjs. -->
+  <link rel="stylesheet" href="/admin/fonts.css" />
+  <style>
+    /* FlyWed colours over Sveltia's theme variables: paper, ink, airmail red (accent), blue (info). */
+    :root {
+      --sui-base-hue: 60 !important;
+      --sui-font-family-default: "FW Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif !important;
+      --sui-info-color-hue: 224 !important;
+    }
+    :root[data-theme="light"] {
+      --sui-foreground-color-1-hsl: 240 8% 7% !important;
+      --sui-background-color-1-hsl: 60 23% 99% !important;
+      --sui-background-color-2-hsl: 60 23% 97% !important;
+      --sui-background-color-3-hsl: 60 14% 94% !important;
+      --sui-primary-accent-color: #c4241b !important;
+      --sui-primary-accent-color-text: #b0201a !important;
+      --sui-primary-accent-color-light: #d42a20 !important;
+      --sui-primary-accent-color-dark: #a01d16 !important;
+      --sui-primary-accent-color-translucent: rgb(212 42 32 / 45%) !important;
+      --sui-primary-accent-color-translucent-light: rgb(212 42 32 / 22%) !important;
+    }
+    :root[data-theme="dark"] {
+      --sui-primary-accent-color: #ff6b5e !important;
+      --sui-primary-accent-color-text: #ff8a7f !important;
+      --sui-primary-accent-color-light: #ff8a7f !important;
+      --sui-primary-accent-color-dark: #e0493c !important;
+    }
+    /* Way to the editors' start page and the SEO report, from anywhere in the CMS. */
+    .fw-dock { position: fixed !important; inset-block-end: 12px !important; inset-inline-start: 12px !important; z-index: 9999 !important; display: flex !important; gap: 4px !important; margin: 0 !important; padding: 4px !important; border-radius: 999px !important; background: #111114 !important; box-shadow: 0 6px 18px rgb(17 17 20 / 25%) !important; font: 500 13px/1 "FW Sans", system-ui, sans-serif !important; opacity: .86; transition: opacity .2s; }
+    .fw-dock:hover, .fw-dock:focus-within { opacity: 1; }
+    .fw-dock a { display: inline-flex !important; align-items: center !important; min-height: 30px !important; padding: 0 12px !important; border-radius: 999px !important; background: transparent !important; color: #fafaf7 !important; text-decoration: none !important; font: inherit !important; }
+    .fw-dock a:hover, .fw-dock a:focus-visible { background: #d42a20 !important; color: #fff !important; outline: none !important; }
+  </style>
+</head>
+<body>
+  <nav class="fw-dock" aria-label="FlyWed">
+    <a href="/admin/start/">Начало</a>
+    <a href="/admin/seo/">SEO-отчёт</a>
+  </nav>
+  <script>
+    // Starts the CMS (Sveltia CMS, MIT: sveltia-cms.LICENSE.txt), served from this folder.
+    // 1. Defaults for a first visit: light theme, Russian interface (each editor can change both in Settings).
+    // 2. Sveltia downloads interface strings other than English from a CDN; the Russian ones are served
+    //    from /admin/locales/ instead, by filling Sveltia's own cache before it starts.
+    // 3. Then the CMS, the data for the previews (cms-data.js: pages and addresses; site-data.js: photos of
+    //    the built site, rewritten after each build) and the previews themselves, in this order.
+    (function () {
+      var LOCAL_UI = ['ru'];
+      var SCRIPTS = ['/admin/sveltia-cms.js', '/admin/cms-data.js', '/admin/site-data.js', '/admin/seo-rules.js', '/admin/previews.js'];
+      function load(i) {
+        if (i >= SCRIPTS.length) return;
+        var s = document.createElement('script');
+        s.src = SCRIPTS[i];
+        s.onload = function () { load(i + 1); };
+        document.body.appendChild(s);
+      }
+      function prepare() {
+        try {
+          var prefs = JSON.parse(localStorage.getItem('sveltia-cms.prefs') || 'null');
+          if (!prefs) {
+            prefs = { theme: 'light', locale: 'ru' };
+            localStorage.setItem('sveltia-cms.prefs', JSON.stringify(prefs));
+          }
+          var locale = prefs.locale;
+          var version = document.querySelector('meta[name="sveltia-version"]').content;
+          if (LOCAL_UI.indexOf(locale) < 0) return Promise.resolve();
+          var cached = JSON.parse(localStorage.getItem('sveltia-cms.locale') || 'null');
+          if (cached && cached._locale === locale && cached._version === version) return Promise.resolve();
+          return fetch('/admin/locales/' + locale + '.json')
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (strings) {
+              if (strings) localStorage.setItem('sveltia-cms.locale', JSON.stringify(Object.assign({ _locale: locale, _version: version }, strings)));
+            })
+            .catch(function () { /* Sveltia falls back to its CDN, then to English */ });
+        } catch (error) {
+          return Promise.resolve(); // storage blocked: Sveltia shows its own message
+        }
+      }
+      prepare().then(function () { load(0); });
+    })();
+  </script>
+</body>
+</html>

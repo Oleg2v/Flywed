@@ -1,0 +1,47 @@
+/* FlyWed CMS preview pane (previews.js): paper, ink, airmail red, Google blue for the result mockup. */
+:root { color-scheme: light; }
+body { margin: 0; background: #fafaf7; color: #111114; font: 15px/1.55 "FW Sans", system-ui, -apple-system, "Segoe UI", Arial, sans-serif; }
+.fw-preview { padding: 20px; display: grid; gap: 22px; max-width: 760px; }
+.fw-seo, .fw-page { background: #fff; border: 1px solid #e4e3dc; border-radius: 10px; padding: 18px 20px; }
+.fw-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-block-end: 6px; }
+.fw-lang { font: 500 12px/1 "FW Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; padding: 6px 9px; border-radius: 999px; background: #111114; color: #fafaf7; }
+.fw-live { color: #1e3a8a; font-size: 13px; }
+.fw-label { margin: 18px 0 8px; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: #55555c; }
+.fw-label bdi { color: #111114; }
+.fw-alert { margin: 10px 0 0; padding: 10px 12px; border-radius: 8px; background: #fdecea; color: #8e1b14; border-inline-start: 4px solid #d42a20; font-weight: 600; }
+.fw-note { margin: 8px 0 0; font-size: 12.5px; color: #66666d; }
+
+/* Google result */
+.fw-serp { padding: 14px 16px; border: 1px solid #ecebe6; border-radius: 10px; background: #fff; font-family: Arial, "FW Sans", sans-serif; }
+.fw-serp__site { display: flex; align-items: center; gap: 10px; margin-block-end: 6px; }
+.fw-serp__icon { display: grid; place-items: center; inline-size: 28px; block-size: 28px; border-radius: 50%; background: #f1f0ea; color: #d42a20; font-weight: 700; font-size: 14px; }
+.fw-serp__name { display: grid; line-height: 1.25; font-size: 13px; color: #202124; }
+.fw-serp__name span { color: #4d5156; font-size: 12px; }
+.fw-serp__title { color: #1a0dab; font-size: 20px; line-height: 1.3; margin-block-end: 4px; overflow-wrap: anywhere; }
+.fw-serp__desc { color: #4d5156; font-size: 14px; line-height: 1.58; overflow-wrap: anywhere; }
+
+/* Counters and checks */
+.fw-counts, .fw-checks { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.fw-count, .fw-check { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border-radius: 8px; background: #f5f4ef; font-size: 13.5px; }
+.fw-count__label { min-inline-size: 120px; }
+.fw-count strong { font: 500 13px/1 "FW Mono", ui-monospace, monospace; }
+.fw-count em, .fw-check em { margin-inline-start: auto; font-style: normal; font-weight: 600; font-size: 12.5px; }
+.fw-check__mark { inline-size: 10px; block-size: 10px; border-radius: 50%; flex: none; background: currentColor; }
+.fw-ok { color: #1d5e2c; } .fw-ok em { color: #1d5e2c; }
+.fw-warn { color: #7a4b00; } .fw-warn em { color: #7a4b00; }
+.fw-bad { color: #9f1d15; } .fw-bad em { color: #9f1d15; }
+.fw-count > span, .fw-check > span:not(.fw-check__mark) { color: #111114; }
+
+/* WhatsApp share card */
+.fw-share { display: grid; grid-template-columns: 1fr; max-inline-size: 420px; border-radius: 10px; overflow: hidden; background: #e7f6dd; border: 1px solid #d3e9c3; }
+.fw-share img { inline-size: 100%; aspect-ratio: 1.91 / 1; object-fit: cover; display: block; background: #ddd; }
+.fw-share__body { display: grid; gap: 3px; padding: 10px 12px; font-size: 13px; color: #33363a; }
+.fw-share__body strong { color: #111114; font-size: 14px; }
+.fw-share__host { color: #6b7075; font-size: 12px; }
+
+/* Page texts */
+.fw-page h1 { font-size: 26px; line-height: 1.2; margin: 6px 0 10px; }
+.fw-page h3 { font-size: 17px; margin: 18px 0 4px; }
+.fw-page p { margin: 0 0 8px; }
+.fw-lead { font-size: 17px; color: #2a2a30; }
+.fw-kicker { font: 500 12px/1.4 "FW Mono", ui-monospace, monospace; letter-spacing: .06em; text-transform: uppercase; color: #c4241b; margin-block: 12px 2px !important; }

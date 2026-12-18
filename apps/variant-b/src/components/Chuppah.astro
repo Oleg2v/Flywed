@@ -5,15 +5,19 @@
  * red-ruled box, one WhatsApp CTA.
  */
 import { Picture } from 'astro:assets';
-import { getHome, PHOTOS } from '@flywed/core/content';
+import { getSite, getHome, getPhoto, HOME_SECTIONS } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import Icon from './Icon.astro';
+import MoreLink from './MoreLink.astro';
 import Nb from './Nb.astro';
-const h = getHome('he');
-const c = h.chuppah;
-const photo = PHOTOS[c.photo];
+import type { Locale } from '@flywed/core/i18n';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const site = getSite(locale);
+const c = getHome(locale).chuppah;
+const photo = getPhoto(c.photo, locale);
 ---
-<section class="chp section" id={c.id} aria-labelledby="chp-title">
+<section class="chp section" id={HOME_SECTIONS.chuppah} aria-labelledby="chp-title">
   <div class="wrap">
     <header class="section-head chp__head">
       <p class="kicker">{c.kicker}</p>
@@ -25,7 +29,7 @@ const photo = PHOTOS[c.photo];
         <div class="chp__frame">
           <Picture
             src={photo.src}
-            alt={photo.alt.he}
+            alt={photo.alt}
             formats={['avif', 'webp']}
             widths={[480, 720, 960, 1280]}
             sizes="(max-width: 980px) 100vw, 42vw"
@@ -33,7 +37,7 @@ const photo = PHOTOS[c.photo];
             decoding="async"
           />
         </div>
-        <figcaption class="chp__cap label label--latin">Appendix · Chuppah · Cyprus</figcaption>
+        <figcaption class="chp__cap label label--latin">{c.caption}</figcaption>
       </figure>
       <div class="chp__body">
         <ol class="chp__list" role="list">
@@ -46,9 +50,10 @@ const photo = PHOTOS[c.photo];
           ))}
         </ol>
         <p class="chp__note"><Nb text={c.note} /></p>
-        <a class="btn btn--red chp__btn" href={whatsappUrl('he', c.whatsappMessage)} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
-          <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>{c.button}</span><span class="sr-only">{h.a11y.newTab}</span>
+        <a class="btn btn--red chp__btn" href={whatsappUrl(locale, c.whatsappMessage)} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
+          <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span>{c.button}</span><span class="sr-only">{site.a11y.newTab}</span>
         </a>
+        <MoreLink locale={locale} page="jewishWedding" label={c.more} />
       </div>
     </div>
   </div>

@@ -1,0 +1,35 @@
+---
+/** "sources" block: official sources, each with its publisher and the date it was checked. */
+import Nb from '../Nb.astro';
+import type { BlockOf } from '@flywed/core/content';
+import { getSite } from '@flywed/core/content';
+import type { Locale } from '@flywed/core/i18n';
+import { formatDate } from '../../lib/page';
+interface Props { block: BlockOf<'sources'>; locale: Locale }
+const { block, locale } = Astro.props;
+const s = getSite(locale);
+---
+<ol class="src" role="list">
+  {block.items.map((it, i) => (
+    <li class="src__i">
+      <span class="src__n num" aria-hidden="true">[{i + 1}]</span>
+      <span class="src__b">
+        {it.publisher && <span class="src__pub">{it.publisher}</span>}
+        <a class="src__a" href={it.url} target="_blank" rel="noopener"><span dir="auto"><Nb text={it.label} /></span><span class="sr-only">{s.a11y.newTab}</span></a>
+        <span class="src__host" dir="ltr">{new URL(it.url).hostname.replace(/^www\./, '')}</span>
+        <span class="src__chk">{s.pageUi.checked} <time datetime={it.checked}>{formatDate(it.checked, locale)}</time></span>
+      </span>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .src { display: grid; border-block-start: 1px solid var(--line); }
+  .src__i { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.6rem; padding-block: 0.85rem; border-block-end: 1px solid var(--line); font-size: var(--fs-sm); }
+  .src__n { font-family: var(--mono); font-size: var(--fs-xs); color: var(--red-ink); padding-block-start: 0.15rem; }
+  .src__b { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2rem 0.9rem; min-inline-size: 0; }
+  .src__pub { font-weight: 700; inline-size: 100%; }
+  .src__a { font-weight: 600; text-decoration-color: var(--red-ink); text-underline-offset: 4px; overflow-wrap: anywhere; }
+  .src__host { font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+  .src__chk { font-size: var(--fs-xs); color: var(--muted); }
+</style>

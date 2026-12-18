@@ -1,0 +1,384 @@
+{
+  "keywords": [
+    {
+      "kw": "חתונה יהודית בקפריסין",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify lookup_keywords (DataForSEO / Google Ads, Israel 2376, 12-month average to 11.2026): no reported volume (Google hides very small queries; not the same as zero). Google Suggest (gl=il): yes, it is offered as a completion of 'חתונה יהודית ב'. SERP checked.",
+      "intent": "commercial investigation",
+      "note": "The only Cyprus + religious phrase Google autocompletes. The Google SERP has an AI Overview and weak organic results; the AI Overview cites competitor pages titled with this exact phrase. Earlier research (08.12.2026) also had it under 10 a month."
+    },
+    {
+      "kw": "חתונה דתית בקפריסין",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest: no completion. SERP checked.",
+      "intent": "commercial investigation",
+      "note": "Google answers it with an AI Overview that cites rabbinatecyprus.org, chabadcyprus.com, weddingcyprus.co.il and shirat-hayam.cy. Good as a kicker or synonym."
+    },
+    {
+      "kw": "חופה בקפריסין",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest rewrites it to חופשה בקפריסין. SERP checked.",
+      "intent": "commercial",
+      "note": "The SERP shows civil-wedding pages, a local pack and People Also Ask: מה המחיר של חתונה בקפריסין? / איפה אני יכול למצוא מלון כשר בקפריסין? / מהם השלבים...? / מהם המסמכים...?"
+    },
+    {
+      "kw": "חופה וקידושין בקפריסין",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest: no completion.",
+      "intent": "commercial",
+      "note": "Long-tail; covered by H2 = 'חתונה יהודית בקפריסין: חופה וקידושין עם רב'."
+    },
+    {
+      "kw": "רב לחתונה בקפריסין",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest: none. TinyFish IL proxy SERP checked.",
+      "intent": "transactional",
+      "note": "Proxy SERP is mostly civil-wedding agencies (kafrisin, mit4mit, weddingtours, harabanut.co.il, free-wedding.info)."
+    },
+    {
+      "kw": "חתונה ברבנות בקפריסין",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest rewrites it to חתונה בקפריסין.",
+      "intent": "commercial",
+      "note": "Competitor wording: kafrisin.co.il says 'אפשר להתחתן דרך הרבנות גם בקפריסין'."
+    },
+    {
+      "kw": "חתונה בקפריסין עם רב / עם חופה",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest: none.",
+      "intent": "commercial",
+      "note": "Natural body phrasing only."
+    },
+    {
+      "kw": "חתונה יהודית בחו\"ל",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest: yes, offered as 'חתונה יהודית בחול' under 'חתונה בחו\"ל'. SERP checked.",
+      "intent": "informational / commercial",
+      "note": "The AI Overview frames it as two tracks: the religious ceremony and registration in Israel. It cites kolzchut, gov.il, itim, kipa and weddings.co.il."
+    },
+    {
+      "kw": "חתונה דתית בחו\"ל",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest: yes ('חתונה דתית בחול'). SERP checked.",
+      "intent": "informational / commercial",
+      "note": "AI Overview: 'בישראל היא לא מחליפה אוטומטית רישום במרשם האוכלוסין'. Use it once in the body."
+    },
+    {
+      "kw": "נישואין דתיים בחו\"ל",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest: no matching completion.",
+      "intent": "informational",
+      "note": "Weak. Prefer חתונה דתית/יהודית בחו\"ל."
+    },
+    {
+      "kw": "חופה בחו\"ל",
+      "lang": "he",
+      "volume": null,
+      "source": "Rampify Google Ads IL: not reported. Google Suggest rewrites it to חופשה בחו\"ל.",
+      "intent": "commercial",
+      "note": "Not usable as a target."
+    },
+    {
+      "kw": "רב לחתונה",
+      "lang": "he",
+      "volume": 170,
+      "source": "Rampify Google Ads IL, 12-month average 110-210, CPC $2.65, competition MEDIUM 55",
+      "intent": "transactional (rabbis inside Israel)",
+      "note": "Gives the 'רב' modifier its volume. Google Suggest also shows 'רב לחתונה ללא רבנות'."
+    },
+    {
+      "kw": "חופה וקידושין",
+      "lang": "he",
+      "volume": 170,
+      "source": "Rampify Google Ads IL, 110-210, CPC $5.05",
+      "intent": "informational",
+      "note": "Suggest: 'חופה וקידושין רבנות', 'חופה וקידושין ללא רישום ברבנות'. Keep it in the H2."
+    },
+    {
+      "kw": "חתונה ברבנות",
+      "lang": "he",
+      "volume": 170,
+      "source": "Rampify Google Ads IL, 90-210",
+      "intent": "informational",
+      "note": "Mostly the Israeli rabbinate process. Relevant via 'מוכר ברבנות'."
+    },
+    {
+      "kw": "פתיחת תיק נישואין ברבנות",
+      "lang": "he",
+      "volume": 260,
+      "source": "Rampify Google Ads IL, 170-320",
+      "intent": "informational (process inside Israel)",
+      "note": "Not a target. Shows that rabbinate-process demand exists."
+    },
+    {
+      "kw": "חתונה יהודית",
+      "lang": "he",
+      "volume": 110,
+      "source": "Rampify Google Ads IL, 50-140",
+      "intent": "informational",
+      "note": "Head of the H2 phrase."
+    },
+    {
+      "kw": "חתונה דתית",
+      "lang": "he",
+      "volume": 90,
+      "source": "Rampify Google Ads IL, 50-140",
+      "intent": "informational",
+      "note": "Suggest: 'חתונה דתית בחול', 'חתונה דתית לא דרך הרבנות' (opposite intent)."
+    },
+    {
+      "kw": "רב לחופה",
+      "lang": "he",
+      "volume": 50,
+      "source": "Rampify Google Ads IL, 30-70, CPC $2.56",
+      "intent": "transactional",
+      "note": "Suggest: 'רב לחופה ללא רבנות', 'רב לחופה מחיר'."
+    },
+    {
+      "kw": "רב לחתונה מחיר",
+      "lang": "he",
+      "volume": 40,
+      "source": "Rampify Google Ads IL, 30-50, CPC $2.88",
+      "intent": "transactional",
+      "note": "Do not target: the client gave no religious-wedding price."
+    },
+    {
+      "kw": "נישואין ברבנות",
+      "lang": "he",
+      "volume": 40,
+      "source": "Rampify Google Ads IL, 30-50",
+      "intent": "informational",
+      "note": ""
+    },
+    {
+      "kw": "תעודת נישואין רבנות",
+      "lang": "he",
+      "volume": 20,
+      "source": "Rampify Google Ads IL, 10-40",
+      "intent": "informational",
+      "note": "Matches the copy about 'מסמכי הנישואין'."
+    },
+    {
+      "kw": "רב עורך חופה / עורך חופה וקידושין",
+      "lang": "he",
+      "volume": 10,
+      "source": "Rampify Google Ads IL (10 each)",
+      "intent": "transactional",
+      "note": ""
+    },
+    {
+      "kw": "חתונה בחו\"ל / נישואים בחו\"ל",
+      "lang": "he",
+      "volume": 10,
+      "source": "Rampify Google Ads IL (10 each)",
+      "intent": "commercial / informational",
+      "note": "Ads merges near variants; Suggest leads to חתונה יהודית בחול / חתונה דתית בחול."
+    },
+    {
+      "kw": "רבנים מוכרים ברבנות / רשימת רבנים מוכרים",
+      "lang": "he",
+      "volume": null,
+      "source": "Google Suggest completions of 'רבנים מוכרים'; Rampify Ads: not reported",
+      "intent": "informational",
+      "note": "Shows that people check whether a rabbi is recognised. It supports the 'מוכר ברבנות הראשית לישראל' wording."
+    },
+    {
+      "kw": "רישום נישואין שנערכו בחו\"ל",
+      "lang": "he",
+      "volume": null,
+      "source": "Google Suggest completion; Rampify Ads: not reported",
+      "intent": "informational",
+      "note": "Its SERP belongs to kolzchut and gov.il."
+    },
+    {
+      "kw": "חבד קפריסין / בית חב\"ד קפריסין",
+      "lang": "he",
+      "volume": 50,
+      "source": "Rampify Google Ads IL: חבד קפריסין 50, בית חב\"ד קפריסין 40",
+      "intent": "navigational (Chabad)",
+      "note": "Do not target. Shows demand for Jewish services in Cyprus. Suggest lists Chabad houses in Larnaca, Paphos, Limassol and the north."
+    },
+    {
+      "kw": "chabad cyprus",
+      "lang": "en",
+      "volume": 110,
+      "source": "Rampify Google Ads IL",
+      "intent": "navigational",
+      "note": "Do not target."
+    },
+    {
+      "kw": "אוכל כשר בקפריסין / כשר בקפריסין",
+      "lang": "he",
+      "volume": 50,
+      "source": "Rampify Google Ads IL: 50 and 40",
+      "intent": "informational",
+      "note": "Mention only if the client confirms kosher catering (not confirmed). The SERP's People Also Ask asks about a kosher hotel."
+    },
+    {
+      "kw": "קהילה יהודית בקפריסין",
+      "lang": "he",
+      "volume": 10,
+      "source": "Rampify Google Ads IL",
+      "intent": "informational",
+      "note": ""
+    },
+    {
+      "kw": "חתונה בקפריסין",
+      "lang": "he",
+      "volume": 260,
+      "source": "Rampify Google Ads IL, 170-390",
+      "intent": "commercial",
+      "note": "Main head term (civil). Unchanged."
+    },
+    {
+      "kw": "חתונה אזרחית בקפריסין",
+      "lang": "he",
+      "volume": 140,
+      "source": "Rampify Google Ads IL, 90-210",
+      "intent": "commercial",
+      "note": "Main topic. Unchanged."
+    },
+    {
+      "kw": "еврейская свадьба на кипре",
+      "lang": "ru",
+      "volume": null,
+      "source": "No data. Rampify does not serve the ru locale in the Israel market (it fell back to he and the keyword was absent); Semrush has no API units; Ahrefs plan is insufficient. Google Suggest (hl=ru, gl=il): no completion.",
+      "intent": "commercial",
+      "note": "The TinyFish IL proxy SERP has no dedicated Cyprus-chuppah page in Russian. Results: weddings.co.il/ru (Reform rabbi), ru.chabad.org, general Israel-wedding articles."
+    },
+    {
+      "kw": "хупа на кипре",
+      "lang": "ru",
+      "volume": null,
+      "source": "No volume data (same reasons). Google Suggest: no completion (offers 'хупа в израиле').",
+      "intent": "commercial",
+      "note": ""
+    },
+    {
+      "kw": "свадьба с раввином на кипре",
+      "lang": "ru",
+      "volume": null,
+      "source": "No volume data. Google Suggest: none.",
+      "intent": "commercial",
+      "note": ""
+    },
+    {
+      "kw": "главный раввин кипра / раввин на кипре",
+      "lang": "ru",
+      "volume": null,
+      "source": "Google Suggest completion of 'раввин кипр'; no volume data",
+      "intent": "navigational",
+      "note": "Refers to the Chief Rabbinate of Cyprus. Do not imply that the client's rabbi is this person."
+    },
+    {
+      "kw": "религиозная еврейская свадьба / хупа в израиле",
+      "lang": "ru",
+      "volume": null,
+      "source": "Google Suggest completions; no volume data",
+      "intent": "informational",
+      "note": "RU vocabulary for a future /ru page."
+    },
+    {
+      "kw": "jewish wedding cyprus / kosher wedding cyprus",
+      "lang": "en",
+      "volume": null,
+      "source": "Earlier research: below the Ads threshold (<10). Google Suggest offers 'kosher wedding cyprus' and 'jewish community paphos'.",
+      "intent": "commercial",
+      "note": ""
+    }
+  ],
+  "primary": "חתונה יהודית בקפריסין",
+  "secondary": [
+    "חתונה דתית בקפריסין",
+    "חופה וקידושין (כדת משה וישראל)",
+    "רב לחתונה / רב שעורך את החופה",
+    "חופה בקפריסין",
+    "מוכר ברבנות הראשית לישראל",
+    "כתובה",
+    "חתונה יהודית בחו\"ל / חתונה דתית בחו\"ל",
+    "רב לחופה",
+    "חופה וקידושין בקפריסין",
+    "RU: еврейская свадьба на Кипре",
+    "RU: хупа на Кипре",
+    "RU: свадьба с раввином на Кипре"
+  ],
+  "serp": [
+    {
+      "query": "חתונה יהודית בקפריסין (Google mobile, Israel, via Rampify/DataForSEO, 18.12.2026)",
+      "top": [
+        "facebook.com (Cyprus Shrine Center album)",
+        "pinterest.com",
+        "zola.com",
+        "imj.org.il",
+        "free-wedding.info (EN guide, 2 URLs)",
+        "facebook.com/civilweddingsincyprus",
+        "AI Overview sources: hagira.org.il, chabadcyprus.com (Jewish Marriages in Cyprus), freemarriage.org.il, civilwedding.co.il, hupatdavid.com, weddingcyprus.co.il, gov.cy MOI",
+        "TinyFish IL proxy top: weddingcyprus.co.il, seaprus.com, hupatdavid.com, travel-paphos.co.il (Chabad Paphos), chabadcyprus.com, kafrisin.co.il, cyprus.co.il/chabad"
+      ],
+      "observations": "The organic results are noise; the AI Overview (AIO) carries the answer. It says a Jewish wedding in Cyprus is 'שני מסלולים נפרדים': chuppah and kiddushin with a rabbi, plus civil marriage at the municipality for registration at the Population Authority. It adds: 'חשוב לוודא מראש מול הרבנות בישראל אילו אישורים נדרשים אם רוצים שהטקס יוכר כהלכה גם בארץ'. Competitor promises: weddingcyprus.co.il 'כן זה אפשרי! חופה וקידושין מוכרים ברבנות הראשית לישראל, החופה נערכת על ידי הרב הראשי של קפריסין... תחתמו על כתובה יהודית אותה תגישו לרבנות בישראל'. seaprus.com 'חתונה יהודית כדת משה וישראל ע\"י הרב הראשי לקפריסין המוכר ע\"י הרבנות הראשית'. hupatdavid.com brings a private rabbi from Israel with a halachic ketubah and a Zoom meeting, makes no rabbinate claim, and its FAQ says the chuppah does not replace civil marriage. kafrisin.co.il: 'אפשר להתחתן דרך הרבנות גם בקפריסין'. No competitor states a price for the religious ceremony on the page."
+    },
+    {
+      "query": "חתונה דתית בקפריסין (Google mobile, Israel)",
+      "top": [
+        "tr.pinterest.com",
+        "facebook.com (symbolic ceremony, Ayia Napa)",
+        "pinterest.com x3",
+        "facebook.com reels",
+        "katianswedding.com",
+        "AI Overview sources: weddingcyprus.co.il, chabadcyprus.com, shirat-hayam.cy, rabbinatecyprus.org (2 URLs), weddings.co.il, lawoffice.org.il, pz-law.co.il, hnet.co.il, pereslaw.co.il, free-wedding.info, kafrisin.co.il/jewishbeachwedding"
+      ],
+      "observations": "No useful organic result; the AI Overview owns the SERP. It separates the halachic ceremony from civil registration. It names the Chief Rabbinate of Cyprus (Larnaca) as the Orthodox route and says Reform/Conservative ceremonies (Shirat HaYam) give no civil status in Cyprus. It advises settling in advance the documents, witnesses, recognition and what happens on divorce. A homepage block that says this plainly can be cited."
+    },
+    {
+      "query": "חופה בקפריסין (Google mobile, Israel)",
+      "top": [
+        "kaiwedd.com",
+        "wedman.co.il",
+        "free-wedding.info (RU)",
+        "globalweb.co.il",
+        "facebook.com group",
+        "free-wedding.info",
+        "instagram.com/kafrisinweddings",
+        "wedawai.com"
+      ],
+      "observations": "Google reads it as a general wedding-in-Cyprus query: civil-wedding pages, a local pack, and People Also Ask with price, kosher hotel, steps and documents. The AI Overview here repeats competitor offers ('הכל כלול החל מ199 יורו'). Useful as a body synonym, not as an H2 head."
+    },
+    {
+      "query": "חתונה יהודית בחו\"ל / חתונה דתית בחו\"ל (Google mobile, Israel)",
+      "top": [
+        "youtube.com (several wedding videos)",
+        "platinumviptravel.ru",
+        "zola.com",
+        "ejewishphilanthropy",
+        "adamaevents.co.il (חתונה יהודית בחול)",
+        "AI Overview sources: kolzchut.org.il, kipa.co.il, weddings.co.il, gov.il (opening_a_marriage_file; registering_change_of_personal_status_abroad), havaya.info, itim.org.il, cwj.org.il, yeshiva.org.il"
+      ],
+      "observations": "The AI Overview wording to mirror: 'חתונה דתית בחו\"ל... בישראל היא לא מחליפה אוטומטית רישום במרשם האוכלוסין'; 'רשות האוכלוסין וההגירה רושמת נישואים מחו\"ל על בסיס תעודה רשמית של המדינה המחתנת'; 'אם חשוב לכם שהקידושין יוכרו גם הלכתית/ברבנות... כדאי לברר מראש'. Official sources behind this: kolzchut says a certificate issued by a religious authority must be approved by the civil authority of that country. gov.il (Rabbinical Courts) has a service 'בקשה לקבלת אישור נישואין' for couples 'שנישאו כדת משה וישראל ואינם רשומים כנשואים'."
+    },
+    {
+      "query": "еврейская свадьба на Кипре хупа раввин (TinyFish proxy, IL, ru)",
+      "top": [
+        "weddings.co.il/ru (Reform rabbi, LGBTQ chuppah)",
+        "ru.chabad.org (хупа)",
+        "weddings.co.il/ru/wedding-areas-ru",
+        "weddings.co.il/ru/civil-ru",
+        "danielnotcake.com",
+        "lovelyday.biz",
+        "weddingtours.co.il (RU)",
+        "instagram.com"
+      ],
+      "observations": "No Russian page offers an Orthodox, rabbinate-recognised chuppah in Cyprus; competition is weak. weddings.co.il/ru says its own chuppah 'не признаётся Раббанутом'. This gap matters for the future /ru homepage, not for the Hebrew page now."
+    }
+  ],
+  "recommendations": "Data status. Semrush has no API units left in this account. Ahrefs Keywords Explorer refused with 'Insufficient plan'. Firecrawl is out of credits (the daily MCP allowance resets). All volumes therefore come from Rampify (DataForSEO / Google Ads, Israel, 12-month average to 11.2026). Rampify does not serve the Russian locale for Israel, so there are no RU volumes. Paid usage: Rampify, 2 volume batches (133 keywords) plus 5 SERP lookups (the first call timed out but finished, and the retries were served from cache).\n\nMain finding: every exact Cyprus + religious phrase is below the Google Ads threshold in Hebrew, Russian and English. The demand sits in the generic terms: חופה וקידושין 170, רב לחתונה 170, חתונה ברבנות 170, חתונה יהודית 110, חתונה דתית 90, רב לחופה 50. The homepage should attach those to 'בקפריסין' inside one section. The Cyprus-religious SERPs have weak organic results and are answered by Google's AI Overview, which cites competitor pages (weddingcyprus.co.il, hupatdavid.com, kafrisin) and official ones (chabadcyprus.com, rabbinatecyprus.org, kolzchut, gov.il). An answer-style block will likely bring more than chasing rank.\n\nThe repo already has a #chuppah section, an FAQ item, a second Service in JSON-LD, an llms.txt section and a mention in the meta description (commits be193bf and 2e38e5d). The data supports most of it. Proposed changes:\n\n1) H2: keep 'חתונה יהודית בקפריסין: חופה וקידושין עם רב'. It is the only Cyprus-religious phrase Google autocompletes, AI Overviews cite competitor pages titled with it, and it carries חופה וקידושין (170) and רב (רב לחתונה 170). Keep the kicker 'חתונה דתית בקפריסין' as the synonym.\n\n2) Body, 2-3 sentences, answer style:\n- Open with the head term: 'חתונה יהודית בקפריסין כדת משה וישראל: חופה וקידושין עם רב, כתובה ושני עדים'.\n- Use the market's recognition wording, attributed to FlyWed: 'מסמכי הנישואין שהרב מנפיק מוכרים ברבנות הראשית לישראל'.\n- Say once 'למי שמחפשים חתונה דתית בחו״ל, שעה מנתב״ג'.\n- State the two tracks as the AI Overviews do: rabbinate recognition comes from the rabbi's documents; registration at the Population Authority/משרד הפנים runs on the civil certificate with apostille. Source: kolzchut says a certificate issued by a religious authority must be approved by the civil authority of that country.\n- Do not name the Chief Rabbi of Cyprus (Rabbi Arie Zeev Raskin) or say the client's rabbi is him. Competitors do; the client did not.\n- Do not add a price, 'כשר' or the number of couples.\n\n3) Copy conflict. The hero lead ends with 'וגם למי שלא מתחתנים דרך הרבנות'. Google Suggest shows a strong opposite intent: 'רב לחופה ללא רבנות', 'חתונה דתית לא דרך הרבנות', 'חופה וקידושין ללא רישום ברבנות'. Keep the civil-only promise in the hero. In the chuppah block, say clearly 'מוכר ברבנות הראשית לישראל' so the two audiences sort themselves. Do not target 'ללא רבנות' with the chuppah block.\n\n4) FAQ question: put the head term into the existing question: 'אפשר לעשות חתונה יהודית בקפריסין, בחופה וקידושין עם רב?'. Start the answer with 'כן. חתונה יהודית בקפריסין כדת משה וישראל...'. Once the client confirms whether the package also includes the civil ceremony, add an optional second question matching the AI Overview concern: 'החתונה היהודית בקפריסין מוכרת גם ברבנות וגם במשרד הפנים?'. Answer it with the two tracks.\n\n5) JSON-LD:\n- Service #service-chuppah: keep name = H2.\n- Add alternateName ['חתונה דתית בקפריסין','חופה בקפריסין','חופה וקידושין בקפריסין'].\n- Optionally switch serviceType to Hebrew 'חתונה יהודית: חופה וקידושין עם רב'. The English value is also fine.\n- Keep areaServed = Cyprus.\n- No provider Person (no rabbi name), no offers/price, no rating.\n- Keep the FAQ item in FAQPage.\n\n6) llms.txt: the section exists. Add one line: 'Also searched as: חתונה דתית בקפריסין, חופה בקפריסין, רב לחתונה בקפריסין, חתונה יהודית/דתית בחו״ל; RU: еврейская свадьба на Кипре, хупа на Кипре, свадьба с раввином на Кипре'. Add one sentence on the two tracks, with the recognition claim attributed to FlyWed.\n\n7) <title>: no change. The civil terms חתונה בקפריסין (260) and חתונה אזרחית בקפריסין (140) are about 10 times the religious long tail, and adding 'חופה' would dilute them. Meta description: keep it. It already has 'וחתונה יהודית עם רב: חופה וקידושין', which Google will bold for חתונה יהודית and חופה וקידושין. Optional: change it to the exact 'חתונה יהודית בקפריסין עם רב' if the length still fits about 155 characters.\n\n8) Facts to confirm with the client before stating more:\n- Is their rabbi the Chief Rabbinate of Cyprus, or approved by it? chabadcyprus.com calls the Chief Rabbinate of Cyprus 'the only recognized authority for orthodox Jewish Marriages in Cyprus' and says the Chief Rabbi officiates each marriage himself. rabbinatecyprus.org says 'Rabbis approved by the Chief Rabbinate are available across Cyprus'.\n- Do they have written proof of recognition by Israel's Chief Rabbinate? gov.il's marriage procedure refers to rabbis abroad 'שהוכרו על ידי הרבנות הראשית לישראל'.\n\n9) Russian, later: H2 'Еврейская свадьба на Кипре: хупа с раввином'; FAQ 'Можно ли на Кипре сделать хупу с раввином, признанную раввинатом Израиля?'. No RU page currently covers this.\n\nScratch files:\n- /tmp/claude-0/s/225609752785/scratchpad/religious/keywords-religious.csv\n- /tmp/claude-0/s/225609752785/scratchpad/religious/serp-notes.md\n- /tmp/claude-0/s/225609752785/scratchpad/religious/rampify_he_raw.json\n- /tmp/claude-0/s/225609752785/scratchpad/religious/suggest/out.json"
+}

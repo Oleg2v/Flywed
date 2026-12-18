@@ -1,0 +1,24 @@
+---
+/** Numbered page section: "§01 · kicker" row, H2, optional lead, then the block's body. */
+import Nb from '../Nb.astro';
+interface Props { id: string; n: string; kicker?: string; title: string; lead?: string; class?: string }
+const { id, n, kicker, title, lead, class: cls } = Astro.props;
+---
+<section class:list={['ps', cls]} id={id} aria-labelledby={`${id}-t`}>
+  <header class="ps__head">
+    <p class="ps__row"><span class="ps__n num">§{n}</span>{kicker && <span class="ps__k">{kicker}</span>}</p>
+    <h2 class="ps__h2" id={`${id}-t`}>{title}</h2>
+    {lead && <p class="ps__lead"><Nb text={lead} /></p>}
+  </header>
+  <div class="ps__body"><slot /></div>
+</section>
+
+<style>
+  .ps { padding-block: clamp(2.6rem, 1.8rem + 3vw, 4.6rem) 0; scroll-margin-block-start: calc(var(--header-h) + 1rem); }
+  .ps__head { display: grid; gap: 0.8rem; margin-block-end: clamp(1.4rem, 1rem + 1.5vw, 2.2rem); }
+  .ps__row { display: flex; align-items: baseline; gap: 0.9rem; padding-block-start: 0.7rem; border-block-start: 2px solid var(--ink); font-size: var(--fs-sm); }
+  .ps__n { font-family: var(--mono); font-size: var(--fs-xs); color: var(--red-ink); }
+  .ps__k { font-weight: 600; color: var(--muted); }
+  .ps__h2 { font-size: var(--fs-xl); font-stretch: 70%; font-weight: 850; line-height: 1; max-inline-size: 28ch; }
+  .ps__lead { color: var(--ink-2); max-inline-size: 44rem; }
+</style>

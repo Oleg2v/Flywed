@@ -1,14 +1,20 @@
 ---
-import { getHome, getReviews } from '@flywed/core/content';
+import { getHome, getReviews, HOME_SECTIONS } from '@flywed/core/content';
+import { LOCALES, type Locale } from '@flywed/core/i18n';
 import Icon from './Icon.astro';
-import { B_HE } from '../content/b.he';
-const h = getHome('he');
-const R = B_HE.reviews;
-const reviews = getReviews('he');
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const h = getHome(locale);
+const R = h.reviews;
+/* Reviews are verbatim, in the language they were written in: a locale without its own
+   reviews shows all of them, each marked with its language and direction. */
+const reviews = getReviews(locale, { fallback: true });
 const n = reviews.length;
+const QUOTE: Record<string, string> = { he: '״', ru: '«', en: '“' };
+const langOf = (l: string) => (l in LOCALES ? LOCALES[l as Locale] : undefined);
 const pad = (x: number) => String(x).padStart(2, '0');
 ---
-<section class="rv section on-night" id={h.reviews.id} aria-labelledby="rv-title">
+{n > 0 && <section class="rv section on-night" id={HOME_SECTIONS.reviews} aria-labelledby="rv-title">
   <div class="wrap">
     <div class="rv__top">
       <header class="section-head rv__head">
@@ -26,26 +32,26 @@ const pad = (x: number) => String(x).padStart(2, '0');
         <p class="rv__pos label label--latin" aria-hidden="true"><span class="num"><span data-car-cur>01</span><span class="rv__of"> / </span>{pad(n)}</span></p>
         <div class="rv__bar" aria-hidden="true"><span class="airmail" data-car-bar style={`--p:${1 / n}`}></span></div>
         <div class="rv__btns">
-          <button type="button" class="rv__btn" data-car-prev aria-label={R.prev} hidden><Icon name="arrow" class="rv__ar rv__ar--prev" /></button>
-          <button type="button" class="rv__btn" data-car-next aria-label={R.next} hidden><Icon name="arrow" class="rv__ar" /></button>
+          <button type="button" class="rv__btn" data-car-prev aria-label={R.prev} hidden><Icon name="arrow" class="rv__ar i-back" /></button>
+          <button type="button" class="rv__btn" data-car-next aria-label={R.next} hidden><Icon name="arrow" class="rv__ar i-fwd" /></button>
         </div>
       </div>
       <div class="rv__list" data-car-list>
         {reviews.map((r, i) => (
           <div class="rv__slide" role="group" aria-roledescription="slide" aria-label={`${i + 1} ${R.of} ${n}`} data-car-slide={i}>
             <figure>
-              <span class="rv__q" aria-hidden="true">״</span>
-              <blockquote class="rv__quote" lang="he">
+              <span class="rv__q" aria-hidden="true">{QUOTE[r.lang] ?? '“'}</span>
+              <blockquote class="rv__quote" lang={langOf(r.lang)?.htmlLang} dir={langOf(r.lang)?.dir}>
                 {r.text.split('\n').map((line) => <p>{line}</p>)}
               </blockquote>
-              <figcaption class="rv__cap"><span class="rv__dash" aria-hidden="true"></span>זוג שהתחתן איתנו בקפריסין</figcaption>
+              <figcaption class="rv__cap"><span class="rv__dash" aria-hidden="true"></span>{R.caption}</figcaption>
             </figure>
           </div>
         ))}
       </div>
     </div>
   </div>
-</section>
+</section>}
 
 <style>
   .rv { background: var(--night); color: var(--paper); }
@@ -65,11 +71,10 @@ const pad = (x: number) => String(x).padStart(2, '0');
   .rv__pos { color: var(--paper); font-size: var(--fs-sm); }
   .rv__of { color: var(--on-night-muted); }
   .rv__bar { block-size: 4px; background: rgb(255 255 255 / 0.15); position: relative; overflow: hidden; }
-  .rv__bar span { position: absolute; inset: 0; transform-origin: right; transform: scaleX(var(--p)); transition: transform 0.6s var(--ease-out); background-image: repeating-linear-gradient(-45deg, var(--red) 0 9px, var(--paper) 9px 18px, #6f8fe8 18px 27px, var(--paper) 27px 36px); }
+  .rv__bar span { position: absolute; inset: 0; transform-origin: var(--x-start); transform: scaleX(var(--p)); transition: transform 0.6s var(--ease-out); background-image: repeating-linear-gradient(-45deg, var(--red) 0 9px, var(--paper) 9px 18px, #6f8fe8 18px 27px, var(--paper) 27px 36px); }
   .rv__btns { display: flex; gap: 0.5rem; }
   .rv__btn { inline-size: 54px; block-size: 54px; border-radius: 50%; border: 1.5px solid rgb(255 255 255 / 0.4); background: transparent; color: var(--paper); display: grid; place-items: center; transition: background-color 0.25s, color 0.25s, border-color 0.25s; }
   .rv__btn:hover { background: var(--paper); color: var(--ink); border-color: var(--paper); }
-  .rv__btn :global(.rv__ar--prev) { transform: scaleX(-1); }
 
   .rv__list { display: grid; gap: 3rem; }
   :global(.js) .rv__list { display: grid; grid-template-areas: "s"; gap: 0; }

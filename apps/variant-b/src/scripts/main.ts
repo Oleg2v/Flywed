@@ -3,44 +3,15 @@
  * the documents builder, packages selection, reviews carousel and the
  * "why" photo stack. GSAP/Lenis motion loads lazily after first paint.
  */
-import { env, onIdle } from '@flywed/core/motion/env';
+import { onIdle } from '@flywed/core/motion/env';
+import './ui/menu.ts';
+import './ui/reveal.ts';
+import './ui/packages.ts';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
 const pad = (n: number) => String(n).padStart(2, '0');
 const io = (cb: IntersectionObserverCallback, opts?: IntersectionObserverInit) => new IntersectionObserver(cb, opts);
-
-/* ---------- Header menu ---------- */
-const header = $('[data-header]');
-let menuOpen = false;
-
-const toggle = $<HTMLButtonElement>('[data-menu-toggle]');
-const nav = $('[data-mobile-nav]');
-const label = $('[data-menu-label]');
-function setMenu(open: boolean) {
-  if (!toggle || !nav) return;
-  menuOpen = open;
-  toggle.setAttribute('aria-expanded', String(open));
-  nav.hidden = !open;
-  if (label) label.textContent = open ? label.dataset.close! : label.dataset.open!;
-  document.documentElement.classList.toggle('menu-open', open);
-  if (open) $<HTMLAnchorElement>('a', nav)?.focus();
-}
-toggle?.addEventListener('click', () => setMenu(toggle.getAttribute('aria-expanded') !== 'true'));
-nav?.addEventListener('click', (e) => { if ((e.target as Element).closest('[data-menu-link]')) setMenu(false); });
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && menuOpen) { setMenu(false); toggle?.focus(); }
-});
-header?.querySelector('.hd__logo')?.addEventListener('click', () => setMenu(false));
-
-/* ---------- Reveals + marker ---------- */
-const reveals = $$('[data-reveal], [data-mark]');
-if ('IntersectionObserver' in window && !env.reducedMotion()) {
-  const rio = io((entries) => {
-    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('is-in'); rio.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  reveals.forEach((el) => rio.observe(el));
-} else reveals.forEach((el) => el.classList.add('is-in'));
 
 /* ---------- Why: sticky photo follows the row in the middle of the screen ---------- */
 const why = $('[data-why]');
@@ -66,6 +37,7 @@ if (builder) {
   const labels = JSON.parse(builder.dataset.labels || '{}') as Record<string, string>;
   const names = JSON.parse(builder.dataset.names || '[]') as string[];
   const tpl = builder.dataset.tpl || '';
+  const liveTpl = builder.dataset.live || '{name}: {count}';
   const send = $<HTMLAnchorElement>('[data-builder-send]', builder);
   const other = $('[data-other]', builder);
   const live = $('[data-doc-live]', builder);
@@ -87,7 +59,7 @@ if (builder) {
       });
       const cnt = $('[data-count]', f);
       if (cnt) cnt.textContent = pad(n);
-      if (changed === p && live) live.textContent = `${names[p] ?? ''}: ${n} מסמכים ברשימה`;
+      if (changed === p && live) live.textContent = liveTpl.replace('{name}', names[p] ?? '').replace('{count}', String(n));
     });
     if (other) other.hidden = !state.some((x) => x.c === 'other');
     if (send && tpl) {
@@ -102,47 +74,6 @@ if (builder) {
     if (t.dataset.q === 'c' || t.dataset.q === 's') { state[p][t.dataset.q] = t.value; render(p); }
   }));
   render();
-}
-
-/* ---------- Packages: segmented control (mobile) + column selection (desktop) ---------- */
-const pk = $('[data-pk]');
-if (pk) {
-  const cols = $$<HTMLElement>('[data-pk-col]', pk);
-  const segs = $$<HTMLButtonElement>('[data-pk-pick]', pk);
-  const frame = $('.pk__frame', pk);
-  const legend = $('.pk__legend', pk);
-  let sel = Math.max(0, cols.findIndex((c) => c.classList.contains('is-on')));
-  const place = (i: number) => frame?.style.setProperty('--i', String(i));
-  const measure = () => { if (legend) pk.style.setProperty('--lw', `${legend.getBoundingClientRect().width}px`); };
-  const select = (i: number, opts: { focus?: boolean } = {}) => {
-    sel = i;
-    cols.forEach((c, k) => c.classList.toggle('is-on', k === i));
-    segs.forEach((b, k) => { b.setAttribute('aria-checked', String(k === i)); b.tabIndex = k === i ? 0 : -1; });
-    pk.style.setProperty('--sel', String(i));
-    place(i);
-    if (opts.focus) segs[i]?.focus();
-  };
-  segs.forEach((b, i) => {
-    b.addEventListener('click', () => select(i));
-    b.addEventListener('keydown', (e) => {
-      const rtl = document.documentElement.dir === 'rtl';
-      const step = { ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1, ArrowDown: 1, ArrowUp: -1 }[e.key];
-      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); select(e.key === 'Home' ? 0 : segs.length - 1, { focus: true }); return; }
-      if (step === undefined) return;
-      e.preventDefault();
-      select((i + step + segs.length) % segs.length, { focus: true });
-    });
-  });
-  cols.forEach((c, i) => {
-    c.addEventListener('click', (e) => { if (!(e.target as Element).closest('a')) select(i); });
-    c.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') place(i); });
-    c.addEventListener('focusin', () => place(i));
-  });
-  pk.addEventListener('pointerleave', () => place(sel));
-  pk.addEventListener('focusout', () => place(sel));
-  measure();
-  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(pk);
-  select(sel);
 }
 
 /* ---------- Reviews carousel ---------- */

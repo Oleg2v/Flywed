@@ -3,7 +3,7 @@
  * Each chapter answers one real fear (speed, officialness, recognition).
  * Facts only from the shared content / docs/research/facts-dossier.md.
  */
-import { HOME_HE } from '@flywed/core/content';
+import { HOME_HE } from '@flywed/core/content/legacy';
 
 const steps = HOME_HE.how.steps;
 

@@ -1,0 +1,52 @@
+---
+/** "choices" block: situations that lead to a choice; an option with a package links to its card. */
+import type { BlockOf } from '@flywed/core/content';
+import { getSite, getPackages, formatPrice } from '@flywed/core/content';
+import type { Locale } from '@flywed/core/i18n';
+import Icon from '../Icon.astro';
+import Nb from '../Nb.astro';
+interface Props { block: BlockOf<'choices'>; locale: Locale; /** link options to package cards on this page */ cards?: boolean }
+const { block, locale, cards = false } = Astro.props;
+const U = getSite(locale).pageUi;
+const P = getPackages(locale);
+const byId = new Map(P.packages.map((p) => [p.id, p]));
+---
+<ol class="ch" role="list">
+  {block.items.map((it, i) => {
+    const pkg = it.package ? byId.get(it.package) : undefined;
+    return (
+      <li class="ch__i">
+        <span class="ch__n num" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+        <div class="ch__b">
+          <h3 class="ch__t">{it.title}</h3>
+          <p class="ch__p"><Nb text={it.text} /></p>
+        </div>
+        {pkg && (
+          <p class="ch__pkg">
+            <span class="ch__pn">{pkg.name}</span>
+            <span class="ch__pr"><span class="num">{formatPrice(pkg.priceEur, locale)}</span> €</span>
+            {cards && <a class="ch__a" href={`#${pkg.id}`}><span>{U.seePackage}</span><span class="sr-only">: {pkg.name}</span><Icon name="arrow" size={18} class="i-fwd" /></a>}
+          </p>
+        )}
+      </li>
+    );
+  })}
+</ol>
+
+<style>
+  .ch { border-block-start: 2px solid var(--ink); }
+  .ch__i { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr) minmax(10rem, auto); gap: 0.4rem 1.2rem; align-items: start; padding-block: 1.2rem; border-block-end: 1px solid var(--line); }
+  .ch__n { font-family: var(--mono); font-size: var(--fs-sm); color: var(--red-ink); padding-block-start: 0.2rem; }
+  .ch__b { display: grid; gap: 0.35rem; }
+  .ch__t { font-size: var(--fs-lg); font-stretch: 76%; line-height: 1.15; }
+  .ch__p { color: var(--ink-2); max-inline-size: 38rem; }
+  .ch__pkg { display: grid; justify-items: end; gap: 0.1rem; text-align: end; }
+  .ch__pn { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
+  .ch__pr { font-weight: 850; font-stretch: 64%; font-size: var(--fs-xl); line-height: 1; }
+  .ch__a { display: inline-flex; align-items: center; gap: 0.4rem; min-block-size: 44px; font-size: var(--fs-sm); font-weight: 700; text-decoration: underline; text-decoration-color: var(--red-ink); text-underline-offset: 5px; }
+  @media (max-width: 720px) {
+    .ch__i { grid-template-columns: 2rem minmax(0, 1fr); }
+    .ch__pkg { grid-column: 2; justify-items: start; text-align: start; grid-template-columns: auto auto; align-items: baseline; column-gap: 0.8rem; }
+    .ch__pkg .ch__a { grid-column: 1 / -1; }
+  }
+</style>

@@ -1,0 +1,31 @@
+---
+/** "steps" block: numbered steps on an air-mail rail, each with an optional time label. */
+import type { BlockOf } from '@flywed/core/content';
+import Nb from '../Nb.astro';
+interface Props { block: BlockOf<'steps'> }
+const { block } = Astro.props;
+---
+<ol class="st" role="list">
+  {block.items.map((s, i) => (
+    <li class="st__i">
+      <span class="st__dot" aria-hidden="true"></span>
+      <p class="st__meta"><span class="num">{String(i + 1).padStart(2, '0')}</span>{s.when && <span class="st__when">{s.when}</span>}</p>
+      <h3 class="st__t"><Nb text={s.title} /></h3>
+      <p class="st__p"><Nb text={s.text} /></p>
+    </li>
+  ))}
+</ol>
+{block.note && <p class="st__note"><Nb text={block.note} /></p>}
+
+<style>
+  .st { position: relative; display: grid; gap: 1.8rem; padding-inline-start: 2.4rem; }
+  .st::before { content: ""; position: absolute; inset-block: 0.6rem 0.6rem; inset-inline-start: 0.45rem; inline-size: 3px; background: var(--airmail); background-size: 36px 36px; }
+  .st__i { position: relative; display: grid; gap: 0.4rem; max-inline-size: 44rem; }
+  .st__dot { position: absolute; inset-block-start: 0.3rem; inset-inline-start: -2.4rem; inline-size: 1.1rem; block-size: 1.1rem; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+  .st__meta { display: flex; gap: 0.8rem; align-items: baseline; font-size: var(--fs-xs); }
+  .st__meta .num { font-family: var(--mono); color: var(--red-ink); }
+  .st__when { font-weight: 700; color: var(--ink); }
+  .st__t { font-size: var(--fs-lg); font-stretch: 76%; line-height: 1.15; }
+  .st__p { color: var(--ink-2); }
+  .st__note { margin-block-start: 1.6rem; padding: 0.9rem 1rem; background: var(--paper-2); font-size: var(--fs-sm); border-inline-start: 4px solid var(--red-ink); max-inline-size: 44rem; }
+</style>

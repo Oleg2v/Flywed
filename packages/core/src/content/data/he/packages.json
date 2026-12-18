@@ -1,0 +1,458 @@
+{
+  "packages": [
+    {
+      "id": "registration",
+      "priceEur": 500,
+      "apostille": true,
+      "name": "רישום בעירייה",
+      "tagline": "החלק הרשמי, בלי תוספות. בחירה נפוצה של זוגות עם אזרחויות שונות.",
+      "venue": "עירייה בקפריסין",
+      "items": [
+        {
+          "text": "כל האגרות העירוניות",
+          "key": "registration"
+        },
+        {
+          "text": "תעודת נישואין רשמית עם אפוסטיל",
+          "key": "apostille"
+        },
+        {
+          "text": "מתאם/ת שמלווה אתכם",
+          "key": "coordinator"
+        },
+        {
+          "text": "הסעה: מלון ← עירייה ← מלון",
+          "key": "transfer"
+        },
+        {
+          "text": "ייעוץ ותיאום עד יום הטקס",
+          "key": "documents"
+        }
+      ]
+    },
+    {
+      "id": "town-hall-ceremony",
+      "priceEur": 900,
+      "apostille": true,
+      "name": "טקס חגיגי בעירייה",
+      "tagline": "רישום רשמי באווירה של חתונה: עיצוב, צלם ושמפניה.",
+      "venue": "אולם הטקסים של העירייה",
+      "items": [
+        {
+          "text": "כל האגרות העירוניות",
+          "key": "registration"
+        },
+        {
+          "text": "תעודת נישואין רשמית עם אפוסטיל",
+          "key": "apostille"
+        },
+        {
+          "text": "מתאם/ת מלווה, כולל נסיעה לעירייה לאישור המסמכים ביום הטקס",
+          "key": "coordinator"
+        },
+        {
+          "text": "הסעות",
+          "key": "transfer"
+        },
+        {
+          "text": "טקס נישואין רשמי",
+          "key": "ceremony"
+        },
+        {
+          "text": "צלם/ת מקצועי/ת — שעתיים",
+          "key": "photo"
+        },
+        {
+          "text": "עיצוב מקום הטקס: שני סטנדים עם פרחים ועיצוב שולחן הרישום",
+          "key": "decor"
+        },
+        {
+          "text": "בקבוק שמפניה ושתי כוסות",
+          "key": "champagne"
+        }
+      ]
+    },
+    {
+      "id": "aphrodite-gardens",
+      "priceEur": 1200,
+      "apostille": true,
+      "name": "גני אפרודיטה",
+      "tagline": "טקס רשמי בגני אפרודיטה, עם זר, איפור ותסרוקת. מהחבילות המבוקשות ביותר.",
+      "venue": "גני אפרודיטה",
+      "items": [
+        {
+          "text": "כל האגרות העירוניות",
+          "key": "registration"
+        },
+        {
+          "text": "תעודת נישואין רשמית עם אפוסטיל",
+          "key": "apostille"
+        },
+        {
+          "text": "מתאם/ת מלווה",
+          "key": "coordinator"
+        },
+        {
+          "text": "הסעות",
+          "key": "transfer"
+        },
+        {
+          "text": "טקס נישואין רשמי בגני אפרודיטה",
+          "key": "ceremony"
+        },
+        {
+          "text": "צלם/ת מקצועי/ת — שעתיים",
+          "key": "photo"
+        },
+        {
+          "text": "עיצוב מקום הטקס",
+          "key": "decor"
+        },
+        {
+          "text": "זר כלה",
+          "key": "flowers"
+        },
+        {
+          "text": "איפור ותסרוקת עם סטייליסטית",
+          "key": "makeup"
+        },
+        {
+          "text": "בקבוק שמפניה ושתי כוסות",
+          "key": "champagne"
+        }
+      ]
+    },
+    {
+      "id": "seaside-ceremony",
+      "priceEur": 1550,
+      "apostille": true,
+      "name": "טקס מול הים",
+      "tagline": "רישום רשמי וטקס רומנטי על קו המים, בשעות אחר הצהריים.",
+      "venue": "חוף הים",
+      "items": [
+        {
+          "text": "כל האגרות העירוניות",
+          "key": "registration"
+        },
+        {
+          "text": "רישום נישואין רשמי ותעודה עם אפוסטיל",
+          "key": "apostille"
+        },
+        {
+          "text": "מתאם/ת מלווה",
+          "key": "coordinator"
+        },
+        {
+          "text": "הסעות",
+          "key": "transfer"
+        },
+        {
+          "text": "טקס מול הים, אחרי 15:00",
+          "key": "ceremony"
+        },
+        {
+          "text": "נוסח הטקס באנגלית (וברוסית לפי הצורך)",
+          "key": "other"
+        },
+        {
+          "text": "צלם/ת מקצועי/ת — שעתיים",
+          "key": "photo"
+        },
+        {
+          "text": "קשת חתונה וזר כלה",
+          "key": "flowers"
+        },
+        {
+          "text": "שמפניה, כוסות וכרית לטבעות",
+          "key": "champagne"
+        }
+      ]
+    },
+    {
+      "id": "all-inclusive",
+      "priceEur": 2000,
+      "apostille": true,
+      "name": "הכול כלול מול הים",
+      "tagline": "חתונה שלמה בלי לחשוב על כלום: טקס על החוף, שלוש שעות צילום, עוגת חתונה ופירות העונה.",
+      "venue": "חוף הים",
+      "items": [
+        {
+          "text": "כל האגרות העירוניות",
+          "key": "registration"
+        },
+        {
+          "text": "רישום נישואין רשמי ותעודה עם אפוסטיל",
+          "key": "apostille"
+        },
+        {
+          "text": "ליווי מלא של מתאם/ת",
+          "key": "coordinator"
+        },
+        {
+          "text": "הסעות",
+          "key": "transfer"
+        },
+        {
+          "text": "טקס מול הים",
+          "key": "ceremony"
+        },
+        {
+          "text": "צלם/ת מקצועי/ת — 3 שעות",
+          "key": "photo"
+        },
+        {
+          "text": "קשת חתונה ועיצוב פרחים",
+          "key": "flowers"
+        },
+        {
+          "text": "איפור ותסרוקת",
+          "key": "makeup"
+        },
+        {
+          "text": "עוגת חתונה ופירות העונה",
+          "key": "cake"
+        }
+      ]
+    }
+  ],
+  "compare": [
+    {
+      "id": "fees",
+      "label": "אגרות העירייה",
+      "values": {
+        "registration": {
+          "included": true
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "apostille",
+      "label": "תעודת נישואין עם אפוסטיל",
+      "values": {
+        "registration": {
+          "included": true
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "coordinator",
+      "label": "מתאם/ת מלווה",
+      "values": {
+        "registration": {
+          "included": true
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "ליווי מלא"
+        }
+      }
+    },
+    {
+      "id": "transfer",
+      "label": "הסעות",
+      "values": {
+        "registration": {
+          "included": true,
+          "detail": "מלון–עירייה–מלון"
+        },
+        "town-hall-ceremony": {
+          "included": true
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": true
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "place",
+      "label": "מקום הטקס",
+      "values": {
+        "registration": {
+          "included": true,
+          "detail": "עירייה"
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "עירייה, בעיצוב"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "גני אפרודיטה"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "מול הים"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "מול הים"
+        }
+      }
+    },
+    {
+      "id": "photo",
+      "label": "צילום מקצועי",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "שעתיים"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "שעתיים"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "שעתיים"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "3 שעות"
+        }
+      }
+    },
+    {
+      "id": "decor",
+      "label": "עיצוב ופרחים",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "סטנדים ושולחן"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "עיצוב וזר כלה"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "קשת וזר כלה"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "קשת ועיצוב פרחים"
+        }
+      }
+    },
+    {
+      "id": "beauty",
+      "label": "איפור ותסרוקת",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": false
+        },
+        "aphrodite-gardens": {
+          "included": true
+        },
+        "seaside-ceremony": {
+          "included": false
+        },
+        "all-inclusive": {
+          "included": true
+        }
+      }
+    },
+    {
+      "id": "treats",
+      "label": "שמפניה וכיבוד",
+      "values": {
+        "registration": {
+          "included": false
+        },
+        "town-hall-ceremony": {
+          "included": true,
+          "detail": "שמפניה"
+        },
+        "aphrodite-gardens": {
+          "included": true,
+          "detail": "שמפניה"
+        },
+        "seaside-ceremony": {
+          "included": true,
+          "detail": "שמפניה"
+        },
+        "all-inclusive": {
+          "included": true,
+          "detail": "עוגה ופירות העונה"
+        }
+      }
+    }
+  ],
+  "labels": {
+    "perCouple": "לזוג",
+    "ask": "לשאול על החבילה",
+    "included": "כלול",
+    "notIncluded": "לא כלול",
+    "compareCaption": "מה כלול בכל חבילה",
+    "pick": "בחרו חבילה",
+    "whatsappMessage": "היי FlyWed, מתעניינים בחבילת \"{name}\" ({price} €). אפשר פרטים?"
+  },
+  "notIncluded": {
+    "title": "לא כלול בחבילות",
+    "items": [
+      "טיסות",
+      "מלון",
+      "מסמכים מישראל (תמצית רישום, תרגום ואפוסטיל)"
+    ]
+  },
+  "extras": {
+    "title": "שירותים נוספים לפי בקשה",
+    "items": [
+      "השכרת רכב",
+      "צילום נוסף",
+      "עיצוב",
+      "סטייליסט/ית",
+      "ארוחה רומנטית",
+      "לוקיישנים מיוחדים"
+    ]
+  },
+  "note": "המחירים באירו, לזוג. טיסות ולינה אינן כלולות.",
+  "updated": "המחירים עודכנו בדצמבר 2026"
+}

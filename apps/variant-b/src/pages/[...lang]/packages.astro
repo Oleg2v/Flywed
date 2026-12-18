@@ -1,0 +1,10 @@
+---
+/** /packages/ (+ /ru/packages/, /en/packages/ once their content files exist). Content: data/<locale>/packages-page.json */
+import Page from '../../layouts/Page.astro';
+import { staticPaths, type Locale } from '@flywed/core/i18n';
+
+export const getStaticPaths = () => staticPaths('packages');
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<Page locale={locale} route="packages" />

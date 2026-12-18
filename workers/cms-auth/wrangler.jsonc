@@ -1,0 +1,17 @@
+// "Sign in with GitHub" for the FlyWed CMS (/admin/): the official Sveltia CMS Authenticator
+// (github.com/sveltia/sveltia-cms-auth, MIT, src/index.js unchanged), deployed as its own small Worker.
+// Not deployed yet. Steps (docs/CMS.md, "Вход через GitHub"):
+//   npx wrangler deploy                                 (from this folder)
+//   npx wrangler secret put GITHUB_CLIENT_ID            (the GitHub OAuth App's Client ID)
+//   npx wrangler secret put GITHUB_CLIENT_SECRET        (the OAuth App's secret: typed in the terminal only)
+// Then put the Worker's address into apps/variant-b/scripts/cms-settings.mjs (authUrl) and run pnpm cms:config.
+// Only the site's own addresses may use this login (ALLOWED_DOMAINS).
+{
+  "name": "flywed-cms-auth",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "vars": {
+    "ALLOWED_DOMAINS": "flywed-b.kikkey.com, flywed-b.pages.dev, flywed.com, www.flywed.com, localhost"
+  }
+}
