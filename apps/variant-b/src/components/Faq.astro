@@ -64,7 +64,7 @@ const items = p.items ?? h.faq.items;
   .faq__item[open]::details-content { block-size: auto; }
   @supports (interpolate-size: allow-keywords) { .faq { interpolate-size: allow-keywords; } }
   @media (max-width: 860px) {
-    .faq__grid { grid-template-columns: 1fr; }
+    .faq__grid { grid-template-columns: minmax(0, 1fr); }
     .faq__head { position: static; }
     .faq__item summary { grid-template-columns: 2rem minmax(0, 1fr) auto; gap: 0.7rem; }
     .faq__a { padding-inline: 2.7rem 0; }

@@ -16,7 +16,7 @@ const h = getHome(locale);
       {h.facts.items.map((f, i) => (
         <div class="facts__item" data-reveal style={`transition-delay:${i * 70}ms`}>
           <dt class="facts__label"><span class="facts__k num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{f.label}</dt>
-          <dd class="facts__value">{f.value}</dd>
+          <dd class="facts__value"><Nb text={f.value} /></dd>
         </div>
       ))}
     </dl>

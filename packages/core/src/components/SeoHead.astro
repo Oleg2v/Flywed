@@ -8,6 +8,7 @@ import JsonLd from './JsonLd.astro';
 import { BRAND, NOINDEX } from '../config/site.ts';
 import { LOCALES, type Locale } from '../i18n/locales.ts';
 import { alternates, absoluteUrl, localePath, routeLocales, type RouteKey } from '../i18n/routes.ts';
+import { ltrRanges, ltrRangesDeep } from '../i18n/bidi.ts';
 
 interface OgImage { src: string; width: number; height: number; alt: string; type?: string }
 interface Props {
@@ -26,7 +27,13 @@ interface Props {
   icons?: { svg?: string; ico?: string; apple?: string; manifest?: string; maskColor?: string };
 }
 
-const { locale, route, title, description, ogImage, themeColor, jsonLd, noindex = false, locales, icons = {} } = Astro.props;
+const { locale, route, themeColor, noindex = false, locales, icons = {} } = Astro.props;
+// Plain text read by browsers, search engines and social networks: in a right-to-left locale every
+// number range ("10–15", "500–2,000") is kept left to right with invisible marks (i18n/bidi.ts).
+const title = ltrRanges(Astro.props.title, locale);
+const description = ltrRanges(Astro.props.description, locale);
+const ogImage = { ...Astro.props.ogImage, alt: ltrRanges(Astro.props.ogImage.alt, locale) };
+const jsonLd = Astro.props.jsonLd && ltrRangesDeep(Astro.props.jsonLd, locale);
 const canonical = absoluteUrl(localePath(route, locale));
 const inScope = (l: Locale) => !locales || locales.includes(l);
 const scoped = alternates(route).filter((a) => a.hreflang === 'x-default' || (Object.keys(LOCALES) as Locale[]).some((l) => inScope(l) && LOCALES[l].hreflang === a.hreflang));

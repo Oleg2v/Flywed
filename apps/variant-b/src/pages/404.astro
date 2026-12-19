@@ -10,6 +10,7 @@ import { getSite } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import { LOCALES, siteLocales, localePath } from '@flywed/core/i18n';
 import Logo from '../components/Logo.astro';
+import KikkeyCredit from '@flywed/core/components/KikkeyCredit.astro';
 import '../styles/global.css';
 const s = getSite('he');
 const N = s.notFound;
@@ -32,7 +33,7 @@ const others = siteLocales().filter((l) => l !== 'he');
   <body>
     <main class="nf wrap">
       <a class="nf__logo" href="/" aria-label={s.a11y.home}><Logo /></a>
-      {N.code && <p class="nf__code label label--latin" lang="en" aria-hidden="true">{N.code}</p>}
+      {N.code && <p class="nf__code label label--latin" lang="en" dir="ltr" aria-hidden="true">{N.code}</p>}
       <h1 class="nf__title">{N.h1}</h1>
       <p class="nf__text">{N.text}</p>
       <div class="nf__actions">
@@ -48,6 +49,7 @@ const others = siteLocales().filter((l) => l !== 'he');
         </ul>
       )}
     </main>
+    <footer class="nf__ft wrap"><KikkeyCredit label={s.footer.credit} newTab={s.a11y.newTab} /></footer>
   </body>
 </html>
 <style>
@@ -60,4 +62,5 @@ const others = siteLocales().filter((l) => l !== 'he');
   .nf__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-block-start: 0.6rem; }
   .nf__langs { display: grid; gap: 0.5rem; margin-block-start: 1.4rem; padding-block-start: 1.2rem; border-block-start: 1px solid var(--line); color: var(--muted); font-size: var(--fs-sm); }
   .nf__langs a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 0.2em; }
+  .nf__ft { display: flex; justify-content: flex-start; padding-block: 0 1.6rem; color: var(--muted); }
 </style>

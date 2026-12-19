@@ -42,7 +42,13 @@ export function readingMinutes(c: InnerPageCopy, locale: Locale): number {
   return Math.max(1, Math.round(words / 180));
 }
 
-/** "18 בדצמבר 2026" / "18 декабря 2026 г." / "December 18, 2026" */
+/** Day-month-year in every language: "18 בדצמבר 2026" / "18 декабря 2026" / "18 December 2026".
+ *  English uses the international (en-GB) order, not the US "December 18, 2026": the readers are
+ *  in Israel and Europe, and 12/18 vs 18/12 never has to be guessed. Russian drops Intl's trailing
+ *  "г." (the short form used in running text), so the hero's date line fits a 360px phone. */
+const DATE_LOCALE: Partial<Record<Locale, string>> = { en: 'en-GB' };
 export function formatDate(iso: string, locale: Locale): string {
-  return new Intl.DateTimeFormat(LOCALES[locale].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(`${iso}T00:00:00Z`));
+  const parts = new Intl.DateTimeFormat(DATE_LOCALE[locale] ?? LOCALES[locale].intl, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).formatToParts(new Date(`${iso}T00:00:00Z`));
+  const year = parts.findIndex((p) => p.type === 'year');
+  return parts.slice(0, year + 1).map((p) => p.value).join('');
 }

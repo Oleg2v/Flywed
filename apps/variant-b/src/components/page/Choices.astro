@@ -4,7 +4,7 @@
  * each option is one compact row that jumps to its card; elsewhere it shows the package name and price.
  */
 import type { BlockOf } from '@flywed/core/content';
-import { getSite, getPackages, formatPrice } from '@flywed/core/content';
+import { getSite, getPackages, priceParts } from '@flywed/core/content';
 import type { Locale } from '@flywed/core/i18n';
 import Icon from '../Icon.astro';
 import Nb from '../Nb.astro';
@@ -13,6 +13,8 @@ const { block, locale, cards = false } = Astro.props;
 const U = getSite(locale).pageUi;
 const P = getPackages(locale);
 const byId = new Map(P.packages.map((p) => [p.id, p]));
+/* "500 €" (he, ru) or "€500" (en): the sign's place comes from the shared formatter */
+const price = (v: number) => priceParts(v, locale);
 ---
 {cards ? (
   <ol class="chx" role="list">
@@ -28,7 +30,7 @@ const byId = new Map(P.packages.map((p) => [p.id, p]));
             {pkg && (
               <span class="chx__pkg">
                 <span class="chx__pn">{pkg.name}</span>
-                <span class="chx__pr"><span class="num">{formatPrice(pkg.priceEur, locale)}</span>&nbsp;€<Icon name="arrow" size={18} class="chx__go" /></span>
+                <span class="chx__pr">{price(pkg.priceEur).symbolFirst ? <>€<span class="num">{price(pkg.priceEur).amount}</span></> : <><span class="num">{price(pkg.priceEur).amount}</span>&nbsp;€</>}<Icon name="arrow" size={18} class="chx__go" /></span>
                 <span class="sr-only"> — {U.seePackage}</span>
               </span>
             )}
@@ -51,7 +53,7 @@ const byId = new Map(P.packages.map((p) => [p.id, p]));
         {pkg && (
           <p class="ch__pkg">
             <span class="ch__pn">{pkg.name}</span>
-            <span class="ch__pr"><span class="num">{formatPrice(pkg.priceEur, locale)}</span> €</span>
+            <span class="ch__pr">{price(pkg.priceEur).symbolFirst ? <>€<span class="num">{price(pkg.priceEur).amount}</span></> : <><span class="num">{price(pkg.priceEur).amount}</span>&nbsp;€</>}</span>
           </p>
         )}
       </li>

@@ -5,7 +5,7 @@
  * Used by the homepage packages section and by the "compare" block of inner pages.
  */
 import type { Locale } from '@flywed/core/i18n';
-import { getSite, getPackages, formatPrice } from '@flywed/core/content';
+import { getSite, getPackages, priceParts } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import Icon from './Icon.astro';
 interface Props { locale: Locale }
@@ -19,13 +19,15 @@ const COMPARE_ROWS = P.compare;
 const featured = PACKAGES.findIndex((p) => p.featured);
 const DEFAULT = featured >= 0 ? featured : Math.floor((PACKAGES.length - 1) / 2);
 const ROWS = COMPARE_ROWS.length;
+/* Amount and "€" in the locale's order (shared formatter): "500 €" in Hebrew and Russian, "€500" in English */
+const price = (v: number) => priceParts(v, locale);
 ---
 <div class="pk__box">
 <div class="pk__m" data-pk style={`--rows:${ROWS};--cols:${PACKAGES.length}`}>
   <div class="pk__seg" role="radiogroup" aria-label={L.pick} data-pk-seg>
     {PACKAGES.map((p, i) => (
       <button type="button" role="radio" class="pk__seg-b" aria-checked={i === DEFAULT ? 'true' : 'false'} tabindex={i === DEFAULT ? 0 : -1} aria-controls={`pk-${p.id}`} data-pk-pick={i}>
-        <span class="num">{formatPrice(p.priceEur, locale)}</span><span class="pk__seg-cur">€</span>
+        {price(p.priceEur).symbolFirst && <span class="pk__seg-cur">€</span>}<span class="num">{price(p.priceEur).amount}</span>{!price(p.priceEur).symbolFirst && <span class="pk__seg-cur">€</span>}
         <span class="sr-only">{p.name}</span>
       </button>
     ))}
@@ -42,7 +44,7 @@ const ROWS = COMPARE_ROWS.length;
       <header class="pk__ch">
         <p class="pk__idx label"><span class="num">{String(i + 1).padStart(2, '0')}</span><span>{p.venue}</span></p>
         <h3 class="pk__name" id={`pk-n-${p.id}`}>{p.name}</h3>
-        <p class="pk__price"><span class="num">{formatPrice(p.priceEur, locale)}</span><span class="pk__cur">€</span></p>
+        <p class:list={['pk__price', { 'pk__price--lead': price(p.priceEur).symbolFirst }]}>{price(p.priceEur).symbolFirst && <span class="pk__cur">€</span>}<span class="num">{price(p.priceEur).amount}</span>{!price(p.priceEur).symbolFirst && <span class="pk__cur">€</span>}</p>
         <p class="pk__per">{L.perCouple}</p>
         <p class="pk__tag">{p.tagline}</p>
       </header>
@@ -103,6 +105,9 @@ const ROWS = COMPARE_ROWS.length;
   .pk__price { display: flex; align-items: baseline; gap: 0.15rem; margin-block-start: 0.4rem; font-weight: 850; font-stretch: 62%; line-height: 0.86; }
   .pk__price .num { font-size: clamp(2.6rem, 1.6rem + 2.8cqi, 4.6rem); letter-spacing: -0.02em; }
   .pk__cur { font-size: var(--fs-xl); }
+  /* Sign after the amount in a left-to-right language (Russian "500 €"): a word space. Hebrew keeps
+     its tight "500 €" (drawn right to left); English leads with the sign ("€500"). */
+  :global([dir="ltr"]) .pk__price:not(.pk__price--lead) { gap: 0.3rem; }
   .pk__per { font-size: var(--fs-xs); font-weight: 600; color: var(--muted); }
   .pk__tag { font-size: var(--fs-xs); color: var(--ink-2); line-height: 1.45; margin-block-start: 0.4rem; }
   .pk__rows { display: grid; grid-row: span var(--rows); grid-template-rows: subgrid; margin: 0; }

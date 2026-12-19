@@ -1,7 +1,7 @@
 {
   "seo": {
     "title": "Register a Cyprus Marriage in Israel: Apostille | FlyWed",
-    "description": "Register a Cyprus marriage in Israel: the apostille on your Cyprus marriage certificate, free registration within 30 days, the embassy in Nicosia, name change.",
+    "description": "Register a Cyprus marriage in Israel: the apostille on your Cyprus marriage certificate, free registration within 30 days and the embassy in Nicosia.",
     "focusKeyword": "register a Cyprus marriage in Israel",
     "keywords": [
       "apostille marriage certificate cyprus",
@@ -52,33 +52,33 @@
       "kicker": "The certificate’s route",
       "title": "From the ceremony in Cyprus to the Population Registry: four steps",
       "lead": "Your marriage certificate passes through three offices: the town hall in Cyprus, the Cyprus Ministry of Justice and Israel’s Population and Immigration Authority. Here is how that works for you.",
-      "items": [
-        {
-          "when": "Ceremony day",
-          "title": "The marriage certificate",
-          "text": "The town hall’s Marriage Officer conducts the ceremony, which takes 10–15 minutes, and hands you the marriage certificate as soon as it ends. You can have it in English."
-        },
-        {
-          "when": "After the ceremony",
-          "title": "The Cyprus apostille",
-          "text": "The Cyprus Ministry of Justice certifies the certificate with an apostille so that Israel accepts it. The apostille is included in all our packages, and we take care of it for you."
-        },
-        {
-          "when": "Within 30 days",
-          "title": "Registration in Israel or at the embassy",
-          "text": "You report the marriage at an office of the Population and Immigration Authority in Israel, or while still in Cyprus, at the Israeli Embassy in Nicosia. A certificate in English is accepted without a Hebrew translation, and the service is free."
-        },
-        {
-          "when": "After registration",
-          "title": "Listed as married",
-          "text": "Your personal status is updated in the Population Registry. Whoever changes their surname gets a new teudat zehut (Israeli ID card). Status in Israel for a foreign spouse is a separate procedure."
-        }
-      ],
       "more": {
         "label": "How to get married in Cyprus, step by step",
         "page": "guide",
         "fallback": "#how"
-      }
+      },
+      "items": [
+        {
+          "title": "The marriage certificate",
+          "text": "The town hall’s marriage officer conducts the ceremony, which takes 10–15 minutes, and hands you the marriage certificate as soon as it ends. You can have it in English.",
+          "when": "Ceremony day"
+        },
+        {
+          "title": "The Cyprus apostille",
+          "text": "The Cyprus Ministry of Justice certifies the certificate with an apostille so that Israel accepts it. The apostille is included in all our packages, and we take care of it for you.",
+          "when": "After the ceremony"
+        },
+        {
+          "title": "Registration in Israel or at the embassy",
+          "text": "You report the marriage at an office of the Population and Immigration Authority in Israel, or while still in Cyprus, at the Israeli Embassy in Nicosia. A certificate in English is accepted without a Hebrew translation, and the service is free.",
+          "when": "Within 30 days"
+        },
+        {
+          "title": "Listed as married",
+          "text": "Your personal status is updated in the Population Registry. A spouse who changes their surname gets a new Israeli ID card (teudat zehut). Status in Israel for a foreign spouse is a separate procedure.",
+          "when": "After registration"
+        }
+      ]
     },
     {
       "type": "photo",
@@ -90,17 +90,17 @@
       "kicker": "Apostille",
       "title": "The apostille on a Cyprus marriage certificate: what it is and why it matters",
       "lead": "Without an apostille on the marriage certificate, Israel’s Ministry of Interior will not register you as married. The apostille is what turns a Cyprus certificate into a document Israel accepts.",
-      "body": [
-        "The marriage certificate is drawn up right after the ceremony and signed by the Marriage Officer, the couple and two witnesses. Under the Cyprus Marriage Law you can have it in English, and a copy is sent to the registrar in Cyprus.",
-        "An apostille is an international certification under the Hague Convention confirming that a public document is genuine, for use in another country. Both Cyprus and Israel are parties to the convention. In Cyprus, the apostille on a marriage certificate is issued by the Ministry of Justice and Public Order, and the fee is €5. You can also check an apostille on the ministry’s online validation site.",
-        "In all our packages the marriage certificate comes with the apostille, and we take care of it for you. The table below shows where it is issued and what it costs, so you know what stands behind the line “marriage certificate with apostille”."
-      ],
       "more": {
         "label": "What every package includes",
         "page": "packages",
         "hash": "#always",
         "fallback": "#packages"
-      }
+      },
+      "body": [
+        "The marriage certificate is drawn up right after the ceremony and signed by the marriage officer, the couple and two witnesses. Under the Cyprus Marriage Law you can have it in English, and a copy is sent to the registrar in Cyprus.",
+        "An apostille is an international certification under the Hague Convention confirming that a public document is genuine, for use in another country. Both Cyprus and Israel are parties to the convention. In Cyprus, the apostille on a marriage certificate is issued by the Ministry of Justice and Public Order, and the fee is €5. You can also check an apostille on the ministry’s online validation site.",
+        "In all our packages the marriage certificate comes with the apostille, and we take care of it for you. The table below shows where it is issued and what it costs, so you know what stands behind the line “marriage certificate with an apostille”."
+      ]
     },
     {
       "type": "table",
@@ -108,6 +108,7 @@
       "kicker": "Where and how much",
       "title": "Where to get an apostille in Cyprus",
       "lead": "The Ministry of Justice has two counters, in Nicosia and in Limassol. Some town halls send the certificate for the apostille themselves.",
+      "note": "According to the Cyprus government website, the apostille can be issued at the counter on the same day. Data from the Cyprus government, the Hague Conference and the Paphos and Larnaca municipalities, checked on 8 December 2026; it may change.",
       "caption": "Where an apostille on a marriage certificate is issued in Cyprus, opening hours and cost",
       "columns": [
         "Where",
@@ -118,14 +119,14 @@
         {
           "cells": [
             "Ministry of Justice counter, Nicosia",
-            "122 Athalassas Ave. Monday to Friday, 8:00–14:30; queue tickets are given out until 14:00",
+            "122 Athalassas Avenue. Monday to Friday, 8:00–14:30; queue tickets are given out until 14:00",
             "€5"
           ]
         },
         {
           "cells": [
             "Ministry of Justice counter, Limassol",
-            "District Administration, 21 Spyrou Araouzou. Monday to Friday, 8:00–14:30; documents are accepted until 13:30",
+            "Limassol District Administration, 21 Spyrou Araouzou. Monday to Friday, 8:00–14:30; documents are accepted until 13:30",
             "€5"
           ]
         },
@@ -143,18 +144,17 @@
             "At the applicable cost"
           ]
         }
-      ],
-      "note": "According to the Cyprus government website, the apostille can be issued at the counter on the same day. Data from the Cyprus government, the Hague Conference and the Paphos and Larnaca municipalities, checked on 8 December 2026; it may change."
+      ]
     },
     {
       "type": "callout",
       "title": "Looking for an apostille on Israeli documents?",
-      "text": "The tamtzit rishum (the extract of your entry in Israel’s Population Registry) and its notarised translation, which you bring to the wedding, are apostilled in Israel before you travel. This page is about the certificate you receive in Cyprus.",
       "more": {
         "label": "Documents from Israel for a wedding in Cyprus",
         "page": "documents",
         "fallback": "#documents"
-      }
+      },
+      "text": "The tamtsit rishum (the extract of your entry in Israel’s Population Registry) and its notarised translation, which you bring to the wedding, are apostilled in Israel before you travel. This page is about the certificate you receive in Cyprus."
     },
     {
       "type": "checklist",
@@ -162,6 +162,7 @@
       "kicker": "Population Authority",
       "title": "Marriage registration in Israel: what to bring to the Ministry of Interior",
       "lead": "Israeli citizens and residents who marry abroad must report the marriage to the Population Registry within 30 days. When the certificate was issued abroad, the couple go in person to an office of the Population and Immigration Authority, which is part of the Ministry of Interior. The service is free.",
+      "note": "If one of you is not an Israeli citizen, check with the office in advance which of you needs to attend. According to the Israeli Embassy in Nicosia, in that case it is enough for the Israeli spouse to come.",
       "groups": [
         {
           "title": "Both of you",
@@ -184,8 +185,7 @@
             }
           ]
         }
-      ],
-      "note": "If one of you is not an Israeli citizen, check with the office in advance which of you needs to attend. According to the Israeli Embassy in Nicosia, in that case it is enough for the Israeli spouse to come."
+      ]
     },
     {
       "type": "photo",
@@ -197,6 +197,7 @@
       "kicker": "Embassy in Nicosia",
       "title": "At an office in Israel or at the Israeli Embassy in Nicosia",
       "lead": "You can also register the marriage at the Israeli Embassy in Nicosia, before you fly home. It is free there too, by appointment. Here are both options side by side.",
+      "note": "Based on the websites of the Population and Immigration Authority and the Israeli Embassy in Cyprus, checked on 8 December 2026.",
       "caption": "Registering the marriage at a Population and Immigration Authority office in Israel compared with the Israeli Embassy in Nicosia",
       "columns": [
         "Topic",
@@ -246,8 +247,7 @@
             "Free"
           ]
         }
-      ],
-      "note": "Based on the websites of the Population and Immigration Authority and the Israeli Embassy in Cyprus, checked on 8 December 2026."
+      ]
     },
     {
       "type": "text",
@@ -265,16 +265,16 @@
       "kicker": "What it means",
       "title": "What “registered as married” means",
       "lead": "Registration is an administrative entry in the Population Registry, not a ruling on the validity of the marriage under religious law.",
-      "body": [
-        "Since the Funk-Schlesinger ruling of Israel’s Supreme Court (1963), the registration clerk records civil marriages held abroad on the basis of the marriage certificate. The clerk’s role is to register: they record what a public certificate shows and do not decide whether the marriage is valid.",
-        "According to Kol Zchut, after registration the couple are considered married for all purposes, and courts have recognised the rights of couples who married in a civil ceremony abroad, for example in inheritance and maintenance. The question of validity comes up mainly in individual proceedings, above all divorce: a couple who are both Jewish generally divorce in the rabbinical court, even if they married in a civil ceremony abroad.",
-        "Registration as married also does not give a foreign spouse status in Israel. That status is applied for separately with the Population and Immigration Authority, through the graduated procedure (halich medurag)."
-      ],
       "more": {
         "label": "Status for a foreign spouse: the graduated procedure",
         "page": "mixedCouples",
         "hash": "#after-wedding"
-      }
+      },
+      "body": [
+        "Since the Funk-Schlesinger ruling of Israel’s Supreme Court (1963), the registration clerk records civil marriages held abroad on the basis of the marriage certificate. The clerk’s role is to register: they record what a public certificate shows and do not decide whether the marriage is valid.",
+        "According to Kol Zchut, after registration the couple are considered married for all purposes, and courts have recognised the rights of couples who married in a civil ceremony abroad, for example in inheritance and maintenance. The question of validity comes up mainly in individual proceedings, above all divorce: a couple who are both Jewish generally divorce in the rabbinical court, even if they married in a civil ceremony abroad.",
+        "Registration as married also does not give a foreign spouse status in Israel. That status is applied for separately with the Population and Immigration Authority, through the graduated procedure (halich medurag)."
+      ]
     },
     {
       "type": "callout",
@@ -285,78 +285,78 @@
       "type": "sources",
       "id": "sources",
       "kicker": "Sources",
-      "title": "Official sources",
+      "title": "Official sources on registration in Israel",
       "items": [
         {
-          "publisher": "gov.il, Population and Immigration Authority",
           "label": "Change of personal status (in Hebrew)",
           "url": "https://www.gov.il/he/service/change_personal_status",
+          "publisher": "gov.il, Population and Immigration Authority",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Embassy of Israel in Cyprus",
           "label": "Registering a marriage at the embassy (in Hebrew)",
           "url": "https://embassies.gov.il/cyprus/he/services/israeli-citizens/hwdh-l-synwy-mzb-ysy-nyswym-gyrwsym",
+          "publisher": "Embassy of Israel in Cyprus",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Kol Zchut",
           "label": "Registering civil marriages held outside Israel (in Hebrew)",
           "url": "https://www.kolzchut.org.il/he/רישום_נישואים_אזרחיים_שנערכו_מחוץ_לישראל",
+          "publisher": "Kol Zchut",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Kol Zchut",
           "label": "Divorce between spouses married in a civil marriage (in Hebrew)",
           "url": "https://www.kolzchut.org.il/he/גירושין_בין_בני_זוג_שנישאו_בנישואים_אזרחיים",
+          "publisher": "Kol Zchut",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "gov.cy, Cyprus government website",
           "label": "Apostille",
           "url": "https://www.gov.cy/en/service/apostille/",
+          "publisher": "gov.cy, Cyprus government website",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Hague Conference on Private International Law (HCCH)",
           "label": "Cyprus: Competent Authority (Apostille)",
           "url": "https://www.hcch.net/en/states/authorities/details3/?aid=316",
+          "publisher": "Hague Conference on Private International Law (HCCH)",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Cyprus Ministry of Justice and Public Order",
           "label": "Online apostille validation",
           "url": "https://apostille-validation.mjpo.gov.cy/",
+          "publisher": "Cyprus Ministry of Justice and Public Order",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Paphos Municipality",
           "label": "Services and Fees 2026 (PDF)",
           "url": "https://pafos.org.cy/wp-content/uploads/2026/01/Services-and-Fees-2026.pdf",
+          "publisher": "Paphos Municipality",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Larnaca Municipality",
           "label": "Civil marriage",
           "url": "https://larnaka.org.cy/en/service/civil-marriage",
+          "publisher": "Larnaca Municipality",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Limassol Municipality",
           "label": "Civil weddings",
           "url": "https://limassol.org.cy/en/civil-weddings",
+          "publisher": "Limassol Municipality",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Union of Cyprus Municipalities",
           "label": "Civil marriage",
           "url": "https://ucm.org.cy/en/civil-marriage/",
+          "publisher": "Union of Cyprus Municipalities",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "CyLaw",
           "label": "Marriage Law 104(I)/2003 (in Greek)",
           "url": "https://www.cylaw.org/nomoi/enop/non-ind/2003_1_104/full.html",
+          "publisher": "CyLaw",
           "checked": "2026-12-08"
         }
       ]
@@ -399,7 +399,7 @@
       {
         "id": "copy",
         "q": "How do we get another copy of our Cyprus marriage certificate?",
-        "a": "You order a certified copy from the town hall in Cyprus where you married. According to the municipalities’ websites, the fee is €13.65–15: €13.65 at the Union of Cyprus Municipalities, €14 in Limassol and €15 in Paphos."
+        "a": "You order a certified copy from the town hall in Cyprus where you married. According to the municipalities’ websites, the fee is €13.65–15: €14 in Limassol, €15 in Paphos and €13.65 as listed by the Union of Cyprus Municipalities."
       }
     ]
   },

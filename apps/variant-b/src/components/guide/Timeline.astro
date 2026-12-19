@@ -33,8 +33,8 @@ const long = (when: string) => [...when].length > 14;
           {st.days.map((d) => (
             <li class="gt__day">
               <span class="gt__dot" aria-hidden="true"></span>
-              <p class:list={['gt__when', { 'gt__when--long': long(d.when) }]}>{d.when}</p>
-              <h4 class="gt__t">{d.title}</h4>
+              <p class:list={['gt__when', { 'gt__when--long': long(d.when) }]}><Nb text={d.when} /></p>
+              <h4 class="gt__t"><Nb text={d.title} /></h4>
               <p class="gt__p"><Nb text={d.text} /></p>
             </li>
           ))}

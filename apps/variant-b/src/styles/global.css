@@ -109,8 +109,10 @@ p { text-wrap: pretty; }
 .label--latin { font-family: var(--mono); font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
 /* Keep a one-letter Hebrew prefix with the Latin word after it ("ב-WhatsApp") */
 .nobr { white-space: nowrap; }
-.kicker { display: inline-flex; align-items: center; gap: 0.7rem; font-size: var(--fs-sm); font-weight: 600; color: var(--red-ink); }
-.kicker::before { content: ""; inline-size: 2.2rem; block-size: 6px; background: var(--airmail); background-size: 36px 36px; }
+/* The air-mail mark keeps its length and sits on the middle of the first line when a long kicker
+   wraps (it used to shrink and centre between the two lines) */
+.kicker { display: inline-flex; align-items: flex-start; gap: 0.7rem; font-size: var(--fs-sm); font-weight: 600; color: var(--red-ink); }
+.kicker::before { content: ""; flex: none; inline-size: 2.2rem; block-size: 6px; margin-block-start: calc(0.81em - 3px); margin-block-start: calc(0.5lh - 3px); background: var(--airmail); background-size: 36px 36px; }
 .lead { font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-2); max-inline-size: 40rem; }
 /* LTR-isolated digits. As a grid item it would stretch and its own LTR "start" would push it
    to the far edge of an RTL cell, so it hugs the cell's inline-start instead. */
@@ -125,9 +127,13 @@ p { text-wrap: pretty; }
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.6em;
   min-block-size: 54px; padding: 0.85rem 1.55rem; border: 0; border-radius: 999px;
   background: var(--btn-bg); color: var(--btn-fg); font-weight: 650; font-size: var(--fs-md); line-height: 1.1;
-  text-decoration: none; white-space: nowrap; transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ease-out);
+  text-decoration: none; transition: background-color 0.25s, color 0.25s, transform 0.3s var(--ease-out);
+  /* A label stays on one line while it fits; a long one (hero CTAs on a 320-390px phone) wraps
+     into two even lines inside the pill instead of pushing the layout past the screen edge. */
+  max-inline-size: 100%; text-align: center; text-wrap: balance;
 }
-.btn > span { display: inline-flex; align-items: center; gap: 0.6em; }
+.btn > span { display: inline-flex; align-items: center; gap: 0.6em; min-inline-size: 0; }
+.btn .wa-dot, .btn > svg, .btn > span > svg { flex: none; }
 .btn:hover { --btn-bg: #000; }
 .btn:active { transform: scale(0.98); }
 .btn .wa-dot { inline-size: 26px; block-size: 26px; border-radius: 50%; background: var(--wa); color: var(--ink); display: grid; place-items: center; }
@@ -139,6 +145,9 @@ p { text-wrap: pretty; }
 .btn--red { --btn-bg: var(--red-ink); --btn-fg: var(--white); }
 .btn--red:hover { --btn-bg: #a91d15; }
 .btn--sm { min-block-size: 44px; padding: 0.55rem 1.05rem; font-size: var(--fs-sm); }
+/* Phones: a little less side padding and icon gap, so the longer hero labels still fit on one
+   line at 390px (iPhone) instead of wrapping by a few pixels. */
+@media (max-width: 420px) { .btn { padding-inline: 1rem; } .btn > span { gap: 0.5em; } .btn--sm { padding-inline: 0.9rem; } }
 
 .section { padding-block: clamp(4.5rem, 3rem + 6vw, 9rem); position: relative; }
 .section-head { display: grid; gap: 1.2rem; margin-block-end: clamp(2.2rem, 1.5rem + 3vw, 4.5rem); }

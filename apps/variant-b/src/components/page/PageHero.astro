@@ -5,7 +5,7 @@
  */
 import { getSite, fill, type InnerPageCopy } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
-import { localePath, type Locale, type RouteKey } from '@flywed/core/i18n';
+import { localePath, ROUTE_KEYS, type Locale, type RouteKey } from '@flywed/core/i18n';
 import Icon from '../Icon.astro';
 import Nb from '../Nb.astro';
 import { formatDate, readingMinutes } from '../../lib/page';
@@ -16,19 +16,23 @@ const U = s.pageUi;
 const H = c.hero;
 const minutes = readingMinutes(c, locale);
 const lines = [86, 64, 92, 48, 74, 58];
+/* The sheet's "No." is the page's number in the menu (the same 01-06 the header shows beside
+   each item); a page outside the menu falls back to its place in the route list. */
+const navAt = s.nav.findIndex((n) => n.page === route);
+const docNo = String(navAt >= 0 ? navAt + 1 : Math.max(1, ROUTE_KEYS.indexOf(route))).padStart(2, '0');
 ---
 <header class="ph">
   <div class="wrap ph__in">
     <nav class="crumbs" aria-label={U.breadcrumbs}>
       <ol role="list">
         <li><a href={localePath('home', locale)}>{U.home}</a></li>
-        <li><a href={localePath(route, locale)} aria-current="page">{H.crumb}</a></li>
+        <li><a href={localePath(route, locale)} aria-current="page"><Nb text={H.crumb} /></a></li>
       </ol>
     </nav>
     <div class="ph__grid">
       <div class="ph__copy">
         <p class="kicker">{H.kicker}</p>
-        <h1 class="ph__h1">{H.h1}</h1>
+        <h1 class="ph__h1"><Nb text={H.h1} /></h1>
         <p class="ph__lead"><Nb text={H.lead} /></p>
         <p class="ph__meta">
           <span>{U.updated} <time datetime={c.updated}>{formatDate(c.updated, locale)}</time></span>
@@ -37,14 +41,14 @@ const lines = [86, 64, 92, 48, 74, 58];
         </p>
         <div class="ph__cta">
           <a class="btn" href={whatsappUrl(locale, H.whatsappMessage ?? s.contact.whatsappMessage)} target="_blank" rel="noopener" data-wa>
-            <span><span class="wa-dot"><Icon name="whatsapp" /></span><Nb text={H.cta} /></span><span class="sr-only">{s.a11y.newTab}</span>
+            <span><span class="wa-dot"><Icon name="whatsapp" /></span><span><Nb text={H.cta} /></span></span><span class="sr-only">{s.a11y.newTab}</span>
           </a>
           {H.secondary && <a class="btn btn--line" href={H.secondary.href}><span>{H.secondary.label}</span></a>}
         </div>
       </div>
       <div class="ph__doc" aria-hidden="true">
         <div class="doc">
-          <p class="doc__top" lang="en"><span>FlyWed</span><span class="doc__no">No. {route.toUpperCase()}</span></p>
+          <p class="doc__top" lang="en"><span>FlyWed</span><span class="doc__no">No. {docNo}</span></p>
           <div class="doc__lines">{lines.map((w) => <span style={`--w:${w}%`}></span>)}</div>
           {H.stamp && (
             <svg class="doc__stamp" viewBox="0 0 140 140" lang="en">
@@ -65,7 +69,9 @@ const lines = [86, 64, 92, 48, 74, 58];
 <style>
   .ph { padding-block-start: calc(var(--header-h) + clamp(1.2rem, 0.8rem + 2vw, 2.6rem)); background: var(--paper); overflow-x: clip; }
   .ph__in { display: grid; gap: clamp(1.4rem, 1rem + 2vw, 2.6rem); padding-block-end: clamp(2.4rem, 1.6rem + 3vw, 4.5rem); }
-  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0; font-family: var(--mono); font-size: var(--fs-xs); color: var(--muted); }
+  /* Sans, untracked: page names are copy in any script (Hebrew and Cyrillic set in the mono stack
+     got its wide Latin spaces); same voice as the "updated" line below */
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: 0 0; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 500; letter-spacing: 0; word-spacing: normal; color: var(--muted); }
   .crumbs li { display: inline-flex; align-items: center; }
   .crumbs li + li::before { content: "/"; padding-inline: 0.6rem; color: var(--line-strong); }
   .crumbs a { display: inline-flex; align-items: center; min-block-size: 32px; text-decoration: none; }
@@ -97,7 +103,7 @@ const lines = [86, 64, 92, 48, 74, 58];
     rotate: -14deg; font-family: var(--mono); mix-blend-mode: multiply; direction: ltr;
   }
   @media (max-width: 860px) {
-    .ph__grid { grid-template-columns: 1fr; }
+    .ph__grid { grid-template-columns: minmax(0, 1fr); }
     .ph__doc { display: none; }
     .ph__cta .btn { flex: 1 1 100%; }
   }

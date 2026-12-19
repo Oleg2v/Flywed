@@ -502,6 +502,12 @@ collections:
                     label: "Текст"
                     widget: text
                     i18n: true
+                  - name: more
+                    label: "Ссылка на страницу «Регистрация в Израиле» (текст ссылки)"
+                    widget: string
+                    required: false
+                    i18n: true
+                    hint: "Показывается, когда страница опубликована на этом языке. Пусто = без ссылки."
               - name: more
                 label: "Ссылка на страницу-гид (текст ссылки)"
                 widget: string

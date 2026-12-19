@@ -3,7 +3,7 @@
  * "packages" block: every package of packages.json as a full card (price, venue, every item,
  * WhatsApp button). Each card's id is the package id: the JSON-LD offers link to /packages/#<id>.
  */
-import { getSite, getPackages, formatPrice } from '@flywed/core/content';
+import { getSite, getPackages, priceParts } from '@flywed/core/content';
 import { whatsappUrl } from '@flywed/core/contacts';
 import type { Locale } from '@flywed/core/i18n';
 import Icon from '../Icon.astro';
@@ -20,7 +20,7 @@ const L = P.labels;
       <header class="pc__h">
         <p class="pc__idx"><span class="num">{String(i + 1).padStart(2, '0')}</span><span>{p.venue}</span></p>
         <h3 class="pc__name" id={`${p.id}-name`}>{p.name}</h3>
-        <p class="pc__price"><span class="num">{formatPrice(p.priceEur, locale)}</span><span class="pc__cur">€</span><span class="pc__per">{L.perCouple}</span></p>
+        <p class:list={['pc__price', { 'pc__price--lead': priceParts(p.priceEur, locale).symbolFirst }]}>{priceParts(p.priceEur, locale).symbolFirst && <span class="pc__cur">€</span>}<span class="num">{priceParts(p.priceEur, locale).amount}</span>{!priceParts(p.priceEur, locale).symbolFirst && <span class="pc__cur">€</span>}<span class="pc__per">{L.perCouple}</span></p>
         <p class="pc__tag"><Nb text={p.tagline} /></p>
       </header>
       <ul role="list" class="pc__items">
@@ -50,6 +50,8 @@ const L = P.labels;
   .pc__price { display: flex; align-items: baseline; gap: 0.2rem; margin-block-start: 0.3rem; font-weight: 850; font-stretch: 62%; line-height: 0.9; }
   .pc__price .num { font-size: clamp(2.8rem, 2rem + 2vw, 3.8rem); letter-spacing: -0.02em; }
   .pc__cur { font-size: var(--fs-xl); }
+  /* Same sign placement as the comparison grid: a word space before a trailing "€" in Russian */
+  :global([dir="ltr"]) .pc__price:not(.pc__price--lead) { gap: 0.3rem; }
   .pc__per { margin-inline-start: 0.5rem; font-size: var(--fs-xs); font-weight: 600; font-stretch: 100%; color: var(--muted); }
   .pc__tag { font-size: var(--fs-sm); color: var(--ink-2); line-height: 1.45; margin-block-start: 0.3rem; }
   .pc__items { display: grid; align-content: start; gap: 0.1rem; padding: 0.8rem 1.2rem; }

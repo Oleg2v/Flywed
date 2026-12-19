@@ -6,7 +6,7 @@
     "keywords": [
       "marry a foreigner in Israel",
       "interfaith marriage in Israel",
-      "civil marriage in Cyprus",
+      "marriage for non-Jews in Israel",
       "Brit HaZugiut",
       "graduated procedure"
     ],
@@ -31,7 +31,7 @@
     },
     "stamp": "TWO PASSPORTS · ONE CERTIFICATE"
   },
-  "summary": "In Israel, Jewish weddings go through the Rabbinate and follow halakha (Jewish religious law), and the only civil option inside the country, Brit HaZugiut, is open only to a man and a woman who are both registered as having no religion and live in Israel. A couple where one partner is Jewish and the other is not, or where one partner is a foreign citizen, can marry in a civil ceremony abroad and register the marriage in Israel. In Cyprus the law sets no religious condition, and the town hall ceremony takes 10–15 minutes. After the wedding you register the marriage with the Population and Immigration Authority within 30 days, and status for the foreign spouse is a separate application, through the graduated procedure.",
+  "summary": "In Israel, Jewish weddings go through the Rabbinate and follow halakha (Jewish religious law), and Brit HaZugiut, a civil union inside Israel, is open only to a man and a woman who are both registered as having no religion and live in Israel. A couple where one partner is Jewish and the other is not, or where one partner is a foreign citizen, can marry in a civil ceremony abroad and register the marriage in Israel. In Cyprus the law sets no religious condition, and the town hall ceremony takes 10–15 minutes. After the wedding you register the marriage with the Population and Immigration Authority within 30 days, and status for the foreign spouse is a separate application, through the graduated procedure.",
   "facts": [
     {
       "value": "39%",
@@ -53,10 +53,10 @@
       "kicker": "Why Cyprus",
       "title": "Interfaith marriage in Israel: why couples marry in Cyprus",
       "body": [
-        "Israel has no general civil marriage. Jewish weddings are held through the Rabbinate, the state religious authority, and follow halakha, which does not allow a marriage where one partner is not Jewish. That rules out an interfaith marriage in Israel through the Rabbinate, even when both partners are Israeli citizens.",
+        "Jewish weddings in Israel are held through the Rabbinate, the state religious authority, and follow halakha, which does not allow a marriage where one partner is not Jewish. That rules out an interfaith marriage in Israel through the Rabbinate, even when both partners are Israeli citizens.",
         "There is a limited civil route inside Israel, Brit HaZugiut (a civil union under a 2010 law). It is open only to a man and a woman who are both registered in the Population Registry as having no religion, are over 18 and live in Israel. If one of you is registered as Jewish, or the foreign partner does not live in Israel, it does not apply.",
         "Cyprus works differently. Its Marriage Law 104(I)/2003 sets no religious condition, and civil marriage is open to foreigners, including citizens of countries outside the EU, and to mixed couples. The town hall’s marriage officer conducts the ceremony, which takes 10–15 minutes, and you receive the marriage certificate as soon as it ends, in English if you wish.",
-        "You then register the marriage in Israel: since the Supreme Court’s Funk-Schlesinger ruling (1963), the registrar records civil marriages held abroad on the basis of the marriage certificate. According to Israel’s Central Bureau of Statistics, Cyprus is the leading destination for couples with one Jewish partner and one from the “others” group: 39% of those who reported marrying abroad in 2022 married there."
+        "You then register the marriage in Israel: since the Supreme Court’s Funk-Schlesinger ruling (1963), the registration clerk records civil marriages held abroad on the basis of the marriage certificate. According to Israel’s Central Bureau of Statistics, Cyprus was the most common destination for couples with one Jewish partner and one from the “others” group: 39% of those who reported marrying abroad in 2022 married there."
       ]
     },
     {
@@ -65,6 +65,7 @@
       "kicker": "Comparison",
       "title": "Rabbinate, Brit HaZugiut or Cyprus: which route fits a mixed couple",
       "lead": "Who each route is open to, and what happens when one partner is not Jewish or does not live in Israel.",
+      "note": "“No religion” (hasar dat) means a person is not registered in the Population Registry as Jewish, Muslim, Druze or Christian. Sources: the Cyprus Marriage Law and Kol Zchut, Israel’s rights information site, listed at the end of the page.",
       "caption": "Comparison of a Rabbinate wedding, Brit HaZugiut and a civil marriage in Cyprus for a mixed couple or a couple with a foreign partner",
       "columns": [
         "Route",
@@ -93,15 +94,15 @@
             "Possible, and the marriage is then registered in Israel"
           ]
         }
-      ],
-      "note": "“No religion” (hasar dat) means a person is not registered in the Population Registry as Jewish, Muslim, Druze or Christian. Sources: the Cyprus Marriage Law and Kol Zchut, listed at the end of the page."
+      ]
     },
     {
       "type": "checklist",
       "id": "documents",
       "kicker": "Two passports",
-      "title": "How to marry a foreigner in Israel: the documents for Cyprus",
+      "title": "How to marry a foreigner in Israel: what each of you brings",
       "lead": "Each of you brings your own set of papers: the foreign partner from their home country, the Israeli partner from the Population Registry. The town hall in Cyprus accepts documents in English or Greek, issued within the last three months.",
+      "note": "This short list is based on the requirements of Paphos and Nicosia municipalities. For the foreign partner the requirements vary by country and by town hall, so we check the list with you for their country before you set a date.",
       "groups": [
         {
           "title": "The foreign partner",
@@ -110,23 +111,12 @@
               "text": "Valid passport"
             },
             {
-              "text": "Certificate of Marital Status from their home country",
-              "note": "Issued within the last three months"
-            },
-            {
-              "text": "Birth certificate"
+              "text": "Certificate of Marital Status and birth certificate from their home country",
+              "note": "Usually with an apostille and an official English translation; documents from EU countries are usually exempt from the apostille"
             },
             {
               "text": "Divorce decree or death certificate of a former spouse",
               "note": "Only if previously married"
-            },
-            {
-              "text": "Name change documents",
-              "note": "If the name has changed; some town halls ask for them"
-            },
-            {
-              "text": "An apostille and an official English translation for each document",
-              "note": "Documents from EU countries are usually exempt from the apostille"
             }
           ]
         },
@@ -137,23 +127,12 @@
               "text": "Valid passport"
             },
             {
-              "text": "Tamtzit rishum with an apostille",
-              "note": "An extract from the Population Registry showing your marital status"
-            },
-            {
-              "text": "A notarised English translation of the extract, with an apostille"
-            },
-            {
-              "text": "Copy of the birth certificate"
-            },
-            {
-              "text": "Divorce decree or death certificate, with a translation and an apostille",
-              "note": "Only if previously married"
+              "text": "Tamtsit rishum (the Population Registry extract) and its notarised English translation",
+              "note": "Each with an apostille, plus a copy of the birth certificate"
             }
           ]
         }
-      ],
-      "note": "This list is based on the requirements of Paphos and Nicosia municipalities. For the foreign partner the requirements vary by country and by town hall, so we check the list with you for their country before you set a date."
+      ]
     },
     {
       "type": "photo",
@@ -167,19 +146,19 @@
       "lead": "Registering the marriage and getting status in Israel are two separate things. If you are both Israeli citizens, registering the marriage is all you need. If one of you is a foreign citizen, a separate status process starts after the registration.",
       "items": [
         {
-          "when": "On the wedding day",
           "title": "Marriage certificate and apostille",
-          "text": "The certificate is issued right after the ceremony, and you can receive it in English. It needs a Cypriot apostille, which we arrange."
+          "text": "The certificate is issued right after the ceremony, and you can receive it in English. It needs a Cyprus apostille, which we arrange.",
+          "when": "On the wedding day"
         },
         {
-          "when": "Within 30 days",
           "title": "Registering the marriage in Israel",
-          "text": "You report the marriage at an office of the Population and Immigration Authority (part of the Ministry of Interior, Misrad HaPnim), with the Israeli ID card (teudat zehut), the original marriage certificate and the apostille. A certificate in English is accepted without a Hebrew translation. The foreign partner also brings a document showing their marital status before the wedding, with an apostille and a translation. The service is free; if one of you is not an Israeli citizen, ask the office in advance which of you needs to come."
+          "text": "You report the marriage at an office of the Population and Immigration Authority (part of the Ministry of Interior, Misrad HaPnim), with the Israeli ID card (teudat zehut), the original marriage certificate and the apostille. A certificate in English is accepted without a Hebrew translation. The foreign partner also brings a document showing their marital status before the wedding, with an apostille and a translation. The service is free; if one of you is not an Israeli citizen, ask the office in advance which of you needs to come.",
+          "when": "Within 30 days"
         },
         {
-          "when": "After registration",
           "title": "Status for the foreign spouse: the graduated procedure",
-          "text": "Being registered as married does not give the foreign spouse status in Israel. Status is a separate application to the Population and Immigration Authority, through the graduated procedure (halich medurag): a temporary visa while the application is reviewed, then temporary status renewed every year for several years. At the end, if all the conditions are met, the foreign spouse can apply for citizenship."
+          "text": "Being registered as married does not give the foreign spouse status in Israel. Status is a separate application to the Population and Immigration Authority, through the graduated procedure (halich medurag): a temporary visa while the application is reviewed, then temporary status renewed every year for several years. At the end, if all the conditions are met, the foreign spouse can apply for citizenship.",
+          "when": "After registration"
         }
       ]
     },
@@ -192,66 +171,66 @@
       "type": "sources",
       "id": "sources",
       "kicker": "Sources",
-      "title": "Official sources",
+      "title": "Official sources on marrying a foreign citizen",
       "items": [
         {
-          "publisher": "CyLaw",
           "label": "Marriage Law 104(I)/2003 (in Greek)",
           "url": "https://www.cylaw.org/nomoi/enop/non-ind/2003_1_104/full.html",
+          "publisher": "CyLaw",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Nicosia Municipality",
           "label": "Civil marriages",
           "url": "https://www.nicosia.org.cy/en-GB/municipality/civil-marriages/",
+          "publisher": "Nicosia Municipality",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Paphos Municipality",
           "label": "Required documents guide 2026 (PDF)",
           "url": "https://pafos.org.cy/wp-content/uploads/2026/10/Required-documents-guide-2026.pdf",
+          "publisher": "Paphos Municipality",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Visit Cyprus",
           "label": "Civil Union Law 184(I)/2015 (PDF)",
           "url": "https://www.visitcyprus.com/files/weddings/2015_1_184_EN_FINAL.pdf",
+          "publisher": "Visit Cyprus",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "gov.il, Population and Immigration Authority",
           "label": "Change of personal status (in Hebrew)",
           "url": "https://www.gov.il/he/service/change_personal_status",
+          "publisher": "gov.il, Population and Immigration Authority",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Population and Immigration Authority",
           "label": "Procedure 5.2.0008: status for a foreign spouse married to an Israeli citizen (PDF, in Hebrew)",
           "url": "https://www.gov.il/BlobFolder/policy/status_foreigner_married_to_israeli_procedure/he/5.2.0008.pdf",
+          "publisher": "Population and Immigration Authority",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Embassy of Israel in Cyprus",
           "label": "Registering a marriage at the embassy (in Hebrew)",
           "url": "https://embassies.gov.il/cyprus/he/services/israeli-citizens/hwdh-l-synwy-mzb-ysy-nyswym-gyrwsym",
+          "publisher": "Embassy of Israel in Cyprus",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Kol Zchut",
           "label": "Registering civil marriages held outside Israel (in Hebrew)",
           "url": "https://www.kolzchut.org.il/he/רישום_נישואים_אזרחיים_שנערכו_מחוץ_לישראל",
+          "publisher": "Kol Zchut",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Kol Zchut",
           "label": "Brit HaZugiut for people without religion (in Hebrew)",
           "url": "https://www.kolzchut.org.il/he/ברית_זוגיות_לחסרי_דת",
+          "publisher": "Kol Zchut",
           "checked": "2026-12-08"
         },
         {
-          "publisher": "Israel Central Bureau of Statistics",
           "label": "Marriages of Israelis abroad, 2022 data (PDF, in Hebrew)",
           "url": "https://www.cbs.gov.il/he/mediarelease/DocLib/2024/253/11_24_253b.pdf",
+          "publisher": "Israel Central Bureau of Statistics",
           "checked": "2026-12-08"
         }
       ]
@@ -284,7 +263,7 @@
       {
         "id": "language",
         "q": "My partner doesn’t speak Hebrew. What language is the ceremony in?",
-        "a": "The official part is held in English, before the town hall’s marriage officer, and takes 10 to 15 minutes. You can receive the marriage certificate in English. If needed, we can also support you in Russian."
+        "a": "The official part is held in English, is led by the town hall’s marriage officer and takes 10–15 minutes. You can receive the marriage certificate in English. If needed, we can also support you in Russian."
       },
       {
         "id": "brit-hazugiut",
@@ -299,7 +278,7 @@
       {
         "id": "which-package",
         "q": "Which package suits a couple with different citizenships?",
-        "a": "Every package includes the same official part: the town hall fees, the marriage certificate with an apostille, a coordinator who accompanies you, and transfers. The Town hall registration package, which covers only the official part, is a common choice for couples with different citizenships; the other packages add a ceremony, photography and styling."
+        "a": "Every package includes the same official part: the town hall fees, the marriage certificate with an apostille, a coordinator who accompanies you, and transfers. The “Town hall registration” package, which covers only the official part, is a common choice for couples with different citizenships; the other packages add a ceremony, photography and styling."
       }
     ]
   },

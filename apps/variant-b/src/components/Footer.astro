@@ -54,7 +54,7 @@ const links = [...s.nav, ...F.links]
   .ft__col ul { display: grid; gap: 0.2rem; }
   .ft__col a { display: inline-flex; flex-wrap: wrap; gap: 0.4rem; align-items: baseline; padding-block: 0.4rem; text-decoration: none; }
   .ft__col a:hover, .ft__col a[aria-current] { text-decoration: underline; }
-  .ft__ls { margin-block-start: 1.2rem; margin-inline-start: -0.35rem; }
+  .ft__brand :global(.ft__ls) { margin-block-start: 1.2rem; margin-inline-start: -0.35rem; }
   .ft__col .num { color: var(--on-night-muted); font-size: var(--fs-sm); }
   .ft__disc { margin-block-start: 2.5rem; font-size: var(--fs-xs); color: var(--on-night-muted); max-inline-size: 60rem; }
   .ft__bottom { display: flex; justify-content: space-between; gap: 1rem; margin-block-start: 1.5rem; padding-block-start: 1.2rem; border-block-start: 1px solid rgb(255 255 255 / 0.14); font-size: var(--fs-sm); color: var(--on-night-muted); }

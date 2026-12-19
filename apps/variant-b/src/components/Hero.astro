@@ -78,7 +78,7 @@ const ppLocal = B.stage.passport.trim().toUpperCase() === 'PASSPORT' ? '' : B.st
             <li class="steps__i" data-step={i}>
               <span class="steps__k num">{String(i + 1).padStart(2, '0')}</span>
               <span class="steps__t">{l.title}</span>
-              <span class="steps__s">{l.text}</span>
+              <span class="steps__s"><Nb text={l.text} /></span>
             </li>
           ))}
         </ol>

@@ -42,7 +42,9 @@ const pageLang = LOCALES[locale].htmlLang;
   .cta__band { block-size: 14px; }
   .cta__in { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 3rem); padding-block-start: clamp(4rem, 3rem + 5vw, 8rem); }
   .cta__h2 { font-size: var(--fs-xl); font-stretch: 80%; font-weight: 700; color: var(--on-night-muted); letter-spacing: 0; }
-  .cta__display { display: grid; font-weight: 850; font-stretch: 62%; font-size: var(--fs-display); line-height: 0.86; letter-spacing: -0.02em; }
+  /* 14.5vw caps it on the narrowest phones only (below ~380px), so the longest word of a line
+     ("свидетельство.") stays inside a 320px screen */
+  .cta__display { display: grid; font-weight: 850; font-stretch: 62%; font-size: min(var(--fs-display), 14.5vw); line-height: 0.86; letter-spacing: -0.02em; }
   .cta__line { display: block; }
   .cta__line.is-last { color: var(--marker); }
   .cta__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.2rem 3rem; align-items: center; border-block-start: 1px solid rgb(255 255 255 / 0.22); padding-block-start: clamp(1.5rem, 1rem + 2vw, 2.5rem); }
@@ -54,7 +56,7 @@ const pageLang = LOCALES[locale].htmlLang;
   .cta__ig:hover span:first-of-type { text-decoration: underline; }
   .cta__handle { font-family: var(--mono); font-size: var(--fs-sm); color: var(--on-night-muted); }
   @media (max-width: 860px) {
-    .cta__row { grid-template-columns: 1fr; }
+    .cta__row { grid-template-columns: minmax(0, 1fr); }
     .cta__btns .btn { flex: 1 1 100%; }
   }
 </style>

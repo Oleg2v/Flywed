@@ -244,6 +244,23 @@ export function formatPrice(value: number, locale: Locale): string {
   return new Intl.NumberFormat(LOCALES[locale].intl, { maximumFractionDigits: 0 }).format(value);
 }
 
+/** A euro price split for display, in the locale's own order: the amount (formatPrice) and the
+ *  sign, with `symbolFirst` true where the sign leads ("€500" in English) and false where it
+ *  follows ("500 €" in Hebrew and Russian). The order comes from Intl, so every component that
+ *  shows a price places the sign the same way. */
+export function priceParts(value: number, locale: Locale): { amount: string; symbol: string; symbolFirst: boolean } {
+  const parts = new Intl.NumberFormat(LOCALES[locale].intl, { style: 'currency', currency: 'EUR', maximumFractionDigits: 0, minimumFractionDigits: 0 }).formatToParts(value);
+  const cur = parts.findIndex((p) => p.type === 'currency');
+  const num = parts.findIndex((p) => p.type === 'integer');
+  return { amount: formatPrice(value, locale), symbol: '€', symbolFirst: cur >= 0 && num >= 0 && cur < num };
+}
+
+/** A euro price as text: "500 €" (he, ru, with a no-break space) or "€500" (en). */
+export function formatEur(value: number, locale: Locale): string {
+  const p = priceParts(value, locale);
+  return p.symbolFirst ? `${p.symbol}${p.amount}` : `${p.amount}\u00a0${p.symbol}`;
+}
+
 export interface LocalizedPackage {
   id: string;
   priceEur: number;

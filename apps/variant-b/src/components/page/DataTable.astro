@@ -15,12 +15,12 @@ const isFigure = (cell: string) => cell.length <= 16 && /\d/.test(cell);
   <table class="dt__t">
     <caption class="sr-only">{block.caption}</caption>
     <thead>
-      <tr><th scope="col">{first}</th>{rest.map((c) => <th scope="col">{c}</th>)}</tr>
+      <tr><th scope="col"><Nb text={first} /></th>{rest.map((c) => <th scope="col"><Nb text={c} /></th>)}</tr>
     </thead>
     <tbody>
       {block.rows.map((r) => (
         <tr>
-          <th scope="row">{r.cells[0]}</th>
+          <th scope="row"><Nb text={r.cells[0]} /></th>
           {r.cells.slice(1).map((cell, i) => <td data-label={rest[i]} class:list={{ 'dt__fig': isFigure(cell) }}><Nb text={cell} /></td>)}
         </tr>
       ))}

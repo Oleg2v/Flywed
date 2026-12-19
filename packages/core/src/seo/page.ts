@@ -12,6 +12,7 @@
 import { LOCALES, type Locale } from '../i18n/locales.ts';
 import { DEFAULT_LOCALE } from '../config/site.ts';
 import { ROUTES, ROUTE_FILES, absoluteUrl, localePath, siteLocales, publishedRoutes, isIndexable, type RouteKey } from '../i18n/routes.ts';
+import { ltrRanges } from '../i18n/bidi.ts';
 import { getSite, getHome, getInnerPage, getPackages, type InnerPageKey, type InnerPageCopy, type BlockOf } from '../content/index.ts';
 import {
   orgRefNode, websiteRefNode, webPageNode, breadcrumbNode, serviceNode, simpleServiceNode, articleNode, faqNode, graph, ids,
@@ -142,7 +143,8 @@ export function siteLlmsTxt(variantLabel: string): string {
         .filter((k) => isIndexable(k, l))
         .map((k) => {
           const card = pageCard(k, l);
-          return `- [${card.title}](${absoluteUrl(localePath(k, l))}): ${card.description}`;
+          // number ranges of a right-to-left language stay left to right (i18n/bidi.ts); other languages unchanged
+          return ltrRanges(`- [${card.title}](${absoluteUrl(localePath(k, l))}): ${card.description}`, l);
         });
       return `**${LOCALES[l].nativeName} (${LOCALES[l].englishName})**\n\n${lines.join('\n')}`;
     })

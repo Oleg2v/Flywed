@@ -27,6 +27,9 @@ const ADMIN = join(DIST, 'admin');
 
 // ── Reading a built page ──────────────────────────────────────────────────────────────────────────
 
+/** Text without bidi control marks (LRM, RLM, isolates): invisible, not counted. */
+const unmark = (s) => s.replace(/[\u200e\u200f\u2066-\u2069]/g, '');
+
 function firstMatch(html, re) {
   const m = html.match(re);
   return m ? m[1] : null;
@@ -71,8 +74,10 @@ function analyze(page) {
     ...page,
     lang: htmlAttrs.lang ?? '',
     dir: htmlAttrs.dir ?? '',
-    title: textOf(firstMatch(head, /<title\b[^>]*>([\s\S]*?)<\/title>/i) ?? ''),
-    description: decode(meta('name', 'description') ?? '').trim(),
+    // Without the invisible direction marks that keep Hebrew number ranges left to right (core i18n/bidi.ts):
+    // lengths and keyword checks count what readers see, as the editor's own checks do.
+    title: unmark(textOf(firstMatch(head, /<title\b[^>]*>([\s\S]*?)<\/title>/i) ?? '')),
+    description: unmark(decode(meta('name', 'description') ?? '').trim()),
     noindex: /noindex/.test(robots),
     canonical: links.find((l) => relHas(l, 'canonical'))?.href ?? '',
     alternates: links.filter((l) => relHas(l, 'alternate') && l.hreflang).map((l) => ({ hreflang: l.hreflang, href: l.href })),

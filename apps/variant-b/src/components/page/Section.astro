@@ -6,8 +6,8 @@ const { id, n, kicker, title, lead, class: cls } = Astro.props;
 ---
 <section class:list={['ps', cls]} id={id} aria-labelledby={`${id}-t`}>
   <header class="ps__head">
-    <p class="ps__row"><span class="ps__n num">§{n}</span>{kicker && <span class="ps__k">{kicker}</span>}</p>
-    <h2 class="ps__h2" id={`${id}-t`}>{title}</h2>
+    <p class="ps__row"><span class="ps__n num">§{n}</span>{kicker && <span class="ps__k"><Nb text={kicker} /></span>}</p>
+    <h2 class="ps__h2" id={`${id}-t`}><Nb text={title} /></h2>
     {lead && <p class="ps__lead"><Nb text={lead} /></p>}
   </header>
   <div class="ps__body"><slot /></div>

@@ -60,7 +60,8 @@ export const homeSchema = z.strictObject({
       days: list(z.strictObject({ when: text(), what: text() })),
       note: text(),
     }),
-    after: z.strictObject({ kicker: opt(text()), title: text(), text: text() }),
+    /** "back in Israel" box; `more` links to the registration page (shown once it is published) */
+    after: z.strictObject({ kicker: opt(text()), title: text(), text: text(), more: opt(text()) }),
     /** link to the full guide page (shown once that page is published) */
     more: opt(text()),
   }),

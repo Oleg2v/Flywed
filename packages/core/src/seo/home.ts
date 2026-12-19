@@ -6,6 +6,7 @@ import { SITE_URL, BRAND } from '../config/site.ts';
 import { WHATSAPP_NUMBERS, INSTAGRAM, formatPhone, whatsappUrl } from '../config/contacts.ts';
 import { LOCALES, type Locale } from '../i18n/locales.ts';
 import { absoluteUrl, localePath, siteLocales } from '../i18n/routes.ts';
+import { ltrRanges } from '../i18n/bidi.ts';
 import { getHome, getPackages, formatPrice, resolveOgImage, HOME_SECTIONS } from '../content/index.ts';
 import { organizationNode, websiteNode, webPageNode, serviceNode, simpleServiceNode, faqNode, graph, ids } from './schema.ts';
 import { llmsTxt, type LlmsSection } from './endpoints.ts';
@@ -70,7 +71,9 @@ export function homeJsonLd(locale: Locale, opts: HomeJsonLdOptions) {
 
 /**
  * llms.txt from the homepage copy. `pages` replaces the default "Pages" list (homepage anchors)
- * with a list of real pages (see siteLlmsTxt in page.ts).
+ * with a list of real pages (see siteLlmsTxt in page.ts); the caller prepares its text, number ranges
+ * included (ltrRanges per language). Everything else is in `locale`, so its number ranges are kept
+ * left to right here (i18n/bidi.ts).
  */
 export function homeLlmsTxt(locale: Locale, variantLabel: string, opts: { pages?: string; extraSections?: LlmsSection[] } = {}): string {
   const h = getHome(locale);
@@ -80,29 +83,33 @@ export function homeLlmsTxt(locale: Locale, variantLabel: string, opts: { pages?
   const priceRange = `${formatPrice(Math.min(...prices), locale)}–${formatPrice(Math.max(...prices), locale)}`;
   const pk = pks.packages.map((p) => `- **${p.name} — ${formatPrice(p.priceEur, locale)} €**: ${p.items.map((i) => i.text).join('; ')}.`).join('\n');
   const faq = h.faq.items.map((f) => `### ${f.q}\n${f.a}`).join('\n\n');
+  const t = (text: string) => ltrRanges(text, locale);
+  const content: LlmsSection[] = [
+    { title: 'עובדות מרכזיות (Key facts)', body: h.facts.items.map((f) => `- ${f.value}: ${f.label}`).join('\n') + '\n' + h.stats.map((s) => `- ${s.value} ${s.label}`).join('\n') },
+    { title: 'איך זה עובד (How it works)', body: h.how.steps.map((s, i) => `${i + 1}. **${s.title}** — ${s.text}`).join('\n') + `\n\n**${h.how.after.title}:** ${h.how.after.text}` },
+    { title: 'חבילות ומחירים (Packages and prices)', body: `${h.packages.intro}\n\n${pk}\n\n${pks.note}` },
+    {
+      title: `${h.chuppah.h2} (Jewish wedding with a rabbi)`,
+      body: `${h.chuppah.lead}\n\n${h.chuppah.points.map((p) => `- **${p.title}**: ${p.text}`).join('\n')}\n\n${h.chuppah.note}`,
+    },
+    { title: 'שאלות נפוצות (FAQ)', body: faq },
+    ...(opts.extraSections ?? []),
+  ];
   return llmsTxt({
-    title: `${BRAND.name} — ${h.hero.h1}`,
-    summary: h.summary,
+    title: t(`${BRAND.name} — ${h.hero.h1}`),
+    summary: t(h.summary),
     intro: `Website: ${url} (${variantLabel}). Language of this content: ${LOCALES[locale].englishName}. Prices in EUR per couple, updated December 2026.`,
     sections: [
-      { title: 'עובדות מרכזיות (Key facts)', body: h.facts.items.map((f) => `- ${f.value}: ${f.label}`).join('\n') + '\n' + h.stats.map((s) => `- ${s.value} ${s.label}`).join('\n') },
-      { title: 'איך זה עובד (How it works)', body: h.how.steps.map((s, i) => `${i + 1}. **${s.title}** — ${s.text}`).join('\n') + `\n\n**${h.how.after.title}:** ${h.how.after.text}` },
-      { title: 'חבילות ומחירים (Packages and prices)', body: `${h.packages.intro}\n\n${pk}\n\n${pks.note}` },
-      {
-        title: `${h.chuppah.h2} (Jewish wedding with a rabbi)`,
-        body: `${h.chuppah.lead}\n\n${h.chuppah.points.map((p) => `- **${p.title}**: ${p.text}`).join('\n')}\n\n${h.chuppah.note}`,
-      },
-      { title: 'שאלות נפוצות (FAQ)', body: faq },
-      ...(opts.extraSections ?? []),
+      ...content.map((s) => ({ title: t(s.title), body: t(s.body) })),
       {
         title: 'עמודים (Pages)',
-        body: opts.pages ?? [
+        body: opts.pages ?? t([
           `- [${h.hero.h1}](${url}): ${h.seo.description}`,
           `- [${h.packages.h2}](${url}#${HOME_SECTIONS.packages}): ${priceRange} € per couple, municipality fees and apostilled certificate included`,
           `- [${h.how.h2}](${url}#${HOME_SECTIONS.how}): from the first WhatsApp message to registration at the Population Authority`,
           `- [${h.chuppah.h2}](${url}#${HOME_SECTIONS.chuppah}): Jewish religious wedding in Cyprus, chuppah and kiddushin with a rabbi`,
           `- [${h.faq.h2}](${url}#${HOME_SECTIONS.faq}): recognition in Israel, documents, apostille, costs`,
-        ].join('\n'),
+        ].join('\n')),
       },
       {
         title: 'יצירת קשר (Contact)',

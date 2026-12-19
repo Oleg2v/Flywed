@@ -5,7 +5,7 @@
  */
 export {
   getSite, getHome, getPageCopy, getInnerPage, getPackages, getPhoto, getPhotoAlts, photoAlt, getReviews,
-  formatPrice, resolveOgImage, isPhotoKey, hasContent, contentLocales, validateContent,
+  formatPrice, priceParts, formatEur, resolveOgImage, isPhotoKey, hasContent, contentLocales, validateContent,
   ContentError, CONTENT_DIR,
   type PageCopy, type LocalizedPackage, type PackagesCopy, type CompareRow, type CompareCell, type Photo, type OgImage,
 } from './loader.ts';

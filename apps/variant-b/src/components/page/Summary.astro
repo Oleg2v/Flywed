@@ -11,7 +11,7 @@ const { label, page: c } = Astro.props;
     {c.summary && <p class="sum__p"><Nb text={c.summary} /></p>}
     {c.facts.length > 0 && (
       <dl class="sum__facts">
-        {c.facts.map((f) => <div class="sum__f"><dt>{f.label}</dt><dd class="num">{f.value}</dd></div>)}
+        {c.facts.map((f) => <div class="sum__f"><dt><Nb text={f.label} /></dt><dd><Nb text={f.value} /></dd></div>)}
       </dl>
     )}
   </section>
@@ -27,7 +27,8 @@ const { label, page: c } = Astro.props;
   .sum__f:first-child { padding-inline-start: 0; }
   .sum__f + .sum__f { border-inline-start: 1px solid var(--line); }
   .sum__f dt { font-size: var(--fs-sm); color: var(--ink-2); }
-  .sum__f dd { margin: 0; align-self: flex-start; font-weight: 850; font-stretch: 64%; font-size: clamp(1.9rem, 1.3rem + 1.8vw, 3rem); line-height: 0.95; }
+  /* In the page's direction (a Hebrew "30 יום" reads 30 first); Nb keeps "2–3" low-to-high */
+  .sum__f dd { margin: 0; align-self: flex-start; font-variant-numeric: tabular-nums lining-nums; font-weight: 850; font-stretch: 64%; font-size: clamp(1.9rem, 1.3rem + 1.8vw, 3rem); line-height: 0.95; }
   @media (max-width: 640px) {
     .sum__facts { grid-template-columns: 1fr; }
     .sum__f { padding-inline: 0; padding-block: 0.9rem; }

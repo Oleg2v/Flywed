@@ -5,15 +5,38 @@
  * keeps "€" on the line of its amount ("2,000 €"), and isolates law numbers ("104(I)/2003")
  * as LTR so RTL text does not reorder them. In Russian copy it keeps one-letter words
  * ("с", "в", "и") with the next word and never starts a line with a spaced dash.
+ * Number ranges with an en dash ("10–15", "500–2,000", "8:00–14:30") stay on one line and read
+ * low-to-high in Hebrew too (an en dash between digits is bidi-neutral, so RTL text would show
+ * "15–10"): each range is an LTR isolate. The pattern is shared with the plain-text outputs
+ * (title, meta, JSON-LD, llms.txt), see packages/core/src/i18n/bidi.ts.
+ * Arrows "→" / "←" are drawn as the site's arrow icon: the text fonts have no arrow glyph
+ * (they would fall back to Arial); the character stays for screen readers and copying.
  */
+import { NUMBER_RANGE_SOURCE, isNumberRange } from '@flywed/core/i18n';
 interface Props { text: string }
 const { text } = Astro.props;
 const LAW = /^\d+\([A-Za-z0-9]+\)(?:\/\d+)?$/;
+const ARROW = /^[←→]$/;
+const SPLIT = new RegExp(`((?<![\\p{L}\\p{N}])[בהוכלמש]-[A-Za-z][A-Za-z0-9]*|(?<![\\p{L}\\p{N}])\\d+\\([A-Za-z0-9]+\\)(?:\\/\\d+)?|${NUMBER_RANGE_SOURCE}|[←→])`, 'u');
 const parts = text
   .replace(/(\d) €/g, '$1\u00a0€')
   // Russian: a one-letter word ("в", "с", "и") stays with the next word, and a spaced dash stays on the line of the word before it
   .replace(/(?<![\p{L}\p{N}])(\p{Script=Cyrillic}) (?=\S)/gu, '$1\u00a0')
   .replace(/(?<=\p{Script=Cyrillic}[,.)]?) (?=— )/gu, '\u00a0')
-  .split(/((?<![\p{L}\p{N}])[בהוכלמש]-[A-Za-z][A-Za-z0-9]*|(?<![\p{L}\p{N}])\d+\([A-Za-z0-9]+\)(?:\/\d+)?)/u);
+  .split(SPLIT);
 ---
-{parts.map((p, i) => (i % 2 ? (LAW.test(p) ? <span dir="ltr">{p}</span> : <span class="nobr">{p}</span>) : p))}
+{parts.map((p, i) => {
+  if (i % 2 === 0) return p;
+  if (LAW.test(p)) return <span dir="ltr">{p}</span>;
+  if (ARROW.test(p)) return <span class="nb-arw"><svg class:list={['nb-arw__i', { 'nb-arw__i--r': p === '→' }]} viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m6-6-6 6 6 6" /></svg><span class="sr-only">{p}</span></span>;
+  if (isNumberRange(p)) return <span class="nobr" dir="ltr">{p}</span>;
+  return <span class="nobr">{p}</span>;
+})}
+
+<style>
+  .nb-arw { display: inline-block; white-space: nowrap; }
+  .nb-arw__i { display: inline-block; inline-size: 1em; block-size: 1em; vertical-align: -0.14em; }
+  /* The path points left ("←"); "→" is the same icon mirrored. Never follows the page direction:
+     the character in the copy already says which way it points. */
+  .nb-arw__i--r { scale: -1 1; }
+</style>

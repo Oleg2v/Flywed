@@ -4,6 +4,7 @@
       "id": "registration",
       "priceEur": 500,
       "apostille": true,
+      "featured": false,
       "name": "Town hall registration",
       "tagline": "The official part, with no extras. A common choice for couples of different citizenships.",
       "venue": "A town hall in Cyprus",
@@ -21,7 +22,7 @@
           "key": "coordinator"
         },
         {
-          "text": "Transfer: hotel → town hall → hotel",
+          "text": "Transfer from the hotel to the town hall and back",
           "key": "transfer"
         },
         {
@@ -34,6 +35,7 @@
       "id": "town-hall-ceremony",
       "priceEur": 900,
       "apostille": true,
+      "featured": false,
       "name": "Town hall ceremony",
       "tagline": "Official registration that feels like a wedding: decor, a photographer and champagne.",
       "venue": "Town hall ceremony room",
@@ -47,7 +49,7 @@
           "key": "apostille"
         },
         {
-          "text": "A coordinator by your side, including the trip to the town hall to approve your documents on the ceremony day",
+          "text": "A coordinator by your side, including the visit to the town hall to have your documents approved on the ceremony day",
           "key": "coordinator"
         },
         {
@@ -76,6 +78,7 @@
       "id": "aphrodite-gardens",
       "priceEur": 1200,
       "apostille": true,
+      "featured": false,
       "name": "Aphrodite Gardens",
       "tagline": "An official ceremony in Aphrodite Gardens, with a bouquet, make-up and hair. One of our most requested packages.",
       "venue": "Aphrodite Gardens",
@@ -126,6 +129,7 @@
       "id": "seaside-ceremony",
       "priceEur": 1550,
       "apostille": true,
+      "featured": false,
       "name": "Seaside ceremony",
       "tagline": "Official registration and a romantic ceremony at the water’s edge, in the afternoon.",
       "venue": "By the sea",
@@ -172,6 +176,7 @@
       "id": "all-inclusive",
       "priceEur": 2000,
       "apostille": true,
+      "featured": false,
       "name": "All-inclusive by the sea",
       "tagline": "A complete wedding with nothing to think about: a beach ceremony, three hours of photography, wedding cake and seasonal fruit.",
       "venue": "By the sea",
@@ -439,7 +444,7 @@
     "items": [
       "Flights",
       "Hotel",
-      "Documents from Israel (registry extract, translation and apostille)"
+      "Documents from Israel (Population Registry extract, its translation and the apostilles)"
     ]
   },
   "extras": {

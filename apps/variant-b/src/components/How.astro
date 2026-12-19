@@ -30,12 +30,13 @@ const T = h.how.timeline;
 
     <div class="how__bottom">
       <div class="how__plan">
-        <h3 class="how__plan-title"><span class="label">{T.kicker}</span> {T.title}</h3>
+        <p class="label how__plan-k">{T.kicker}</p>
+        <h3 class="how__plan-title">{T.title}</h3>
         <table class="how__table">
           <caption class="sr-only">{T.kicker}</caption>
           <tbody>
             {T.days.map((d) => (
-              <tr><th scope="row">{d.when}</th><td>{d.what}</td></tr>
+              <tr><th scope="row"><Nb text={d.when} /></th><td><Nb text={d.what} /></td></tr>
             ))}
           </tbody>
         </table>
@@ -45,6 +46,7 @@ const T = h.how.timeline;
         {h.how.after.kicker && <p class="label label--latin how__after-k" lang="en">{h.how.after.kicker}</p>}
         <h3 id="how-after" class="how__after-t">{h.how.after.title}</h3>
         <p><Nb text={h.how.after.text} /></p>
+        <MoreLink locale={locale} page="registration" label={h.how.after.more} class="how__after-more" />
       </aside>
     </div>
     <MoreLink locale={locale} page="guide" label={h.how.more} />
@@ -65,8 +67,8 @@ const T = h.how.timeline;
 
   .how__bottom { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: clamp(1.5rem, 3vw, 3rem); margin-block-start: clamp(3rem, 2rem + 4vw, 6rem); }
   .how__plan { background: var(--white); padding: clamp(1.4rem, 1rem + 2vw, 2.6rem); box-shadow: 0 0 0 1px var(--line); }
-  .how__plan-title { display: grid; gap: 0.6rem; font-size: var(--fs-xl); font-stretch: 72%; margin-block-end: 1.2rem; }
-  .how__plan-title .label { font-size: var(--fs-sm); color: var(--red-ink); }
+  .how__plan-k { font-size: var(--fs-sm); color: var(--red-ink); margin-block-end: 0.6rem; }
+  .how__plan-title { font-size: var(--fs-xl); font-stretch: 72%; margin-block-end: 1.2rem; }
   .how__table { inline-size: 100%; border-collapse: collapse; }
   .how__table th, .how__table td { text-align: start; padding: 0.8rem 0; border-block-start: 1px solid var(--line); vertical-align: baseline; }
   .how__table th { font-size: var(--fs-sm); font-weight: 600; font-variant-numeric: tabular-nums lining-nums; color: var(--muted); inline-size: 34%; padding-inline-end: 1rem; }
@@ -75,6 +77,9 @@ const T = h.how.timeline;
   /* Sized to its own content (no stretch to the timeline's height, which left a block of empty
      blue); on desktop it stays in view beside the timeline while that scrolls past. */
   .how__after { align-self: start; background: var(--blue); color: var(--white); padding: clamp(1.4rem, 1rem + 2vw, 2.6rem); display: grid; gap: 0.9rem; align-content: start; position: relative; overflow: hidden; }
+  .how__after :global(.how__after-more) { margin-block-start: 0.4rem; }
+  .how__after :global(.how__after-more .more__a) { color: var(--white); text-decoration-color: var(--marker); }
+  .how__after :global(.how__after-more .more__a:focus-visible) { outline-color: var(--marker); }
   @media (min-width: 981px) {
     .how__after { position: sticky; inset-block-start: calc(var(--header-h) + 2rem); }
   }

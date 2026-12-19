@@ -104,8 +104,10 @@ const navSize = navChars > 72 ? 'hd--long' : navChars > 50 ? 'hd--mid' : null;
   .mnav__list a { display: flex; align-items: baseline; gap: 0.8rem; padding-block: 0.65rem; font-size: var(--fs-xl); font-weight: 800; font-stretch: 72%; text-decoration: none; border-block-end: 1px solid var(--line); }
   .mnav__list a[aria-current] { text-decoration: underline; text-decoration-color: var(--red-ink); text-decoration-thickness: 3px; text-underline-offset: 8px; }
   .mnav__list .num { font-family: var(--mono); font-size: var(--fs-xs); font-weight: 500; color: var(--red-ink); }
-  .mnav__ls { margin-block-end: 0.8rem; }
-  .mnav__ls :global(.ls__a) { font-size: 0.95rem; min-inline-size: 48px; }
+  /* The switcher is its own component: its root carries LangSwitch's scope, so it is reached
+     through :global() from an element of this one. */
+  .mnav :global(.mnav__ls) { margin-block-end: 0.8rem; }
+  .mnav :global(.mnav__ls .ls__a) { font-size: 0.95rem; min-inline-size: 48px; }
   .mnav__c { display: grid; gap: 0.6rem; padding-block: 0.5rem 1.6rem; }
   .mnav__ph { color: var(--muted); text-align: center; }
   @media (max-width: 1180px) {
@@ -123,6 +125,12 @@ const navSize = navChars > 72 ? 'hd--long' : navChars > 50 ? 'hd--mid' : null;
     .hd--long .hd__menu { display: grid; }
     .hd--long .hd__act { margin-inline-start: auto; }
   }
-  @media (max-width: 520px) { .hd__ls { display: none; } }
-  @media (max-width: 420px) { .hd__wa-l { display: none; } .hd__wa { padding-inline: 0.6rem; } }
+  /* Up to 500px the WhatsApp button is the round icon only (logo + switcher + labelled button +
+     menu need about 490px). Under 400px (320-375 phones) the language switcher leaves the bar
+     too; it stays in the open menu (.mnav__ls) and in the footer. */
+  @media (max-width: 500px) { .hd__wa-l { display: none; } .hd__wa { padding-inline: 0.6rem; } }
+  @media (max-width: 399.98px) {
+    .hd__act :global(.hd__ls) { display: none; }
+    .hd__in { gap: 0.75rem; }
+  }
 </style>

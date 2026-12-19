@@ -4,6 +4,7 @@
  * (the section in view is marked by scripts/ui/toc.ts). Mobile: a collapsed <details> above the text.
  */
 import type { TocItem } from '../../lib/page';
+import Nb from '../Nb.astro';
 interface Props { label: string; items: TocItem[] }
 const { label, items } = Astro.props;
 ---
@@ -12,14 +13,14 @@ const { label, items } = Astro.props;
     <nav class="toc toc--side" aria-labelledby="toc-t" data-toc>
       <p id="toc-t" class="toc__t">{label}</p>
       <ol role="list" class="toc__l">
-        {items.map((t) => <li><a href={`#${t.id}`} data-toc-link={t.id}><span class="num" aria-hidden="true">§{t.n}</span><span>{t.title}</span></a></li>)}
+        {items.map((t) => <li><a href={`#${t.id}`} data-toc-link={t.id}><span class="num" aria-hidden="true">§{t.n}</span><span><Nb text={t.title} /></span></a></li>)}
       </ol>
     </nav>
     <details class="toc toc--fold">
       <summary><span>{label}</span><span class="toc__count num" aria-hidden="true">{String(items.length).padStart(2, '0')}</span></summary>
       <nav aria-label={label}>
         <ol role="list" class="toc__l">
-          {items.map((t) => <li><a href={`#${t.id}`}><span class="num" aria-hidden="true">§{t.n}</span><span>{t.title}</span></a></li>)}
+          {items.map((t) => <li><a href={`#${t.id}`}><span class="num" aria-hidden="true">§{t.n}</span><span><Nb text={t.title} /></span></a></li>)}
         </ol>
       </nav>
     </details>

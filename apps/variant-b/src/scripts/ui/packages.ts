@@ -37,8 +37,10 @@ if (pk) {
   });
   pk.addEventListener('pointerleave', () => place(sel));
   pk.addEventListener('focusout', () => place(sel));
-  measure();
+  // The observer's first callback arrives after the first layout and before the first paint, so the
+  // legend is read without forcing a synchronous reflow while the page is still loading.
   if ('ResizeObserver' in window) new ResizeObserver(measure).observe(pk);
+  else measure();
   select(sel);
 }
 
