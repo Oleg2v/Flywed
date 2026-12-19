@@ -16,6 +16,8 @@ export const ids = {
   logo: `${SITE_URL}/#logo`,
   service: (locale: Locale) => `${SITE_URL}${LOCALES[locale].prefix}/#service`,
   serviceChuppah: (locale: Locale) => `${SITE_URL}${LOCALES[locale].prefix}/#service-chuppah`,
+  /** list of posts on the blog page */
+  itemList: (url: string) => `${url}#posts`,
   /** Service described by an inner page (its own node, not the homepage's #service) */
   pageService: (url: string) => `${url}#service`,
   webpage: (url: string) => `${url}#webpage`,
@@ -140,12 +142,14 @@ export interface ArticleInput {
   image?: string;
   /** official sources the page relies on */
   citation?: { name: string; url: string }[];
+  /** schema.org type: Article (reference pages) or BlogPosting (blog posts) */
+  type?: 'Article' | 'BlogPosting';
 }
 
 /** Reference guide (inner "article" pages): written and published by the organization. */
 export function articleNode(a: ArticleInput): Json {
   return {
-    '@type': 'Article',
+    '@type': a.type ?? 'Article',
     '@id': ids.article(a.url),
     headline: a.headline,
     description: a.description,

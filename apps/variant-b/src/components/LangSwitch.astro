@@ -5,12 +5,13 @@
  * Labels in another script use the system font, so a Hebrew page never downloads the Cyrillic
  * file (and the reverse) just for a two-letter label.
  */
-import { LOCALES, languageLinks, type Locale, type RouteKey } from '@flywed/core/i18n';
+import { LOCALES, languageLinks, type Locale, type RouteKey, type LanguageLink } from '@flywed/core/i18n';
 import { getSite } from '@flywed/core/content';
-interface Props { locale: Locale; route: RouteKey; class?: string }
-const { locale, route, class: cls } = Astro.props;
+/** languages: links of a page that is not a route (a blog post: routes.ts postLanguageLinks) */
+interface Props { locale: Locale; route: RouteKey; class?: string; languages?: LanguageLink[] }
+const { locale, route, class: cls, languages } = Astro.props;
 const s = getSite(locale);
-const links = languageLinks(route, locale);
+const links = languages ?? languageLinks(route, locale);
 ---
 {links.length > 1 && (
   <nav class:list={['ls', cls]} aria-label={s.languages.label}>

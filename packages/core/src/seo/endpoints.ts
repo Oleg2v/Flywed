@@ -4,7 +4,10 @@
  * time (static files, no JS at runtime).
  */
 import { SITE_URL, NOINDEX } from '../config/site.ts';
-import { ROUTES, ROUTE_KEYS, isIndexable, localePath, absoluteUrl, alternates, routeLastmod, type RouteKey } from '../i18n/routes.ts';
+import {
+  ROUTES, ROUTE_KEYS, isIndexable, localePath, absoluteUrl, alternates, routeLastmod, postPath, postAlternates, isPostIndexable, type RouteKey,
+} from '../i18n/routes.ts';
+import { getBlogPosts } from '../content/index.ts';
 import { ALL_LOCALES, type Locale } from '../i18n/locales.ts';
 
 /** Crawlers explicitly welcomed (search + AI answer engines). */
@@ -83,6 +86,21 @@ export function sitemapXml(fallbackLastmod: string, opts: SitemapOptions = {}): 
       urls.push(
         `  <url>\n    <loc>${loc}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${ROUTES[key].changefreq}</changefreq>\n    <priority>${ROUTES[key].priority.toFixed(1)}</priority>\n${altXml}  </url>`,
       );
+    }
+  }
+  // Blog posts (with the blog): every indexable post, its language versions as alternates.
+  if (routes.includes('blog')) {
+    for (const locale of locales) {
+      for (const post of getBlogPosts(locale)) {
+        if (!isPostIndexable(post.slug, locale)) continue;
+        const alts = postAlternates(post.slug);
+        const altXml = alts.length > 2
+          ? alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${a.href}"/>`).join('\n') + '\n'
+          : '';
+        urls.push(
+          `  <url>\n    <loc>${absoluteUrl(postPath(post.slug, locale))}</loc>\n    <lastmod>${post.updated}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.6</priority>\n${altXml}  </url>`,
+        );
+      }
     }
   }
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`;

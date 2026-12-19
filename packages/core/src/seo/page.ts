@@ -11,9 +11,14 @@
  */
 import { LOCALES, type Locale } from '../i18n/locales.ts';
 import { DEFAULT_LOCALE } from '../config/site.ts';
-import { ROUTES, ROUTE_FILES, absoluteUrl, localePath, siteLocales, publishedRoutes, isIndexable, type RouteKey } from '../i18n/routes.ts';
+import {
+  ROUTES, ROUTE_FILES, absoluteUrl, localePath, siteLocales, publishedRoutes, isIndexable, postPath, isPostIndexable, type RouteKey,
+} from '../i18n/routes.ts';
 import { ltrRanges } from '../i18n/bidi.ts';
-import { getSite, getHome, getInnerPage, getPackages, type InnerPageKey, type InnerPageCopy, type BlockOf } from '../content/index.ts';
+import {
+  getSite, getHome, getInnerPage, getPackages, getPageCopy, getBlogPosts, getBlogPost,
+  type InnerPageKey, type InnerPageCopy, type BlockOf, type BlogIndexCopy, type BlogPostCopy,
+} from '../content/index.ts';
 import {
   orgRefNode, websiteRefNode, webPageNode, breadcrumbNode, serviceNode, simpleServiceNode, articleNode, faqNode, graph, ids,
 } from './schema.ts';
@@ -21,7 +26,7 @@ import { homeLlmsTxt } from './home.ts';
 import type { LlmsSection } from './endpoints.ts';
 
 type Json = Record<string, unknown>;
-export type InnerRouteKey = Exclude<RouteKey, 'home'>;
+export type InnerRouteKey = Exclude<RouteKey, 'home' | 'blog'>;
 
 /** Content of an inner page by route key. */
 export function innerPageCopy(key: InnerRouteKey, locale: Locale): InnerPageCopy {
@@ -121,6 +126,10 @@ export function pageCard(key: RouteKey, locale: Locale): { title: string; text: 
     const h = getHome(locale);
     return { title: h.hero.h1, text: h.seo.description, seoTitle: h.seo.title, description: h.seo.description };
   }
+  if (key === 'blog') {
+    const b = blogIndexCopy(locale);
+    return { title: b.card.title, text: b.card.text, seoTitle: b.seo.title, description: b.seo.description };
+  }
   const c = innerPageCopy(key, locale);
   return { title: c.card.title, text: c.card.text, seoTitle: c.seo.title, description: c.seo.description };
 }
@@ -131,7 +140,7 @@ export function pageCard(key: RouteKey, locale: Locale): { title: string; text: 
  */
 export function siteLlmsTxt(variantLabel: string): string {
   const base = DEFAULT_LOCALE;
-  const inner = publishedRoutes(base).filter((k): k is InnerRouteKey => k !== 'home' && isIndexable(k, base));
+  const inner = publishedRoutes(base).filter((k): k is InnerRouteKey => k !== 'home' && k !== 'blog' && isIndexable(k, base));
   const extraSections: LlmsSection[] = inner.map((k) => {
     const c = innerPageCopy(k, base);
     const facts = c.facts?.length ? '\n\n' + c.facts.map((f) => `- ${f.value}: ${f.label}`).join('\n') : '';
@@ -146,8 +155,94 @@ export function siteLlmsTxt(variantLabel: string): string {
           // number ranges of a right-to-left language stay left to right (i18n/bidi.ts); other languages unchanged
           return ltrRanges(`- [${card.title}](${absoluteUrl(localePath(k, l))}): ${card.description}`, l);
         });
+      for (const post of getBlogPosts(l)) {
+        if (isPostIndexable(post.slug, l)) lines.push(ltrRanges(`- [${post.card.title}](${absoluteUrl(postPath(post.slug, l))}): ${post.seo.description}`, l));
+      }
       return `**${LOCALES[l].nativeName} (${LOCALES[l].englishName})**\n\n${lines.join('\n')}`;
     })
     .join('\n\n');
   return homeLlmsTxt(base, variantLabel, { pages, extraSections });
 }
+
+// ── Blog ────────────────────────────────────────────────────────────────────────────────────────
+
+/** Copy of the blog list page in a locale. */
+export function blogIndexCopy(locale: Locale): BlogIndexCopy {
+  return getPageCopy('blog', locale) as BlogIndexCopy;
+}
+
+type OgInput = InnerJsonLdOptions['ogImage'];
+
+/** Blog list: CollectionPage (WebPage) + BreadcrumbList + ItemList of the posts. */
+export function blogIndexJsonLd(locale: Locale, opts: { ogImage: OgInput }) {
+  const b = blogIndexCopy(locale);
+  const site = getSite(locale);
+  const url = absoluteUrl(localePath('blog', locale));
+  const posts = getBlogPosts(locale);
+  const page = webPageNode({
+    url,
+    locale,
+    title: b.seo.title,
+    description: b.seo.description,
+    primaryImage: opts.ogImage,
+    dateModified: posts[0]?.updated ?? b.updated,
+    breadcrumbId: ids.breadcrumb(url),
+    mainEntityId: ids.itemList(url),
+  });
+  return graph([
+    orgRefNode(),
+    websiteRefNode(),
+    { ...page, '@type': ['WebPage', 'CollectionPage'] },
+    breadcrumbNode(url, [
+      { name: site.pageUi.home, url: absoluteUrl(localePath('home', locale)) },
+      { name: b.hero.crumb, url },
+    ]),
+    {
+      '@type': 'ItemList',
+      '@id': ids.itemList(url),
+      itemListElement: posts.map((p, i) => ({ '@type': 'ListItem', position: i + 1, url: absoluteUrl(postPath(p.slug, locale)), name: p.hero.h1 })),
+    },
+  ]);
+}
+
+/** A post: WebPage + BreadcrumbList (home > blog > post) + BlogPosting + FAQPage when it has a FAQ. */
+export function blogPostJsonLd(locale: Locale, slug: string, opts: { ogImage: OgInput }) {
+  const c = getBlogPost(locale, slug) as BlogPostCopy;
+  const b = blogIndexCopy(locale);
+  const site = getSite(locale);
+  const url = absoluteUrl(postPath(slug, locale));
+  const article = articleNode({
+    type: 'BlogPosting',
+    url,
+    locale,
+    headline: c.hero.h1,
+    description: c.seo.description,
+    datePublished: c.published,
+    dateModified: c.updated,
+    image: opts.ogImage.url,
+    citation: pageSources(c),
+  });
+  return graph([
+    orgRefNode(),
+    websiteRefNode(),
+    webPageNode({
+      url,
+      locale,
+      title: c.seo.title,
+      description: c.seo.description,
+      primaryImage: opts.ogImage,
+      dateModified: c.updated,
+      breadcrumbId: ids.breadcrumb(url),
+      mainEntityId: article['@id'] as string,
+      aboutIds: [],
+    }),
+    breadcrumbNode(url, [
+      { name: site.pageUi.home, url: absoluteUrl(localePath('home', locale)) },
+      { name: b.hero.crumb, url: absoluteUrl(localePath('blog', locale)) },
+      { name: c.hero.crumb, url },
+    ]),
+    article,
+    ...(c.faq ? [faqNode(url, c.faq.items, locale)] : []),
+  ]);
+}
+

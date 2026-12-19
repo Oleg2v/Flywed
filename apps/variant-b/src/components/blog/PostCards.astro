@@ -1,0 +1,73 @@
+---
+/**
+ * Blog post cards: cover photo, date, title, short text. `lead` makes the first card wide (the
+ * blog list); without it every card is the same size ("more posts" under a post).
+ */
+import { Picture } from 'astro:assets';
+import { getPhoto, type BlogPostCopy } from '@flywed/core/content';
+import { postPath, type Locale } from '@flywed/core/i18n';
+import Icon from '../Icon.astro';
+import Nb from '../Nb.astro';
+import { formatDate } from '../../lib/page';
+interface Props { locale: Locale; posts: BlogPostCopy[]; read: string; lead?: boolean; headingLevel?: 2 | 3 }
+const { locale, posts, read, lead = false, headingLevel = 2 } = Astro.props;
+const H = `h${headingLevel}`;
+---
+<ul role="list" class:list={['pc', { 'pc--lead': lead }]}>
+  {posts.map((p, i) => {
+    const ph = getPhoto(p.cover, locale);
+    const wide = lead && i === 0;
+    return (
+      <li class:list={['pc__i', { 'pc__i--wide': wide }]}>
+        <article class="pc__c">
+          <div class="pc__ph">
+            <Picture
+              src={ph.src} alt={ph.alt} formats={['avif', 'webp']} widths={wide ? [560, 900, 1280] : [420, 640, 860]}
+              sizes={wide ? '(max-width: 860px) 100vw, 60vw' : '(max-width: 640px) 100vw, (max-width: 1080px) 50vw, 26rem'}
+              loading={i === 0 && lead ? 'eager' : 'lazy'} decoding="async" fetchpriority={i === 0 && lead ? 'high' : undefined}
+            />
+          </div>
+          <div class="pc__body">
+            <p class="pc__date"><time datetime={p.published}>{formatDate(p.published, locale)}</time></p>
+            <H class="pc__t"><a class="pc__a" href={postPath(p.slug, locale)}><Nb text={p.card.title} /></a></H>
+            <p class="pc__p"><Nb text={p.card.text} /></p>
+            <p class="pc__more" aria-hidden="true">{read}<Icon name="arrow" size={18} class="i-fwd" /></p>
+          </div>
+        </article>
+      </li>
+    );
+  })}
+</ul>
+
+<style>
+  .pc { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: clamp(1rem, 0.6rem + 1.4vw, 1.8rem); }
+  .pc__c {
+    position: relative; block-size: 100%; display: grid; grid-template-rows: auto 1fr; background: var(--white);
+    box-shadow: 0 0 0 1px var(--line); transition: box-shadow 0.25s;
+  }
+  .pc__c:hover, .pc__c:focus-within { box-shadow: 0 0 0 1.5px var(--ink); }
+  .pc__ph { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--paper-2); }
+  .pc__ph::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 6px; background: var(--airmail); background-size: 36px 36px; }
+  .pc__ph :global(picture) { display: contents; }
+  .pc__ph :global(img) { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; transition: scale 0.6s var(--ease-out); }
+  .pc__c:hover .pc__ph :global(img) { scale: 1.03; }
+  .pc__body { display: grid; grid-template-rows: auto auto 1fr auto; gap: 0.7rem; padding: 1.3rem 1.25rem 1.4rem; }
+  .pc__date { font-size: var(--fs-xs); font-weight: 600; color: var(--red-ink); }
+  .pc__t { font-size: var(--fs-xl); font-weight: 800; font-stretch: 72%; line-height: 1.05; }
+  .pc__a { text-decoration: none; }
+  /* the whole card is the link (one tab stop, the title is its name) */
+  .pc__a::after { content: ""; position: absolute; inset: 0; }
+  .pc__a:focus-visible { outline: none; }
+  .pc__c:has(.pc__a:focus-visible) { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .pc__p { font-size: var(--fs-md); color: var(--ink-2); }
+  .pc__more { display: inline-flex; align-items: center; gap: 0.4rem; font-size: var(--fs-sm); font-weight: 700; text-decoration: underline; text-decoration-color: var(--red-ink); text-underline-offset: 5px; }
+
+  @media (min-width: 861px) {
+    .pc--lead .pc__i--wide { grid-column: 1 / -1; }
+    .pc--lead .pc__i--wide .pc__c { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); grid-template-rows: none; }
+    .pc--lead .pc__i--wide .pc__ph { aspect-ratio: auto; min-block-size: 24rem; }
+    .pc--lead .pc__i--wide .pc__ph::after { inset-block: 0; inset-inline: auto 0; block-size: auto; inline-size: 6px; }
+    .pc--lead .pc__i--wide .pc__body { align-content: center; padding: clamp(1.6rem, 1rem + 2vw, 3rem); grid-template-rows: none; }
+    .pc--lead .pc__i--wide .pc__t { font-size: var(--fs-2xl); font-stretch: 68%; }
+  }
+</style>

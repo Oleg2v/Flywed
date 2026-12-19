@@ -18,7 +18,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
-  loadCore, readContent, builtPages, sitemapPaths, safePath, originOf, textOf, attrs, tags, decode, DIST, PUBLIC_ADMIN,
+  loadCore, readContent, CONTENT, builtPages, sitemapPaths, safePath, originOf, textOf, attrs, tags, decode, DIST, PUBLIC_ADMIN,
 } from './lib.mjs';
 import { PAGE_LABELS, FILE_LABELS } from './cms-labels.mjs';
 
@@ -94,12 +94,34 @@ function analyze(page) {
 
 // ── Checks ────────────────────────────────────────────────────────────────────────────────────────
 
+/** Post files of a language: [{ file, slug }] (data/<locale>/blog/*.json, drafts included). */
+function blogFiles(locale) {
+  const dir = join(CONTENT, locale, 'blog');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => {
+    const file = f.replace(/\.json$/, '');
+    try { return { file, slug: JSON.parse(readFileSync(join(dir, f), 'utf8')).slug ?? file }; } catch { return { file, slug: file }; }
+  });
+}
+
+/** Editor link of a page: its page file, or its post in that language's blog collection. */
+function editHref(p) {
+  if (p.post) return `/admin/#/collections/blog-${p.locale}/entries/${p.content.slice('blog/'.length)}`;
+  return `/admin/#/collections/pages/entries/${p.content}`;
+}
+
 function check(core, SEO, pages, sitemap) {
   const byUrl = new Map(pages.map((p) => [p.url, p]));
   const inSitemap = new Set(sitemap.paths);
   const routeOf = new Map();
   for (const route of Object.keys(core.ROUTES)) {
     for (const locale of core.ALL_LOCALES) routeOf.set(core.localePath(route, locale), { route, locale, content: core.ROUTE_FILES[route] });
+  }
+  // Blog posts: /<prefix>/blog/<slug>/ -> data/<locale>/blog/<file>.json
+  for (const locale of core.ALL_LOCALES) {
+    for (const { file, slug } of blogFiles(locale)) {
+      routeOf.set(core.localePath('blog', locale) + slug + '/', { route: 'blog', locale, content: `blog/${file}`, post: true });
+    }
   }
   const indexable = pages.filter((p) => !p.notFound && !p.noindex);
   const dupes = (key) => {
@@ -180,7 +202,8 @@ function check(core, SEO, pages, sitemap) {
     else if (safePath(p.canonical) !== p.url) errors.push(`canonical ведёт на другой адрес: ${p.canonical}.`);
     if (!p.jsonLd.types.length && !p.jsonLd.invalid) warnings.push('Нет разметки JSON-LD.');
     if (!p.ogImage) warnings.push('Нет картинки для превью ссылки (og:image).');
-    if (p.words < 300) warnings.push(`Мало текста: ${p.words} слов (лучше от 300).`);
+    // the blog list grows with its posts: short is normal there
+    if (p.words < 300 && !(p.route === 'blog' && !p.post)) warnings.push(`Мало текста: ${p.words} слов (лучше от 300).`);
     if (sitemap.exists && !inSitemap.has(p.url)) warnings.push('Страницы нет в sitemap.xml.');
     if ((titles.get(p.title) ?? []).length > 1) warnings.push(`Такой же SEO-заголовок у: ${titles.get(p.title).filter((u) => u !== p.url).join(', ')}.`);
     if ((descriptions.get(p.description) ?? []).length > 1) warnings.push(`Такое же описание у: ${descriptions.get(p.description).filter((u) => u !== p.url).join(', ')}.`);
@@ -400,7 +423,7 @@ function seoRow(p, SEO, domain) {
   const others = p.keywords.length
     ? `<p class="muted small">Дополнительные слова: ${p.keywords.map((k) => `<bdi lang="${esc(p.lang)}">${esc(k)}</bdi>`).join(', ')}</p>`
     : '';
-  const edit = p.content ? `<a href="/admin/#/collections/pages/entries/${esc(p.content)}">Изменить в редакторе</a>` : '';
+  const edit = p.content ? `<a href="${esc(editHref(p))}">Изменить в редакторе</a>` : '';
   const facts = [
     ['H1', p.h1s.length ? p.h1s.map((t) => `<bdi lang="${esc(p.lang)}">${esc(t)}</bdi>`).join(' / ') : '—'],
     ['Первый абзац', p.firstParagraph ? `<bdi lang="${esc(p.lang)}">${esc(p.firstParagraph.slice(0, 220))}${p.firstParagraph.length > 220 ? '…' : ''}</bdi>` : '—'],
@@ -416,7 +439,7 @@ function seoRow(p, SEO, domain) {
   <header class="row__head">
     <span class="lang-badge">${esc((p.locale || p.lang || '?').toUpperCase())}</span>
     <a class="row__url" href="${esc(p.url)}" dir="ltr">${esc(p.url)}</a>
-    <span class="row__name">${esc(p.content ? PAGE_LABELS[p.content] ?? p.content : p.notFound ? 'Страница 404' : '')}</span>
+    <span class="row__name">${esc(p.post ? 'Статья блога' : p.content ? PAGE_LABELS[p.content] ?? p.content : p.notFound ? 'Страница 404' : '')}</span>
     ${pill}
   </header>
   <div class="row__body">

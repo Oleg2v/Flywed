@@ -300,6 +300,9 @@ function fieldsOf(ctx, schema) {
 
 // ── The config ──────────────────────────────────────────────────────────────────────────────────────
 
+const BLOG_DESCRIPTION =
+  'Статьи блога на этом языке. Адрес статьи (латиницей) задаётся один раз, при создании. Та же статья на другом языке: создайте её в блоге того языка с тем же адресом. Галочка «Черновик» прячет статью с сайта.';
+
 function buildConfig(core) {
   const fileIn = (name) => `${CONTENT_REPO_PATH}/{{locale}}/${name}.json`;
   const base = readContent(core.DEFAULT_LOCALE, 'packages');
@@ -363,6 +366,28 @@ function buildConfig(core) {
     }],
   };
 
+  // Blog posts: one folder per language (data/<locale>/blog/), one JSON file per post. A post in
+  // several languages = the same "slug" (address) in each folder. Not an i18n collection: posts are
+  // written per language, and a language's blog appears once it has a published post.
+  const blogNames = { he: 'иврит', ru: 'русский', en: 'English' };
+  const blog = core.ALL_LOCALES.map((l) => ({
+    name: `blog-${l}`,
+    label: `Блог: ${blogNames[l] ?? l}`,
+    label_singular: 'статью',
+    icon: 'article',
+    description: BLOG_DESCRIPTION,
+    folder: `${CONTENT_REPO_PATH}/${l}/blog`,
+    format: 'json',
+    extension: 'json',
+    create: true,
+    delete: true,
+    slug: '{{fields.slug}}',
+    identifier_field: 'card.title',
+    summary: '{{card.title}} · {{published}}',
+    sortable_fields: { fields: ['published', 'card.title'], default: { field: 'published', direction: 'descending' } },
+    fields: fieldsOf(ctxFor('blog-post', false), core.blogPostSchema),
+  }));
+
   return {
     // Every save is a commit to this branch; Cloudflare Pages builds it (1-2 minutes). A content
     // error stops that build, so the live site stays as it was. Settings: scripts/cms-settings.mjs.
@@ -405,7 +430,7 @@ function buildConfig(core) {
     },
     output: { omit_empty_optional_fields: true, json: { indent_style: 'space', indent_size: 2 } },
     slug: { encoding: 'ascii', clean_accents: true },
-    collections: [pages, common, reviews],
+    collections: [pages, ...blog, common, reviews],
   };
 }
 
@@ -516,8 +541,10 @@ async function main() {
   mkdirSync(PUBLIC_ADMIN, { recursive: true });
   writeFileSync(CONFIG_FILE, configText);
   writeFileSync(DATA_FILE, dataText);
-  const pages = config.collections[0].files.length;
-  console.log(`CMS config: ${pages} page${pages === 1 ? '' : 's'}, ${config.collections[1].files.length} shared files, reviews; languages ${config.i18n.locales.join(', ')}`);
+  const by = (name) => config.collections.find((c) => c.name === name);
+  const pages = by('pages').files.length;
+  const blogs = config.collections.filter((c) => c.name.startsWith('blog-')).length;
+  console.log(`CMS config: ${pages} page${pages === 1 ? '' : 's'}, ${blogs} blog folders, ${by('common').files.length} shared files, reviews; languages ${config.i18n.locales.join(', ')}`);
   if (missing.length) console.warn(`CMS config: fields without a Russian label (scripts/cms-labels.mjs): ${missing.join(', ')}`);
 }
 

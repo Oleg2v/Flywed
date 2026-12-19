@@ -26,10 +26,16 @@ export const DIST = join(APP, 'dist');
  * its functions; the admin scripts get them from the files on disk instead.
  */
 const CONTENT_INDEX_STUB = `
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 const file = (name, locale) => ${JSON.stringify(CONTENT)} + '/' + locale + '/' + name + '.json';
 export const hasContent = (name, locale) => existsSync(file(name, locale));
 export const getPageCopy = (name, locale) => JSON.parse(readFileSync(file(name, locale), 'utf8'));
+const blogDir = (locale) => ${JSON.stringify(CONTENT)} + '/' + locale + '/blog';
+export const getBlogPosts = (locale) => existsSync(blogDir(locale))
+  ? readdirSync(blogDir(locale)).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(readFileSync(blogDir(locale) + '/' + f, 'utf8'))).filter((p) => !p.draft)
+  : [];
+export const getBlogPost = (locale, slug) => getBlogPosts(locale).find((p) => p.slug === slug);
+export const blogPostLocales = (slug) => ['he', 'ru', 'en'].filter((l) => getBlogPost(l, slug));
 `;
 
 let hooked = false;
@@ -65,6 +71,7 @@ export async function loadCore() {
     PAGE_SCHEMAS: schema.PAGE_SCHEMAS,
     SHARED_SCHEMAS: schema.SHARED_SCHEMAS,
     reviewsSchema: schema.reviewsSchema,
+    blogPostSchema: schema.blogPostSchema,
     PHOTO_FILES: photos.PHOTO_FILES,
     PHOTO_KEYS: photos.PHOTO_KEYS,
     LOCALES: locales.LOCALES,

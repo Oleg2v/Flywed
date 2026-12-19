@@ -177,9 +177,12 @@ function checkIds(page: { sections: Block[]; hero: { secondary?: { href: string 
   }
 }
 
-/** Inner page schema, optionally with extra page-specific fields. */
-export function innerPage<E extends z.ZodRawShape = Record<never, never>>(extra?: E) {
-  return z.strictObject({ ...innerPageFields, ...(extra ?? ({} as E)) } as InnerShape & E).superRefine((p, ctx) => checkIds(p as never, ctx));
+/** Inner page schema, optionally with extra page-specific fields (after the shared ones, or
+    `first`: before them, which is also their order in the editor). */
+export function innerPage<E extends z.ZodRawShape = Record<never, never>, F extends z.ZodRawShape = Record<never, never>>(extra?: E, first?: F) {
+  return z
+    .strictObject({ ...(first ?? ({} as F)), ...innerPageFields, ...(extra ?? ({} as E)) } as F & InnerShape & E)
+    .superRefine((p, ctx) => checkIds(p as never, ctx));
 }
 
 export const innerPageSchema = innerPage();

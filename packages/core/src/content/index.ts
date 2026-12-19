@@ -6,13 +6,13 @@
 export {
   getSite, getHome, getPageCopy, getInnerPage, getPackages, getPhoto, getPhotoAlts, photoAlt, getReviews,
   formatPrice, priceParts, formatEur, resolveOgImage, isPhotoKey, hasContent, contentLocales, validateContent,
-  ContentError, CONTENT_DIR,
+  ContentError, CONTENT_DIR, getBlogPosts, getBlogPost, blogPostLocales,
   type PageCopy, type LocalizedPackage, type PackagesCopy, type CompareRow, type CompareCell, type Photo, type OgImage,
 } from './loader.ts';
 export {
   PAGE_SCHEMAS, SHARED_SCHEMAS, FILE_SCHEMAS, CITIZENSHIP, MARITAL_STATUS, BLOCK_TYPES, RESERVED_IDS, fill,
   type PageKey, type InnerPageKey, type InnerPageCopy, type Block, type BlockOf, type ContentFile, type SiteCopy, type HomeCopy,
-  type SeoCopy, type PackagesFile, type PhotosFile,
+  type SeoCopy, type PackagesFile, type PhotosFile, type BlogIndexCopy, type BlogPostCopy, blogPostSchema, blogIndexSchema,
 } from './schema/index.ts';
 export { PHOTO_FILES, PHOTO_KEYS, type PhotoFile, type PhotoKey } from './photos.ts';
 export * from './types.ts';

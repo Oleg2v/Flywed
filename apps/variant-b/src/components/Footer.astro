@@ -1,12 +1,12 @@
 ---
 import { getSite } from '@flywed/core/content';
 import { whatsappUrl, WHATSAPP_NUMBERS, INSTAGRAM, formatPhone } from '@flywed/core/contacts';
-import { localePath, resolvePageLink, type Locale, type RouteKey } from '@flywed/core/i18n';
+import { localePath, resolvePageLink, type Locale, type RouteKey, type LanguageLink } from '@flywed/core/i18n';
 import Logo from './Logo.astro';
 import LangSwitch from './LangSwitch.astro';
 import KikkeyCredit from '@flywed/core/components/KikkeyCredit.astro';
-interface Props { locale: Locale; route: RouteKey }
-const { locale, route } = Astro.props;
+interface Props { locale: Locale; route: RouteKey; languages?: LanguageLink[] }
+const { locale, route, languages } = Astro.props;
 const s = getSite(locale);
 const F = s.footer;
 /* Site pages (main menu) then the extra footer links; unbuilt pages fall back to their homepage section or are left out. */
@@ -20,7 +20,7 @@ const links = [...s.nav, ...F.links]
       <div class="ft__brand">
         <a href={localePath('home', locale)} class="ft__logo" aria-label={s.a11y.home}><Logo /></a>
         <p class="ft__tag">{F.tagline}</p>
-        <LangSwitch locale={locale} route={route} class="ft__ls" />
+        <LangSwitch locale={locale} route={route} class="ft__ls" languages={languages} />
       </div>
       <nav class="ft__col" aria-labelledby="ft-nav">
         <h2 id="ft-nav" class="label">{F.navTitle}</h2>

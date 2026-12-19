@@ -4,7 +4,7 @@
  * - data/<locale>/<name>.json: one file per locale and name (site, packages, photos, one per page).
  *   This is Sveltia CMS's "multiple folders" layout: file: .../data/{{locale}}/<name>.json.
  * - data/reviews.json: shared by all locales (verbatim reviews in their original language).
- * - Deeper folders (e.g. data/<locale>/blog/) are not read here: reserved for entry collections.
+ * - data/<locale>/blog/<file>.json: blog posts (schema/blog.ts), one file per post and language.
  *
  * Validation runs once, on the first call to any getter, over ALL files of ALL locales.
  * Any problem throws a ContentError that lists every problem with its file and field, so a bad
@@ -16,7 +16,8 @@ import { ALL_LOCALES, LOCALES, type Locale } from '../i18n/locales.ts';
 import { PHOTO_FILES, PHOTO_KEYS, type PhotoFile, type PhotoKey } from './photos.ts';
 import type { PackageItem, Review } from './types.ts';
 import {
-  FILE_SCHEMAS, PAGE_SCHEMAS, SHARED_SCHEMAS, reviewsSchema, fill,
+  FILE_SCHEMAS, PAGE_SCHEMAS, SHARED_SCHEMAS, reviewsSchema, blogPostSchema, fill,
+  type BlogPostCopy,
   type ContentFile, type PageKey, type PackagesFile, type SeoCopy, type SiteCopy, type HomeCopy, type PhotosFile,
   type InnerPageKey, type InnerPageCopy,
 } from './schema/index.ts';
@@ -26,6 +27,8 @@ export const CONTENT_DIR = 'packages/core/src/content/data';
 
 const LOCALE_FILES = import.meta.glob('./data/*/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 const SHARED_FILES = import.meta.glob('./data/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
+/** Blog posts: data/<locale>/blog/<file>.json (schema/blog.ts). */
+const POST_FILES = import.meta.glob('./data/*/blog/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
 
 export class ContentError extends Error {
   readonly problems: string[];
@@ -45,6 +48,8 @@ type Parsed = { [K in ContentFile]?: z.output<(typeof FILE_SCHEMAS)[K]> };
 interface Store {
   locales: Map<Locale, Parsed>;
   reviews: z.output<typeof reviewsSchema>['reviews'];
+  /** published posts (no drafts) per locale, newest first */
+  posts: Map<Locale, BlogPostCopy[]>;
 }
 
 /** Keys starting with "_" are notes for people: dropped before validation. */
@@ -184,8 +189,49 @@ function validateAll(): Store {
     else problems.push(...describe(`${CONTENT_DIR}/reviews.json`, res.error));
   }
 
+  // Blog posts: one file per post and language; the "slug" field is the address, unique per language.
+  const posts = new Map<Locale, BlogPostCopy[]>();
+  const slugFiles = new Map<string, string>();
+  for (const [path, raw] of Object.entries(POST_FILES)) {
+    const m = /^\.\/data\/([^/]+)\/blog\/([^/]+)\.json$/.exec(path);
+    if (!m) continue;
+    const [, loc, name] = m;
+    const file = `${CONTENT_DIR}/${loc}/blog/${name}.json`;
+    if (!(ALL_LOCALES as string[]).includes(loc)) {
+      problems.push(`${file}: "${loc}" is not a locale folder (use ${ALL_LOCALES.join(', ')})`);
+      continue;
+    }
+    const res = blogPostSchema.safeParse(stripNotes(raw));
+    if (!res.success) {
+      problems.push(...describe(file, res.error));
+      continue;
+    }
+    const post = res.data;
+    const key = `${loc}/${post.slug}`;
+    if (slugFiles.has(key)) {
+      problems.push(`${file} → slug: "${post.slug}" is already the address of ${slugFiles.get(key)} (two posts in one language need different addresses)`);
+      continue;
+    }
+    slugFiles.set(key, file);
+    if (post.updated < post.published) problems.push(`${file} → updated: ${post.updated} is before the publication date ${post.published}`);
+    const pkgIds = locales.get(loc as Locale)?.packages?.packages.map((p) => p.id) ?? [];
+    post.sections.forEach((b, i) => {
+      if (b.type !== 'choices') return;
+      b.items.forEach((it, j) => {
+        if (it.package && pkgIds.length && !pkgIds.includes(it.package)) {
+          problems.push(`${file} → sections[${i}].items[${j}].package: no package has the id "${it.package}" (use ${pkgIds.join(', ')})`);
+        }
+      });
+    });
+    if (post.draft) continue;
+    const list = posts.get(loc as Locale) ?? [];
+    list.push(post);
+    posts.set(loc as Locale, list);
+  }
+  for (const list of posts.values()) list.sort((a, b) => b.published.localeCompare(a.published) || a.slug.localeCompare(b.slug));
+
   if (problems.length) throw new ContentError(problems);
-  return { locales, reviews };
+  return { locales, reviews, posts };
 }
 
 let store: Store | undefined;
@@ -337,4 +383,19 @@ export function getReviews(locale: Locale, opts: { fallback?: boolean } = {}): R
   const all = load().reviews.map((r) => ({ ...r, author: r.author ?? '' }));
   const mine = all.filter((r) => r.lang === locale);
   return mine.length || !opts.fallback ? mine : all;
+}
+
+/** Published posts of a language (drafts excluded), newest first. */
+export function getBlogPosts(locale: Locale): BlogPostCopy[] {
+  return load().posts.get(locale) ?? [];
+}
+
+/** One published post by its address, or undefined. */
+export function getBlogPost(locale: Locale, slug: string): BlogPostCopy | undefined {
+  return getBlogPosts(locale).find((p) => p.slug === slug);
+}
+
+/** Languages in which a post (by its address) is published, in ALL_LOCALES order. */
+export function blogPostLocales(slug: string): Locale[] {
+  return ALL_LOCALES.filter((l) => Boolean(getBlogPost(l, slug)));
 }

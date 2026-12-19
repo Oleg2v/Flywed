@@ -1,0 +1,33 @@
+{
+  "seo": {
+    "title": "Cyprus Wedding Blog: Documents, Registration, Comparisons",
+    "description": "Cyprus wedding blog for couples from Israel: ways to marry in a civil ceremony compared, documents, registration with the Ministry of Interior and straight answers.",
+    "focusKeyword": "Cyprus wedding blog",
+    "noindex": false
+  },
+  "updated": "2026-12-19",
+  "card": {
+    "title": "Blog",
+    "text": "Comparisons, documents and answers to the questions couples from Israel ask us before a wedding in Cyprus."
+  },
+  "hero": {
+    "crumb": "Blog",
+    "kicker": "Blog · FlyWed",
+    "h1": "Cyprus wedding blog",
+    "lead": "The Cyprus wedding blog by FlyWed: what we have learned from couples from Israel who married with us. Comparisons, documents, registration in Israel and straight answers."
+  },
+  "labels": {
+    "read": "Read",
+    "published": "Published",
+    "more": "More from the blog"
+  },
+  "related": {
+    "kicker": "Our guides",
+    "title": "Where to start",
+    "pages": [
+      "guide",
+      "documents",
+      "packages"
+    ]
+  }
+}

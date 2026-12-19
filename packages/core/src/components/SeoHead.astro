@@ -7,7 +7,7 @@
 import JsonLd from './JsonLd.astro';
 import { BRAND, NOINDEX } from '../config/site.ts';
 import { LOCALES, type Locale } from '../i18n/locales.ts';
-import { alternates, absoluteUrl, localePath, routeLocales, type RouteKey } from '../i18n/routes.ts';
+import { alternates, absoluteUrl, localePath, routeLocales, type RouteKey, type Alternate } from '../i18n/routes.ts';
 import { ltrRanges, ltrRangesDeep } from '../i18n/bidi.ts';
 
 interface OgImage { src: string; width: number; height: number; alt: string; type?: string }
@@ -23,24 +23,26 @@ interface Props {
   noindex?: boolean;
   /** limit hreflang / og:locale:alternate to these locales (a deployment that builds fewer languages) */
   locales?: Locale[];
+  /** a page that is not a route (a blog post): its own path, hreflang alternates and language versions */
+  page?: { path: string; alternates: Alternate[]; locales: Locale[] };
   /** absolute or root-relative path of the icon set (per brand) */
   icons?: { svg?: string; ico?: string; apple?: string; manifest?: string; maskColor?: string };
 }
 
-const { locale, route, themeColor, noindex = false, locales, icons = {} } = Astro.props;
+const { locale, route, themeColor, noindex = false, locales, icons = {}, page } = Astro.props;
 // Plain text read by browsers, search engines and social networks: in a right-to-left locale every
 // number range ("10–15", "500–2,000") is kept left to right with invisible marks (i18n/bidi.ts).
 const title = ltrRanges(Astro.props.title, locale);
 const description = ltrRanges(Astro.props.description, locale);
 const ogImage = { ...Astro.props.ogImage, alt: ltrRanges(Astro.props.ogImage.alt, locale) };
 const jsonLd = Astro.props.jsonLd && ltrRangesDeep(Astro.props.jsonLd, locale);
-const canonical = absoluteUrl(localePath(route, locale));
+const canonical = absoluteUrl(page ? page.path : localePath(route, locale));
 const inScope = (l: Locale) => !locales || locales.includes(l);
-const scoped = alternates(route).filter((a) => a.hreflang === 'x-default' || (Object.keys(LOCALES) as Locale[]).some((l) => inScope(l) && LOCALES[l].hreflang === a.hreflang));
+const scoped = (page ? page.alternates : alternates(route)).filter((a) => a.hreflang === 'x-default' || (Object.keys(LOCALES) as Locale[]).some((l) => inScope(l) && LOCALES[l].hreflang === a.hreflang));
 // x-default alone (or one language + x-default) is not worth emitting
 const alts = scoped.length > 2 ? scoped : [];
 const ogImageUrl = ogImage.src.startsWith('http') ? ogImage.src : absoluteUrl(ogImage.src);
-const otherLocales = routeLocales(route).filter((l) => l !== locale && inScope(l));
+const otherLocales = (page ? page.locales : routeLocales(route)).filter((l) => l !== locale && inScope(l));
 // Preview hosts hide everything; a page hidden by its editor (seo.noindex) still passes its links on.
 const robots = NOINDEX
   ? 'noindex, nofollow'
@@ -56,7 +58,7 @@ const robots = NOINDEX
 <meta name="theme-color" content={themeColor} />
 <meta name="format-detection" content="telephone=no" />
 
-<meta property="og:type" content="website" />
+<meta property="og:type" content={page ? 'article' : 'website'} />
 <meta property="og:site_name" content={BRAND.name} />
 <meta property="og:locale" content={LOCALES[locale].ogLocale} />
 {otherLocales.map((l) => <meta property="og:locale:alternate" content={LOCALES[l].ogLocale} />)}

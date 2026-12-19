@@ -1,0 +1,17 @@
+---
+import BlogPost from '../../../layouts/BlogPost.astro';
+import { getBlogPosts } from '@flywed/core/content';
+import { LOCALES, isPostPublished, routeLocales, type Locale } from '@flywed/core/i18n';
+
+/** One page per published post and language: /blog/<slug>/, /ru/blog/<slug>/, /en/blog/<slug>/ */
+export function getStaticPaths() {
+  return routeLocales('blog').flatMap((locale) =>
+    getBlogPosts(locale)
+      .filter((p) => isPostPublished(p.slug, locale))
+      .map((p) => ({ params: { lang: LOCALES[locale].prefix.slice(1) || undefined, slug: p.slug }, props: { locale } })),
+  );
+}
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+---
+<BlogPost locale={locale} slug={Astro.params.slug as string} />

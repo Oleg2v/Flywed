@@ -80,6 +80,10 @@
         "label": "Вопросы и ответы",
         "page": "home",
         "hash": "#faq"
+      },
+      {
+        "label": "Блог",
+        "page": "blog"
       }
     ],
     "contactTitle": "Связаться с нами",

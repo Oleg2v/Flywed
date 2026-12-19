@@ -13,6 +13,8 @@ export const ROUTE_FILES = {
   registration: 'registration-in-israel',
   mixedCouples: 'mixed-couples',
   jewishWedding: 'jewish-wedding',
+  /** the blog's list of posts; the posts themselves are data/<locale>/blog/*.json (see content/schema/blog.ts) */
+  blog: 'blog',
 } as const;
 
 export type RouteKey = keyof typeof ROUTE_FILES;

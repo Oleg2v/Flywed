@@ -80,6 +80,10 @@
         "label": "שאלות נפוצות",
         "page": "home",
         "hash": "#faq"
+      },
+      {
+        "label": "בלוג",
+        "page": "blog"
       }
     ],
     "contactTitle": "יצירת קשר",

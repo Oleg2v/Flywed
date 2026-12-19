@@ -6,7 +6,7 @@
 import { Font, fontData } from 'astro:assets';
 import SeoHead from '@flywed/core/components/SeoHead.astro';
 import { getSite } from '@flywed/core/content';
-import { LOCALES, type Locale, type RouteKey } from '@flywed/core/i18n';
+import { LOCALES, type Locale, type RouteKey, type Alternate } from '@flywed/core/i18n';
 import '../styles/global.css';
 
 export interface OgImageProps { src: string; width: number; height: number; alt: string; type?: string }
@@ -18,8 +18,10 @@ interface Props {
   ogImage: OgImageProps;
   jsonLd?: unknown;
   noindex?: boolean;
+  /** a page that is not a route (blog post): its path, hreflang alternates and language versions */
+  page?: { path: string; alternates: Alternate[]; locales: Locale[] };
 }
-const { locale, route, title, description, ogImage, jsonLd, noindex = false } = Astro.props;
+const { locale, route, title, description, ogImage, jsonLd, noindex = false, page } = Astro.props;
 const L = LOCALES[locale];
 const site = getSite(locale);
 
@@ -56,6 +58,7 @@ const heFace = heFile
       themeColor="#fafaf7"
       ogImage={ogImage}
       jsonLd={jsonLd}
+      page={page}
       icons={{ svg: '/favicon.svg', ico: '/favicon.ico', apple: '/apple-touch-icon.png', manifest: '/site.webmanifest' }}
     />
   </head>

@@ -83,6 +83,15 @@ window.FLYWED_CMS = {
         "ru": "/ru/jewish-wedding/",
         "en": "/en/jewish-wedding/"
       }
+    },
+    "blog": {
+      "label": "Блог: страница со списком статей",
+      "route": "blog",
+      "path": {
+        "he": "/blog/",
+        "ru": "/ru/blog/",
+        "en": "/en/blog/"
+      }
     }
   }
 };

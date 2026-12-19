@@ -9,8 +9,16 @@ import { localePath, ROUTE_KEYS, type Locale, type RouteKey } from '@flywed/core
 import Icon from '../Icon.astro';
 import Nb from '../Nb.astro';
 import { formatDate, readingMinutes } from '../../lib/page';
-interface Props { locale: Locale; route: RouteKey; page: InnerPageCopy }
-const { locale, route, page: c } = Astro.props;
+interface Props {
+  locale: Locale;
+  route: RouteKey;
+  page: InnerPageCopy;
+  /** a page below the route (a blog post): its own address, shown after the route in the breadcrumbs */
+  self?: { href: string; crumb: string; id: string; parent: string };
+  /** blog post: "published <date>" in place of "updated <date>" */
+  published?: { label: string; date: string };
+}
+const { locale, route, page: c, self, published } = Astro.props;
 const s = getSite(locale);
 const U = s.pageUi;
 const H = c.hero;
@@ -26,7 +34,12 @@ const docNo = String(navAt >= 0 ? navAt + 1 : Math.max(1, ROUTE_KEYS.indexOf(rou
     <nav class="crumbs" aria-label={U.breadcrumbs}>
       <ol role="list">
         <li><a href={localePath('home', locale)}>{U.home}</a></li>
-        <li><a href={localePath(route, locale)} aria-current="page"><Nb text={H.crumb} /></a></li>
+        {self
+          ? <>
+              <li><a href={localePath(route, locale)}><Nb text={self.parent} /></a></li>
+              <li><a href={self.href} aria-current="page"><Nb text={self.crumb} /></a></li>
+            </>
+          : <li><a href={localePath(route, locale)} aria-current="page"><Nb text={H.crumb} /></a></li>}
       </ol>
     </nav>
     <div class="ph__grid">
@@ -35,7 +48,9 @@ const docNo = String(navAt >= 0 ? navAt + 1 : Math.max(1, ROUTE_KEYS.indexOf(rou
         <h1 class="ph__h1"><Nb text={H.h1} /></h1>
         <p class="ph__lead"><Nb text={H.lead} /></p>
         <p class="ph__meta">
-          <span>{U.updated} <time datetime={c.updated}>{formatDate(c.updated, locale)}</time></span>
+          {published
+            ? <span>{published.label} <time datetime={published.date}>{formatDate(published.date, locale)}</time></span>
+            : <span>{U.updated} <time datetime={c.updated}>{formatDate(c.updated, locale)}</time></span>}
           <span class="ph__sep" aria-hidden="true"></span>
           <span>{fill(U.readingTime, { min: minutes })}</span>
         </p>
@@ -52,10 +67,10 @@ const docNo = String(navAt >= 0 ? navAt + 1 : Math.max(1, ROUTE_KEYS.indexOf(rou
           <div class="doc__lines">{lines.map((w) => <span style={`--w:${w}%`}></span>)}</div>
           {H.stamp && (
             <svg class="doc__stamp" viewBox="0 0 140 140" lang="en">
-              <defs><path id={`stamp-${route}`} d="M70 70 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0" /></defs>
+              <defs><path id={`stamp-${self?.id ?? route}`} d="M70 70 m-52 0 a52 52 0 1 1 104 0 a52 52 0 1 1 -104 0" /></defs>
               <circle cx="70" cy="70" r="66" fill="none" stroke="currentColor" stroke-width="2.5" />
               <circle cx="70" cy="70" r="40" fill="none" stroke="currentColor" stroke-width="1.5" />
-              <text font-size="11.5" letter-spacing="2.2" fill="currentColor"><textPath href={`#stamp-${route}`} textLength="324" lengthAdjust="spacing">{H.stamp} ·</textPath></text>
+              <text font-size="11.5" letter-spacing="2.2" fill="currentColor"><textPath href={`#stamp-${self?.id ?? route}`} textLength="324" lengthAdjust="spacing">{H.stamp} ·</textPath></text>
               <text x="70" y="78" text-anchor="middle" font-size="24" font-weight="700" fill="currentColor">CY</text>
             </svg>
           )}

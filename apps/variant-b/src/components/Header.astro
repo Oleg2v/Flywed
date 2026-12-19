@@ -1,12 +1,12 @@
 ---
 import { getSite } from '@flywed/core/content';
 import { whatsappUrl, WHATSAPP_NUMBERS, formatPhone } from '@flywed/core/contacts';
-import { LOCALES, localePath, resolvePageLink, type Locale, type RouteKey } from '@flywed/core/i18n';
+import { LOCALES, localePath, resolvePageLink, type Locale, type RouteKey, type LanguageLink } from '@flywed/core/i18n';
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import LangSwitch from './LangSwitch.astro';
-interface Props { locale: Locale; route: RouteKey; whatsappMessage?: string }
-const { locale, route, whatsappMessage } = Astro.props;
+interface Props { locale: Locale; route: RouteKey; whatsappMessage?: string; languages?: LanguageLink[] }
+const { locale, route, whatsappMessage, languages } = Astro.props;
 const s = getSite(locale);
 const wa = whatsappUrl(locale, whatsappMessage ?? s.contact.whatsappMessage);
 const waRu = whatsappUrl('ru', s.contact.russianMessage);
@@ -34,7 +34,7 @@ const navSize = navChars > 72 ? 'hd--long' : navChars > 50 ? 'hd--mid' : null;
       </ul>
     </nav>
     <div class="hd__act">
-      <LangSwitch locale={locale} route={route} class="hd__ls" />
+      <LangSwitch locale={locale} route={route} class="hd__ls" languages={languages} />
       <a class="btn btn--sm hd__wa" href={wa} target="_blank" rel="noopener" data-wa data-magnetic data-cursor="WhatsApp">
         <span data-magnetic-inner><span class="wa-dot"><Icon name="whatsapp" /></span><span class="hd__wa-l">WhatsApp</span></span>
         <span class="sr-only">{s.a11y.whatsappLabel} {s.a11y.newTab}</span>
@@ -53,7 +53,7 @@ const navSize = navChars > 72 ? 'hd--long' : navChars > 50 ? 'hd--mid' : null;
           <li><a href={n.link.href} aria-current={n.link.current ? 'page' : undefined} data-menu-link><span class="num">{num(i)}</span>{n.label}</a></li>
         ))}
       </ul>
-      <LangSwitch locale={locale} route={route} class="mnav__ls" />
+      <LangSwitch locale={locale} route={route} class="mnav__ls" languages={languages} />
       <div class="mnav__c">
         <a class="btn" href={wa} target="_blank" rel="noopener" data-wa><span class="wa-dot"><Icon name="whatsapp" /></span>{locale === 'ru' ? s.footer.whatsappRu : s.footer.whatsappHe}<span class="sr-only">{s.a11y.newTab}</span></a>
         {locale !== 'ru' && (

@@ -10,7 +10,7 @@
 import { PUBLISHED_LOCALES, SITE_URL, DEFAULT_LOCALE } from '../config/site.ts';
 import { LOCALES, ALL_LOCALES, type Locale } from './locales.ts';
 import { ROUTE_FILES, ROUTE_KEYS, type RouteKey } from './route-keys.ts';
-import { hasContent, getPageCopy } from '../content/index.ts';
+import { hasContent, getPageCopy, getBlogPosts, getBlogPost, blogPostLocales } from '../content/index.ts';
 
 export { ROUTE_FILES, ROUTE_KEYS, type RouteKey, type RouteFile } from './route-keys.ts';
 
@@ -21,7 +21,7 @@ export interface RouteDef {
   priority: number;
   changefreq: 'weekly' | 'monthly' | 'yearly';
   /** what the page's JSON-LD describes: offers = Service with prices; article = reference guide */
-  kind: 'home' | 'offers' | 'article' | 'service';
+  kind: 'home' | 'offers' | 'article' | 'service' | 'blog';
   /** built, but kept out of the sitemap and hreflang (page content can also set seo.noindex) */
   noindex?: boolean;
   /** limit the locales this page may be built in (default: every locale that has its file) */
@@ -40,6 +40,7 @@ export const ROUTES: Record<RouteKey, RouteDef> = {
   registration: { path: same('/registration-in-israel/'), priority: 0.8, changefreq: 'monthly', kind: 'article' },
   mixedCouples: { path: same('/mixed-couples/'), priority: 0.8, changefreq: 'monthly', kind: 'article' },
   jewishWedding: { path: same('/jewish-wedding/'), priority: 0.8, changefreq: 'monthly', kind: 'service' },
+  blog: { path: same('/blog/'), priority: 0.6, changefreq: 'weekly', kind: 'blog' },
 };
 
 const fileOf = (key: RouteKey) => ROUTE_FILES[key];
@@ -49,6 +50,7 @@ export function isPublished(key: RouteKey, locale: Locale): boolean {
   const def = ROUTES[key];
   if (!PUBLISHED_LOCALES.includes(locale)) return false;
   if (def.locales && !def.locales.includes(locale)) return false;
+  if (key === 'blog' && !getBlogPosts(locale).length) return false;
   return hasContent(fileOf(key), locale) && (key === 'home' || hasContent(fileOf('home'), locale));
 }
 
@@ -79,8 +81,14 @@ export function isIndexable(key: RouteKey, locale: Locale): boolean {
   return isPublished(key, locale) && !pageNoindex(key, locale);
 }
 
-/** Last substantive change: the page's "updated" date, else ROUTES lastmod, else undefined. */
+/** Last substantive change: the page's "updated" date, else ROUTES lastmod, else undefined.
+    The blog list changes with its newest post. */
 export function routeLastmod(key: RouteKey, locale: Locale): string | undefined {
+  if (key === 'blog' && isPublished('blog', locale)) {
+    const own = (getPageCopy('blog', locale) as { updated?: string }).updated ?? '';
+    const newest = getBlogPosts(locale).map((p) => p.updated).sort().at(-1) ?? '';
+    return (own > newest ? own : newest) || undefined;
+  }
   if (hasContent(fileOf(key), locale)) {
     const updated = (getPageCopy(fileOf(key), locale) as { updated?: string }).updated;
     if (updated) return updated;
@@ -182,3 +190,45 @@ export function staticPaths(key: RouteKey) {
     props: { locale },
   }));
 }
+
+// ── Blog posts (not route keys: one address per post, /blog/<slug>/) ─────────────────────────────
+
+/** Is this post built in this locale? (it exists, is not a draft, and the blog is published there) */
+export function isPostPublished(slug: string, locale: Locale): boolean {
+  return isPublished('blog', locale) && Boolean(getBlogPost(locale, slug));
+}
+
+/** Root-relative URL of a post, e.g. '/ru/blog/when-to-marry/' */
+export function postPath(slug: string, locale: Locale): string {
+  return `${localePath('blog', locale)}${slug}/`;
+}
+
+/** Locales a post is built in. */
+export function postLocales(slug: string): Locale[] {
+  return blogPostLocales(slug).filter((l) => isPostPublished(slug, l));
+}
+
+/** Published and indexable post (sitemap, hreflang, llms.txt). */
+export function isPostIndexable(slug: string, locale: Locale): boolean {
+  return isPostPublished(slug, locale) && !getBlogPost(locale, slug)!.seo.noindex;
+}
+
+/** hreflang alternates of a post: its indexable language versions plus x-default. */
+export function postAlternates(slug: string): Alternate[] {
+  const locales = ALL_LOCALES.filter((l) => isPostIndexable(slug, l));
+  if (!locales.length) return [];
+  const list: Alternate[] = locales.map((l) => ({ hreflang: LOCALES[l].hreflang, href: absoluteUrl(postPath(slug, l)) }));
+  const xDefault = locales.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : locales[0];
+  list.push({ hreflang: 'x-default', href: absoluteUrl(postPath(slug, xDefault)) });
+  return list;
+}
+
+/** Language switcher on a post: the same post where it is translated, else that language's blog, else its home. */
+export function postLanguageLinks(slug: string, locale: Locale): LanguageLink[] {
+  return siteLocales().map((l) => {
+    const samePage = isPostPublished(slug, l);
+    const href = samePage ? postPath(slug, l) : localePath(isPublished('blog', l) ? 'blog' : 'home', l);
+    return { locale: l, href, samePage, current: l === locale };
+  });
+}
+

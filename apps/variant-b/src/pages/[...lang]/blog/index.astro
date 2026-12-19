@@ -1,0 +1,70 @@
+---
+/**
+ * The blog: every published post of the language, newest first (the newest one wide).
+ * Built in a language once it has blog.json and at least one published post (routes.ts isPublished).
+ */
+import Base from '../../../layouts/Base.astro';
+import Header from '../../../components/Header.astro';
+import Footer from '../../../components/Footer.astro';
+import FinalCta from '../../../components/FinalCta.astro';
+import Nb from '../../../components/Nb.astro';
+import PostCards from '../../../components/blog/PostCards.astro';
+import RelatedPages from '../../../components/page/RelatedPages.astro';
+import { getSite, getBlogPosts } from '@flywed/core/content';
+import { SITE_URL } from '@flywed/core/config';
+import { staticPaths, localePath, type Locale } from '@flywed/core/i18n';
+import { blogIndexCopy, blogIndexJsonLd } from '@flywed/core/seo';
+import { ogImageFor } from '../../../lib/og';
+
+export const getStaticPaths = () => staticPaths('blog');
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const b = blogIndexCopy(locale);
+const U = getSite(locale).pageUi;
+const posts = getBlogPosts(locale);
+const og = await ogImageFor(b.seo, locale);
+const jsonLd = blogIndexJsonLd(locale, { ogImage: { url: new URL(og.src, SITE_URL).href, width: og.width, height: og.height, caption: og.alt } });
+---
+<Base locale={locale} route="blog" title={b.seo.title} description={b.seo.description} noindex={b.seo.noindex} ogImage={og} jsonLd={jsonLd}>
+  <Header slot="header" locale={locale} route="blog" />
+  <header class="bh">
+    <div class="wrap bh__in">
+      <nav class="crumbs" aria-label={U.breadcrumbs}>
+        <ol role="list">
+          <li><a href={localePath('home', locale)}>{U.home}</a></li>
+          <li><a href={localePath('blog', locale)} aria-current="page"><Nb text={b.hero.crumb} /></a></li>
+        </ol>
+      </nav>
+      <p class="kicker">{b.hero.kicker}</p>
+      <h1 class="bh__h1"><Nb text={b.hero.h1} /></h1>
+      <p class="bh__lead"><Nb text={b.hero.lead} /></p>
+    </div>
+    <div class="bh__band airmail" aria-hidden="true"></div>
+  </header>
+  <section class="wrap bl" aria-labelledby="bl-h">
+    <h2 id="bl-h" class="sr-only">{b.hero.h1}</h2>
+    <PostCards locale={locale} posts={posts} read={b.labels.read} lead headingLevel={3} />
+  </section>
+  {b.related?.pages?.length ? <RelatedPages locale={locale} route="blog" kicker={b.related.kicker} title={b.related.title} pages={b.related.pages} /> : null}
+  <FinalCta locale={locale} />
+  <Footer slot="footer" locale={locale} route="blog" />
+</Base>
+
+<script>
+  import '../../../scripts/page.ts';
+</script>
+
+<style>
+  .bh { padding-block-start: calc(var(--header-h) + clamp(1.2rem, 0.8rem + 2vw, 2.6rem)); background: var(--paper); overflow-x: clip; }
+  .bh__in { display: grid; gap: 1.1rem; justify-items: start; padding-block-end: clamp(2.4rem, 1.6rem + 3vw, 4.5rem); }
+  .bh__h1 { font-size: var(--fs-3xl, var(--fs-2xl)); font-stretch: 68%; font-weight: 850; line-height: 0.95; max-inline-size: 18ch; }
+  .bh__lead { font-size: var(--fs-lg); line-height: 1.5; color: var(--ink-2); max-inline-size: 44rem; }
+  .bh__band { block-size: 8px; }
+  .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; font-size: var(--fs-xs); font-weight: 500; color: var(--muted); }
+  .crumbs li { display: inline-flex; align-items: center; }
+  .crumbs li + li::before { content: "/"; padding-inline: 0.6rem; color: var(--line-strong); }
+  .crumbs a { display: inline-flex; align-items: center; min-block-size: 32px; text-decoration: none; }
+  .crumbs a:hover { text-decoration: underline; }
+  .crumbs a[aria-current] { color: var(--ink); }
+  .bl { padding-block: clamp(2.4rem, 1.6rem + 3vw, 4.5rem); }
+</style>

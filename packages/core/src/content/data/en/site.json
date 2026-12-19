@@ -80,6 +80,10 @@
         "label": "FAQ",
         "page": "home",
         "hash": "#faq"
+      },
+      {
+        "label": "Blog",
+        "page": "blog"
       }
     ],
     "contactTitle": "Contact",
