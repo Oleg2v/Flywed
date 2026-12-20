@@ -14,10 +14,10 @@
     "ogImage": "signing-register-champagne",
     "noindex": false
   },
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "card": {
     "title": "Packages and prices",
-    "text": "Five packages per couple, €500–2,000: what each includes, how they compare and the official fees in Cyprus."
+    "text": "Five packages per couple, €500–2,000: what each includes, what it does not, and how they compare."
   },
   "hero": {
     "crumb": "Packages and prices",
@@ -99,52 +99,19 @@
       }
     },
     {
-      "type": "table",
+      "type": "text",
       "id": "fees",
-      "kicker": "Official fees",
-      "title": "What Cyprus town halls charge",
-      "lead": "For reference, these are the fees that Cyprus municipalities and the Ministry of Justice publish on their websites. The amount depends mainly on the procedure: standard or fast-track.",
+      "kicker": "Fees and town halls",
+      "title": "Town hall fees and the apostille: how it works",
+      "lead": "We work with all Cyprus municipalities. We confirm the official fees and the timing with you when you book, so you know what to expect.",
       "more": {
         "label": "How to get married in Cyprus",
         "page": "guide",
         "fallback": "#how"
       },
-      "note": "Amounts from the websites of the municipalities and the Government of Cyprus, as checked on 8 December 2026. They may change.",
-      "caption": "Official fees for a civil marriage in Cyprus, in euros",
-      "columns": [
-        "Service",
-        "Official fee",
-        "Details"
-      ],
-      "rows": [
-        {
-          "cells": [
-            "Standard procedure",
-            "€128.15",
-            "The ceremony takes place at least 15 days after you give notice at the town hall"
-          ]
-        },
-        {
-          "cells": [
-            "Fast-track procedure",
-            "About €282",
-            "The ceremony can take place within days of submitting the documents. Paphos €281.92; Larnaca and the Union of Cyprus Municipalities €281.90; Limassol €282"
-          ]
-        },
-        {
-          "cells": [
-            "Certified copy of the marriage certificate",
-            "€13.65–15",
-            "Paphos €15; Union of Cyprus Municipalities €13.65; Limassol €14"
-          ]
-        },
-        {
-          "cells": [
-            "Apostille in Cyprus",
-            "€5",
-            "Fee of the Cyprus Ministry of Justice and Public Order"
-          ]
-        }
+      "body": [
+        "We work with all Cyprus municipalities: you choose the place and the kind of ceremony, and we handle everything the town hall needs. The official fees depend on the town hall and the ceremony you choose, and we confirm them with you when you book.",
+        "We arrange the apostille, and the Cyprus Ministry of Justice issues it. Sometimes it can be done on the wedding day, depending on the day and time of the ceremony. If the wedding falls on a weekend, we process the apostille on a working day. We agree the timing with you in advance."
       ]
     },
     {
@@ -155,63 +122,7 @@
         "page": "jewishWedding",
         "fallback": "#chuppah"
       },
-      "text": "The packages on this page are for a civil marriage. We also organise Jewish weddings in Cyprus according to halakha (Jewish religious law), with a rabbi who conducts the chuppah and kiddushin."
-    },
-    {
-      "type": "sources",
-      "id": "sources",
-      "kicker": "Sources",
-      "title": "Official sources on fees",
-      "items": [
-        {
-          "label": "Civil marriage",
-          "url": "https://ucm.org.cy/en/civil-marriage/",
-          "publisher": "Union of Cyprus Municipalities",
-          "checked": "2026-12-08"
-        },
-        {
-          "label": "Civil wedding",
-          "url": "https://pafos.org.cy/en/civil-wedding",
-          "publisher": "Paphos Municipality",
-          "checked": "2026-12-08"
-        },
-        {
-          "label": "Services and Fees 2026 (PDF)",
-          "url": "https://pafos.org.cy/wp-content/uploads/2026/01/Services-and-Fees-2026.pdf",
-          "publisher": "Paphos Municipality",
-          "checked": "2026-12-08"
-        },
-        {
-          "label": "Civil marriage",
-          "url": "https://larnaka.org.cy/en/service/civil-marriage",
-          "publisher": "Larnaca Municipality",
-          "checked": "2026-12-08"
-        },
-        {
-          "label": "Civil weddings",
-          "url": "https://limassol.org.cy/en/civil-weddings",
-          "publisher": "Limassol Municipality",
-          "checked": "2026-12-08"
-        },
-        {
-          "label": "Apostille",
-          "url": "https://www.gov.cy/en/service/apostille/",
-          "publisher": "gov.cy, the Government of Cyprus portal",
-          "checked": "2026-12-08"
-        },
-        {
-          "label": "Cyprus: Competent Authority (Apostille)",
-          "url": "https://www.hcch.net/en/states/authorities/details3/?aid=316",
-          "publisher": "Hague Conference on Private International Law (HCCH)",
-          "checked": "2026-12-08"
-        },
-        {
-          "label": "Marriage Law 104(I)/2003 (in Greek)",
-          "url": "https://www.cylaw.org/nomoi/enop/non-ind/2003_1_104/full.html",
-          "publisher": "CyLaw",
-          "checked": "2026-12-08"
-        }
-      ]
+      "text": "The packages on this page are for a civil marriage. We also organise Jewish weddings in Cyprus according to halakha (Jewish religious law), with a rabbi who conducts the chuppah and kiddushin. We calculate the price of the package individually, depending on the couple’s wishes."
     }
   ],
   "faq": {
@@ -240,13 +151,13 @@
       },
       {
         "id": "official-fees",
-        "q": "How much does a Cyprus town hall charge for a civil marriage?",
-        "a": "According to the municipalities’ websites, the standard procedure costs €128.15, and the ceremony takes place at least 15 days after you give notice. The fast-track procedure, which lets you marry within a few days, costs about €282. A certified copy of the certificate costs €13.65–15, and the Ministry of Justice apostille €5."
+        "q": "How are the town hall fees handled?",
+        "a": "We work with all Cyprus municipalities. We confirm the fees and the timing with you when you book. We arrange the apostille, and it is issued by the Cyprus Ministry of Justice."
       },
       {
         "id": "nights",
         "q": "How many hotel nights should we plan?",
-        "a": "With the fast-track procedure, two to three working days on the island are usually enough: submitting the documents at the town hall, the ceremony itself (10–15 minutes) and the apostille. Official ceremonies usually take place Monday to Friday, so book your hotel with that in mind. Flights and hotel are not included in the packages."
+        "a": "Two to three working days on the island are usually enough: submitting the documents at the town hall, the ceremony itself (10–15 minutes) and the apostille. This is our estimate, and we agree the exact schedule with you in advance, depending on the day and time of the ceremony. Official ceremonies usually take place Monday to Friday, so book your hotel with that in mind. Flights and hotel are not included in the packages."
       }
     ]
   },

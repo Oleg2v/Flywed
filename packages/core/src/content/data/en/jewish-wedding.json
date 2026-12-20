@@ -14,7 +14,7 @@
     "ogImage": "boho-canopy-cliff-sea",
     "noindex": false
   },
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "card": {
     "title": "Jewish wedding in Cyprus",
     "text": "Chuppah and kiddushin with a rabbi: who can marry this way, the Rabbinate’s certificate of Jewish and single status, and registration in Israel."
@@ -203,7 +203,7 @@
       "id": "organise",
       "kicker": "What we organise",
       "title": "A rabbi for a wedding in Cyprus, and everything around it",
-      "lead": "The rabbi conducts the chuppah and kiddushin. We organise everything around them and bring it together on one date.",
+      "lead": "The rabbi conducts the chuppah and kiddushin. We organise everything around them and bring it together on one date. We calculate the price of the package individually, depending on the couple’s wishes.",
       "groups": [
         {
           "items": [
@@ -294,6 +294,11 @@
         "id": "where",
         "q": "Where does the chuppah take place?",
         "a": "By the sea or in a garden. We organise the place, the design and the photography, and agree the date with the rabbi."
+      },
+      {
+        "id": "price",
+        "q": "How much does a Jewish wedding in Cyprus cost?",
+        "a": "There is no fixed price. We calculate the price of the package individually for each couple, depending on your wishes: the venue, the design, the photography and other extras. Write to us on WhatsApp and we will come back with a proposal. The packages on the packages page are for a civil marriage."
       }
     ]
   },

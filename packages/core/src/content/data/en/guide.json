@@ -12,7 +12,7 @@
     "ogImage": "stone-arches-ceremony-hands",
     "noindex": false
   },
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "card": {
     "title": "How to get married in Cyprus",
     "text": "Seven steps from the first message to registration in Israel, a day-by-day plan and what to bring."
@@ -30,7 +30,7 @@
     },
     "stamp": "GUIDE · 7 STEPS · 2026"
   },
-  "summary": "Getting married in Cyprus, in short: Israeli citizens first get an extract from the Population Registry (tamtsit rishum) with an apostille, plus a notarised English translation of it, also with an apostille. In Cyprus both partners submit the documents at the town hall, and under the fast-track procedure the ceremony can take place within days: it takes 10–15 minutes, the marriage officer leads it with two witnesses present, and the certificate is handed over straight away. After the apostille from the Cyprus Ministry of Justice, you register the marriage in Israel within 30 days. On the island itself, two to three working days are usually enough.",
+  "summary": "Getting married in Cyprus, in short: Israeli citizens first get an extract from the Population Registry (tamtsit rishum) with an apostille, plus a notarised English translation of it, also with an apostille. In Cyprus both partners submit the documents at the town hall, and the ceremony can take place within days: it takes 10–15 minutes, the marriage officer leads it with two witnesses present, and the certificate is handed over straight away. We arrange the apostille from the Cyprus Ministry of Justice, and after it you register the marriage in Israel within 30 days. On the island itself, two to three working days are usually enough, and we agree the exact schedule in advance.",
   "facts": [
     {
       "value": "7",
@@ -38,7 +38,7 @@
     },
     {
       "value": "2–3",
-      "label": "working days on the island with the fast-track procedure, including the apostille (estimate)"
+      "label": "working days on the island, including the apostille (estimate; the schedule is agreed in advance)"
     },
     {
       "value": "30 days",
@@ -64,7 +64,7 @@
         },
         {
           "title": "Choose a package and a date",
-          "text": "Pick a ceremony: registration at the town hall, a festive town hall ceremony, Aphrodite Gardens or a ceremony by the sea. We book a day and time with the town hall and arrange photography and transfers. You book your own flights and hotel, following the plan below.",
+          "text": "Pick a ceremony: registration at the town hall, a festive town hall ceremony, Aphrodite Gardens or a ceremony by the sea. We work with all Cyprus municipalities: we book a day and time with the town hall and arrange photography and transfers. You book your own flights and hotel, following the plan below.",
           "when": "Before the trip"
         },
         {
@@ -84,12 +84,12 @@
         },
         {
           "title": "Apostille on the marriage certificate",
-          "text": "For Israel to register you as married, the certificate needs an apostille from the Cyprus Ministry of Justice. We arrange the apostille. If you want to fly home with the apostille already on the certificate, plan two to three working days on the island.",
+          "text": "For Israel to register you as married, the certificate needs an apostille from the Cyprus Ministry of Justice. We arrange the apostille, and the Ministry of Justice issues it. Sometimes we manage to get it done on the wedding day, depending on the day and time of the ceremony. If the wedding falls on a weekend, we process it on a working day. We agree the timing with you in advance.",
           "when": "In Cyprus"
         },
         {
           "title": "Register the marriage in Israel",
-          "text": "Within 30 days of the wedding, both of you go to an office of the Population and Immigration Authority (part of the Ministry of Interior, Misrad HaPnim) with your Israeli ID cards (teudat zehut) and the original certificate with the apostille. If one of you is a foreign citizen, check with the office in advance who needs to attend. The service is free, and a certificate in English is accepted without a Hebrew translation. You can also register at the Israeli Embassy in Nicosia.",
+          "text": "Within 30 days of the wedding, both of you go to an office of the Population and Immigration Authority (part of the Ministry of Interior, Misrad HaPnim) with your Israeli ID cards (teudat zehut) and the original certificate with the apostille. If one of you is a foreign citizen, check with the office in advance who needs to attend. The service is free. In our experience, a certificate in English with an apostille has been accepted without a Hebrew translation, but we cannot promise that every office will do the same: check in advance whether a certified translation is needed and which documents to bring. You can also register at the Israeli Embassy in Nicosia.",
           "when": "Back in Israel"
         }
       ]
@@ -105,56 +105,7 @@
       "title": "How many days to stay in Cyprus",
       "lead": "A day-by-day plan, from preparing documents to registration in Israel. The Cyprus part usually takes two to three working days.",
       "body": [
-        "The plan follows the fast-track procedure at Paphos town hall: you submit the documents at least one working day before the ceremony, and the ceremony takes place on the next working day or within two weeks. Other town halls have slightly different rules; the differences are in the table below."
-      ]
-    },
-    {
-      "type": "table",
-      "id": "procedures",
-      "kicker": "Fast track or standard",
-      "title": "How long the procedure takes at each town hall",
-      "lead": "Cyprus marriage law has two routes. Under the standard procedure, the ceremony takes place at least 15 days after notice is given at the town hall. Under the fast-track procedure, it can take place within days of submitting the documents, for a higher fee. Only the fast track fits a short trip.",
-      "more": {
-        "label": "Official fees for the standard and fast-track procedures",
-        "page": "packages",
-        "hash": "#fees"
-      },
-      "note": "“When the ceremony can take place”: based on the Marriage Law and the town halls’ websites, checked on 8 December 2026. “Days on the island”: our estimate, based on the opening hours of the town halls and the apostille offices.",
-      "caption": "When you can marry after submitting the documents, by town hall and procedure, and how many days to stay on the island",
-      "columns": [
-        "Town hall and procedure",
-        "When the ceremony can take place",
-        "Days on the island (estimate)"
-      ],
-      "rows": [
-        {
-          "cells": [
-            "Paphos, fast track",
-            "The next working day after you submit the documents, or within two weeks. Submit them at least one working day before the ceremony",
-            "Two days; 2–3 working days if you fly home with the apostille"
-          ]
-        },
-        {
-          "cells": [
-            "Larnaca, fast track",
-            "One or two days after you submit the documents, or within 16 days. Book the date at least two weeks ahead",
-            "2–3 working days"
-          ]
-        },
-        {
-          "cells": [
-            "Nicosia, special procedure",
-            "On the day you submit the documents, or within 15 days",
-            "One day is possible, but no official source confirms that the apostille can be done the same day"
-          ]
-        },
-        {
-          "cells": [
-            "Standard procedure, any town hall",
-            "From 15 days to three months after notice is given at the town hall",
-            "At least 15 days; about 20 according to the Union of Cyprus Municipalities"
-          ]
-        }
+        "The plan follows the rules of Paphos town hall: you submit the documents at least one working day before the ceremony, and the ceremony takes place on the next working day or within two weeks. Other town halls have slightly different rules, and we agree the exact schedule with you in advance."
       ]
     },
     {
@@ -181,7 +132,7 @@
             },
             {
               "text": "Two witnesses over 18",
-              "note": "in Paphos, with a copy of their passport. Coming without guests? We will arrange witnesses in advance"
+              "note": "in Paphos, with a copy of their passport. Coming as a couple? We can provide witnesses"
             },
             {
               "text": "For registration in Israel: the original marriage certificate with the apostille",
@@ -223,9 +174,9 @@
       "title": "Witnesses and the language of the ceremony",
       "lead": "What happens at the ceremony with the marriage officer, who needs to be there and which language is spoken.",
       "body": [
-        "Under Cyprus marriage law, the couple declare their marriage in public, before at least two witnesses. At Paphos town hall the witnesses must be over 18 and bring a copy of their passport. If you are coming without guests, tell us when you set the date and we will arrange witnesses in advance.",
+        "Under Cyprus marriage law, the couple declare their marriage in public, before at least two witnesses. At Paphos town hall the witnesses must be over 18 and bring a copy of their passport. If you are flying in as a couple, we can provide witnesses; they are included in the festive town hall ceremony package.",
         "The official part is in English, is led by the town hall’s marriage officer and takes 10–15 minutes. If needed, we can also support you in Russian; this is our own support, not an official translation.",
-        "At the end, the couple, the marriage officer and the two witnesses sign, and you receive the original certificate straight away. You can get it in English, and an English certificate is accepted at registration in Israel without a Hebrew translation."
+        "At the end, the couple, the marriage officer and the two witnesses sign, and you receive the original certificate straight away. You can get it in English; before registering in Israel, check with the office whether a certified Hebrew translation is needed."
       ]
     },
     {
@@ -286,7 +237,7 @@
           "cells": [
             "Witnesses",
             "Bring two witnesses over 18",
-            "Coming without guests? We will arrange witnesses in advance"
+            "Coming as a couple? We can provide witnesses (included in the festive town hall ceremony package)"
           ]
         },
         {
@@ -404,7 +355,7 @@
       {
         "id": "how",
         "q": "How do you get married in Cyprus?",
-        "a": "In Israel you prepare the tamtsit rishum and a notarised English translation of it, both with an apostille. In Cyprus both partners submit the documents at the town hall, and under the fast-track procedure the ceremony takes place within days: 10–15 minutes with the marriage officer and two witnesses. You receive the certificate straight away and add the Ministry of Justice apostille, and back in Israel you register the marriage with the Population and Immigration Authority within 30 days."
+        "a": "In Israel you prepare the tamtsit rishum and a notarised English translation of it, both with an apostille. In Cyprus both partners submit the documents at the town hall, and the ceremony takes place within days: 10–15 minutes with the marriage officer and two witnesses. You receive the certificate straight away and add the Ministry of Justice apostille (we arrange it), and back in Israel you register the marriage with the Population and Immigration Authority within 30 days."
       },
       {
         "id": "foreigners",
@@ -414,12 +365,12 @@
       {
         "id": "days",
         "q": "How many days do you need in Cyprus to get married?",
-        "a": "With the fast-track procedure, usually two to three working days: submitting the documents, the ceremony itself and the apostille. This is our estimate, based on town hall rules and apostille office hours. In Paphos and Larnaca at least one working day passes between submitting the documents and the ceremony; only Nicosia town hall officially states that you can marry on the day you submit them."
+        "a": "Usually two to three working days: submitting the documents, the ceremony itself and the apostille. This is our estimate, based on town hall rules and apostille office hours, and we agree the exact schedule with you in advance. In Paphos and Larnaca at least one working day passes between submitting the documents and the ceremony; only Nicosia town hall officially states that you can marry on the day you submit them."
       },
       {
         "id": "what-to-bring",
         "q": "What do you need to get married in Cyprus?",
-        "a": "For Israeli citizens, usually: a valid passport, the tamtsit rishum with an apostille, its notarised English translation with an apostille and a copy of the birth certificate. Divorced partners add the divorce decree and widowed partners the death certificate, with a translation and an apostille. The documents are valid for three months, and the ceremony needs two witnesses over 18."
+        "a": "For Israeli citizens, usually: a valid passport, the tamtsit rishum with an apostille, its notarised English translation with an apostille and a copy of the birth certificate. Divorced partners add the divorce decree and widowed partners the death certificate, with a translation and an apostille. The documents are valid for three months, and the ceremony needs two witnesses over 18. If you are coming as a couple, we can provide witnesses."
       },
       {
         "id": "without-agency",
@@ -473,7 +424,7 @@
           {
             "when": "Days 2–3",
             "title": "Apostille and the flight home",
-            "text": "We arrange the Ministry of Justice apostille. The apostille offices are open Monday to Friday, so this day depends on when your ceremony takes place."
+            "text": "We arrange the Ministry of Justice apostille. Sometimes it is ready on the wedding day, depending on the day and time of the ceremony. If the wedding falls on a weekend, we process it on a working day, and we agree the timing with you in advance."
           }
         ]
       },

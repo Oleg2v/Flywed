@@ -63,7 +63,7 @@
       },
       {
         "value": "2–3",
-        "label": "Working days on the island, with the fast-track procedure"
+        "label": "Working days on the island (estimate; the schedule is agreed in advance)"
       },
       {
         "value": "From €500",
@@ -88,7 +88,7 @@
     "points": [
       {
         "title": "An hour from home",
-        "text": "About an hour’s flight from Tel Aviv to Paphos or Larnaca, with dozens of flights a week. With the fast-track procedure, two to three working days on the island are usually enough."
+        "text": "About an hour’s flight from Tel Aviv to Paphos or Larnaca, with dozens of flights a week. Two to three working days on the island are usually enough."
       },
       {
         "title": "Official, at the town hall",
@@ -100,7 +100,7 @@
       },
       {
         "title": "Registered in Israel",
-        "text": "With the certificate and the apostille you register the marriage with Israel’s Population and Immigration Authority, and a certificate in English is accepted without a Hebrew translation. Registration is free and should be done within 30 days of the wedding."
+        "text": "With the certificate and the apostille you register the marriage with Israel’s Population and Immigration Authority. Registration is free and should be done within 30 days of the wedding. Before filing, check with the office whether a Hebrew translation is needed."
       },
       {
         "title": "A wedding and a holiday",
@@ -136,7 +136,7 @@
       },
       {
         "title": "Set the date",
-        "text": "We book a day and time with the town hall and arrange the ceremony venue, photography and transfers. All that is left for you is to book flights and a hotel."
+        "text": "We work with all Cyprus municipalities: we book a day and time with the town hall and arrange the ceremony venue, photography and transfers. All that is left for you is to book flights and a hotel."
       },
       {
         "title": "Get married",
@@ -173,7 +173,7 @@
     "after": {
       "kicker": "TLV · ISRAEL",
       "title": "Back in Israel",
-      "text": "With the certificate and the apostille you register the marriage with the Population and Immigration Authority (part of the Ministry of Interior, Misrad HaPnim): within 30 days, free of charge and with no Hebrew translation. You can also register at the Israeli Embassy in Nicosia.",
+      "text": "With the certificate and the apostille you register the marriage with the Population and Immigration Authority (part of the Ministry of Interior, Misrad HaPnim): within 30 days and free of charge. Before filing, check with the office whether a Hebrew translation is needed. You can also register at the Israeli Embassy in Nicosia.",
       "more": "How to register a Cyprus marriage in Israel"
     },
     "more": "The full guide: how to get married in Cyprus"
@@ -368,12 +368,12 @@
       {
         "id": "recognition",
         "q": "Is a marriage in Cyprus recognised in Israel?",
-        "a": "Israel’s Ministry of Interior registers civil marriages held abroad on the basis of a marriage certificate with an apostille. A certificate in English is accepted without a Hebrew translation. Once registered, you are listed as married in the Population Registry. The registration is administrative and is not a ruling on the validity of the marriage under religious law, which matters mainly in the event of a divorce."
+        "a": "Israel’s Ministry of Interior registers civil marriages held abroad on the basis of a marriage certificate with an apostille. In our experience, a certificate in English has been accepted without a Hebrew translation, but before filing it is worth checking with the office whether a certified translation is needed. Once registered, you are listed as married in the Population Registry. The registration is administrative and is not a ruling on the validity of the marriage under religious law, which matters mainly in the event of a divorce."
       },
       {
         "id": "chuppah",
         "q": "Can we have a chuppah and kiddushin with a rabbi in Cyprus?",
-        "a": "Yes. Besides civil marriage, we also organise Jewish weddings in Cyprus according to halakha, with a rabbi who conducts the chuppah and kiddushin. The documents the rabbi issues are recognised by the Chief Rabbinate of Israel. This kind of ceremony is for couples where both partners are Jewish, and both need a certificate of Jewish and single status from their local rabbinate; we check the details with you before setting a date."
+        "a": "Yes. Besides civil marriage, we also organise Jewish weddings in Cyprus according to halakha, with a rabbi who conducts the chuppah and kiddushin. The documents the rabbi issues are recognised by the Chief Rabbinate of Israel. This kind of ceremony is for couples where both partners are Jewish, and both need a certificate of Jewish and single status from their local rabbinate; we check the details with you before setting a date. We calculate the price of the package individually, depending on the couple’s wishes."
       },
       {
         "id": "documents",
@@ -383,12 +383,12 @@
       {
         "id": "how-long",
         "q": "How long do we need to stay in Cyprus?",
-        "a": "With the fast-track procedure, two to three working days are usually enough: submitting the documents at the town hall, the ceremony itself (10–15 minutes) and the apostille. In Paphos, for example, you submit the documents at least one working day before the ceremony. Official ceremonies usually take place Monday to Friday."
+        "a": "Two to three working days are usually enough: submitting the documents at the town hall, the ceremony itself (10–15 minutes) and the apostille. We agree the exact schedule with you in advance. In Paphos, for example, you submit the documents at least one working day before the ceremony. Official ceremonies usually take place Monday to Friday."
       },
       {
         "id": "price",
         "q": "How much does a wedding in Cyprus cost?",
-        "a": "Our packages start at €500 for official registration at the town hall, including the fees and an apostilled certificate, and go up to €2,000 for a full wedding by the sea. Flights and accommodation are extra."
+        "a": "Our packages start at €500 for official registration at the town hall, including the fees and an apostilled certificate, and go up to €2,000 for a full wedding by the sea. Flights and accommodation are extra. We confirm the details of the fees with you when you book."
       },
       {
         "id": "mixed-citizenship",
@@ -398,12 +398,12 @@
       {
         "id": "apostille",
         "q": "What is an apostille, and why does it matter?",
-        "a": "An apostille is an international certification under the Hague Convention confirming that a public document is genuine. Without an apostille on the marriage certificate, the Ministry of Interior will not register you as married. In Cyprus the apostille is issued by the Ministry of Justice, and we take care of it for you. Our team also includes a notary who translates Israeli documents into English."
+        "a": "An apostille is an international certification under the Hague Convention confirming that a public document is genuine. Without an apostille on the marriage certificate, the Ministry of Interior will not register you as married. In Cyprus the apostille is issued by the Ministry of Justice, and we take care of it for you. Sometimes we manage to get it done on the wedding day, depending on the day and time of the ceremony; if the wedding falls on a weekend, we process it on a working day. We agree the timing in advance. Our team also includes a notary who translates Israeli documents into English."
       },
       {
         "id": "register-israel",
         "q": "How do we register the marriage in Israel?",
-        "a": "If you are both Israeli citizens, you both go to an office of the Population and Immigration Authority with your ID cards and the original marriage certificate with the apostille. If one of you is a foreign citizen, check with the office in advance who needs to attend: according to the Israeli Embassy in Nicosia, the Israeli spouse is enough. A certificate in English is accepted without a Hebrew translation. Registration is free and should be done within 30 days of the wedding. You can also register at the Israeli Embassy in Nicosia."
+        "a": "If you are both Israeli citizens, you both go to an office of the Population and Immigration Authority with your ID cards and the original marriage certificate with the apostille. If one of you is a foreign citizen, check with the office in advance who needs to attend: according to the Israeli Embassy in Nicosia, the Israeli spouse is enough. In our experience, a certificate in English with an apostille has been accepted without a Hebrew translation, but we cannot promise that every office will do the same: check in advance whether a certified translation is needed and which documents to bring. Registration is free and should be done within 30 days of the wedding. You can also register at the Israeli Embassy in Nicosia."
       },
       {
         "id": "language",
@@ -413,7 +413,7 @@
       {
         "id": "witnesses",
         "q": "Do we need to bring witnesses?",
-        "a": "Under Cyprus law, the ceremony takes place in the presence of at least two witnesses; in Paphos, for example, they must be over 18 and bring a copy of their passport. If you are coming without guests, let us know when you set the date and we will arrange witnesses in advance."
+        "a": "Under Cyprus law, the ceremony takes place in the presence of at least two witnesses; in Paphos, for example, they must be over 18 and bring a copy of their passport. If you are flying in as a couple, we can provide witnesses; they are included in the Town hall ceremony package."
       },
       {
         "id": "stupro",
